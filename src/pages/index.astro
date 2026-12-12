@@ -1,0 +1,16 @@
+---
+import Base from '../components/Base.astro';
+import T from '../components/T.astro';
+import Showreel from '../components/Showreel.astro';
+import { q } from '../lib/sanity';
+const home = (await q(`*[_id=="home"][0]`)) || {};
+const itText = home.about?.it || 'Sono una fotografa indipendente con base tra Milano e la Valtellina. Nel mio lavoro convivono due approcci, il reportage e i progetti commerciali.';
+const enText = home.about?.en || 'I\u2019m an independent photographer based between Milan and Valtellina. My work combines two approaches: reportage and commercial projects.';
+---
+<Base title="Silvia Acquistapace">
+  <Showreel url={home.showreelUrl} />
+  <section class="about">
+    <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
+    <p class="intro"><T it={itText} en={enText} link /></p>
+  </section>
+</Base>

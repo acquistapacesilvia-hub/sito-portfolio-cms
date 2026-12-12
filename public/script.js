@@ -1,0 +1,65 @@
+var root = document.documentElement;
+function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
+function render() {
+  var label = document.getElementById('themeLabel');
+  if (label) label.textContent = root.dataset.theme === 'dark' ? 'Dark' : 'Light';
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === root.lang));
+  });
+}
+document.querySelectorAll('[data-lang]').forEach(function (b) {
+  b.addEventListener('click', function () { root.lang = b.dataset.lang; save('lang', root.lang); render(); });
+});
+var themeBtn = document.getElementById('theme');
+if (themeBtn) themeBtn.addEventListener('click', function () {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  save('theme', root.dataset.theme); render();
+});
+render();
+
+/* Archivio e gallerie dei progetti: le immagini si ingrandiscono (Esc per chiudere, frecce per scorrere) */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.arch, .zoom'));
+  if (!items.length) return;
+  var box = document.createElement('div');
+  box.className = 'lightbox'; box.hidden = true;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Immagine ingrandita');
+  box.innerHTML = '<div class="lb-stage"></div><div class="lb-bar">' +
+    '<button type="button" data-lb="prev" aria-label="Precedente">\u2190</button>' +
+    '<button type="button" data-lb="close" aria-label="Chiudi">\u00d7</button>' +
+    '<button type="button" data-lb="next" aria-label="Successiva">\u2192</button></div>';
+  document.body.appendChild(box);
+  var stage = box.querySelector('.lb-stage'), current = 0, opener = null;
+
+  function show(i) {
+    current = (i + items.length) % items.length;
+    var img = items[current].querySelector('img'), el;
+    stage.innerHTML = '';
+    if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
+    else { el = document.createElement('div'); el.className = 'thumb lb-placeholder'; }
+    stage.appendChild(el);
+  }
+  function open(i) {
+    opener = document.activeElement; show(i); box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    box.querySelector('[data-lb="close"]').focus();
+  }
+  function close() {
+    box.hidden = true; document.body.style.overflow = '';
+    if (opener) opener.focus();
+  }
+  items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
+  box.addEventListener('click', function (e) {
+    var a = e.target.dataset && e.target.dataset.lb;
+    if (a === 'close' || e.target === box || e.target === stage) close();
+    else if (a === 'prev') show(current - 1);
+    else if (a === 'next') show(current + 1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(current - 1);
+    else if (e.key === 'ArrowRight') show(current + 1);
+  });
+})();

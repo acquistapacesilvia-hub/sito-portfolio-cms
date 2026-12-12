@@ -1,0 +1,8 @@
+---
+import { embedUrl } from '../lib/util';
+const { url = '', wide = false } = Astro.props;
+const src = embedUrl(url);
+---
+<section class={wide ? 'showreel wide' : 'showreel'} aria-label="Showreel">
+  {src && <iframe src={src} title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
+</section>

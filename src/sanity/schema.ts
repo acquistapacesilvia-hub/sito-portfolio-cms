@@ -1,0 +1,83 @@
+import { defineType, defineField } from 'sanity';
+
+const sections = [
+  { title: 'Reportage', value: 'reportage' },
+  { title: 'Commercial', value: 'commercial' },
+];
+
+const localizedText = defineType({
+  name: 'localizedText', title: 'Testo IT / EN', type: 'object',
+  fields: [
+    { name: 'it', title: 'Italiano', type: 'text', rows: 4 },
+    { name: 'en', title: 'English', type: 'text', rows: 4 },
+  ],
+});
+
+const showreel = defineField({
+  name: 'showreelUrl', title: 'Showreel (link Vimeo o YouTube)', type: 'url',
+  description: 'Incolla il link del video. Se è vuoto, il sito mostra un riquadro grigio.',
+});
+
+const project = defineType({
+  name: 'project', title: 'Progetto', type: 'document',
+  fields: [
+    defineField({ name: 'title', title: 'Titolo (uso interno)', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'slug', title: 'Indirizzo della pagina', type: 'slug', options: { source: 'title' }, validation: (r) => r.required() }),
+    defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
+    defineField({ name: 'featured', title: 'Mostra tra i Main projects', type: 'boolean', initialValue: true }),
+    defineField({ name: 'order', title: 'Posizione (1 = primo)', type: 'number' }),
+    defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
+    defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
+    defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),
+    showreel,
+    defineField({ name: 'client', title: 'Client', type: 'string' }),
+    defineField({ name: 'year', title: 'Year', type: 'string' }),
+    defineField({ name: 'roles', title: 'Roles', type: 'string' }),
+    defineField({ name: 'description', title: 'Descrizione', type: 'localizedText' }),
+    defineField({ name: 'gallery', title: 'Galleria foto', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
+});
+
+const archiveImage = defineType({
+  name: 'archiveImage', title: 'Foto archivio', type: 'document',
+  fields: [
+    defineField({ name: 'image', title: 'Foto', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
+    defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
+    defineField({ name: 'order', title: 'Posizione (1 = prima)', type: 'number' }),
+    defineField({ name: 'alt', title: 'Descrizione breve della foto', type: 'string' }),
+  ],
+  preview: { select: { title: 'alt', subtitle: 'section', media: 'image' } },
+});
+
+const home = defineType({
+  name: 'home', title: 'Home', type: 'document',
+  fields: [showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+    description: 'Le parole "reportage" e "commerciali" (o "commercial") diventano link in automatico.' })],
+  preview: { prepare: () => ({ title: 'Home' }) },
+});
+
+const sectionPage = (name: string, title: string) =>
+  defineType({
+    name, title, type: 'document',
+    fields: [showreel, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
+    preview: { prepare: () => ({ title }) },
+  });
+
+const contact = defineType({
+  name: 'contact', title: 'Get in touch', type: 'document',
+  fields: [
+    defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' }),
+    defineField({ name: 'location', title: 'Dove', type: 'localizedText', description: 'Es. Valtellina, Lombardia (a capo) disponibile worldwide' }),
+    defineField({ name: 'collabEmail', title: 'Mail per i progetti', type: 'string' }),
+    defineField({ name: 'helloEmail', title: 'Mail per le storie', type: 'string' }),
+    defineField({ name: 'instagram', title: 'Link Instagram', type: 'url' }),
+    defineField({ name: 'linkedin', title: 'Link LinkedIn', type: 'url' }),
+  ],
+  preview: { prepare: () => ({ title: 'Get in touch' }) },
+});
+
+export const schemaTypes = [
+  localizedText, project, archiveImage, home,
+  sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
+];
