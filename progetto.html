@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetto — Silvia Acquistapace</title>
+<meta name="description" content="Silvia Acquistapace, fotografa indipendente: reportage e progetti commerciali.">
+<script>
+/* Imposta tema e lingua prima del disegno della pagina, per evitare lampi */
+(function () {
+  var root = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var l = localStorage.getItem('lang') || ((navigator.language || 'it').slice(0, 2) === 'en' ? 'en' : 'it');
+    root.dataset.theme = t; root.lang = l;
+  } catch (e) { root.dataset.theme = 'light'; }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Silvia Acquistapace</a>
+  <nav class="mid" aria-label="Sezioni"><a href="reportage.html">Reportage</a> / <a href="commercial.html">Commercial</a></nav>
+  <div class="end">
+    <div class="tools">
+      <span class="lang"><button type="button" data-lang="it">IT</button> / <button type="button" data-lang="en">EN</button></span>
+      <button type="button" id="theme"><span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span></button>
+    </div>
+    <a class="contact" href="contatti.html" data-i18n="contact">→ Get in touch ←</a>
+  </div>
+</header>
+
+<main>
+  <!-- SHOWREEL del progetto: sostituire il riquadro con Vimeo/YouTube -->
+  <section class="showreel wide" aria-label="Showreel del progetto"></section>
+
+  <section class="project-intro">
+    <dl class="info">
+      <div><dt>Client</dt><dd>Nome cliente</dd></div>
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Roles</dt><dd>Fotografia, Art direction</dd></div>
+    </dl>
+    <p class="summary">Breve descrizione del progetto: cosa è stato fatto, per chi e con quale obiettivo.</p>
+  </section>
+
+  <!-- GALLERIA: ogni immagine si ingrandisce al clic (lo showreel no). Con le foto vere, dentro ogni .thumb:
+       <img src="img/nome.jpg" alt="descrizione"> -->
+  <section class="gallery" aria-label="Immagini del progetto">
+    <button class="zoom" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
+    <button class="zoom" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
+    <button class="zoom" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
+  </section>
+</main>
+<footer class="bar foot">
+  <span></span>
+  <nav class="mid" aria-label="Sezioni"><a href="reportage.html">Reportage</a> / <a href="commercial.html">Commercial</a></nav>
+  <div class="end"><a class="contact" href="contatti.html" data-i18n="contact">→ Get in touch ←</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
