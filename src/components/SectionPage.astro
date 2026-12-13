@@ -8,18 +8,19 @@ const page = (await q(`*[_id==$id][0]`, { id: pageId })) || {};
 const projects = (await q(
   `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current, period, categories, cover}`,
   { s: section })) || [];
-const archive = (await q(
+const archiveAll = (await q(
   `*[_type=="archiveImage" && section==$s] | order(coalesce(order, 999) asc, _createdAt desc){image, alt}`,
   { s: section })) || [];
+const archive = archiveAll.filter((a: any) => a.image?.asset);
 ---
 <Base title={title} active={active} footer>
-  <Showreel url={page.showreelUrl} wide />
+  <Showreel url={page.showreelUrl} file={page.showreelFile} wide />
   {page.intro?.it && <p class="lead"><T it={page.intro.it} en={page.intro.en} /></p>}
 
   <section class="main-projects" aria-label="Progetti principali">
     {projects.map((p: any) => (
       <a class="card" href={`/progetti/${p.slug}`}>
-        <div class="thumb">{p.cover && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}</div>
+        <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}</div>
         <p class="date">{p.period}</p>
         <p class="cat">{p.categories}</p>
       </a>

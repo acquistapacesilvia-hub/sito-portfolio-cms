@@ -63,3 +63,12 @@ render();
     else if (e.key === 'ArrowRight') show(current + 1);
   });
 })();
+
+/* Showreel: pulsante audio */
+(function () {
+  var btn = document.querySelector('.sound'), vid = document.querySelector('.showreel video');
+  if (!btn || !vid) return;
+  function label() { btn.textContent = vid.muted ? 'Sound off' : 'Sound on'; }
+  btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
+  label();
+})();

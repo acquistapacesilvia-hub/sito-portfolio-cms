@@ -13,7 +13,7 @@ const p = (await q(`*[_type=="project" && slug.current==$slug][0]`, { slug })) |
 const rows = [['Client', p.client], ['Year', p.year], ['Roles', p.roles]].filter((r) => r[1]);
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
-  <Showreel url={p.showreelUrl} wide />
+  <Showreel url={p.showreelUrl} file={p.showreelFile} wide />
   <section class="project-intro">
     <dl class="info">
       {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -21,7 +21,7 @@ const rows = [['Client', p.client], ['Year', p.year], ['Roles', p.roles]].filter
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
-    {(p.gallery || []).map((g: any) => (
+    {(p.gallery || []).filter((g: any) => g?.asset).map((g: any) => (
       <button class="zoom" type="button" aria-label="Ingrandisci immagine">
         <div class="thumb"><img src={img(g, 900)} data-full={img(g, 2400)} alt={p.title || ''} loading="lazy" /></div>
       </button>

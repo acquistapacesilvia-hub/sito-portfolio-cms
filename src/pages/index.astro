@@ -8,7 +8,7 @@ const itText = home.about?.it || 'Sono una fotografa indipendente con base tra M
 const enText = home.about?.en || 'I\u2019m an independent photographer based between Milan and Valtellina. My work combines two approaches: reportage and commercial projects.';
 ---
 <Base title="Silvia Acquistapace">
-  <Showreel url={home.showreelUrl} />
+  <Showreel url={home.showreelUrl} file={home.showreelFile} />
   <section class="about">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
     <p class="intro"><T it={itText} en={enText} link /></p>

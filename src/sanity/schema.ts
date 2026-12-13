@@ -18,6 +18,11 @@ const showreel = defineField({
   description: 'Incolla il link del video. Se è vuoto, il sito mostra un riquadro grigio.',
 });
 
+const showreelFile = defineField({
+  name: 'showreelFile', title: 'Showreel (carica il video)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  description: 'Carica un mp4 (meglio sotto i 60 MB). Se c\'è un video caricato, ha la precedenza sul link.',
+});
+
 const project = defineType({
   name: 'project', title: 'Progetto', type: 'document',
   fields: [
@@ -29,6 +34,7 @@ const project = defineType({
     defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
     defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
     defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),
+    showreelFile,
     showreel,
     defineField({ name: 'client', title: 'Client', type: 'string' }),
     defineField({ name: 'year', title: 'Year', type: 'string' }),
@@ -52,7 +58,7 @@ const archiveImage = defineType({
 
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
-  fields: [showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+  fields: [showreelFile, showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
     description: 'Le parole "reportage" e "commerciali" (o "commercial") diventano link in automatico.' })],
   preview: { prepare: () => ({ title: 'Home' }) },
 });
@@ -60,7 +66,7 @@ const home = defineType({
 const sectionPage = (name: string, title: string) =>
   defineType({
     name, title, type: 'document',
-    fields: [showreel, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
+    fields: [showreelFile, showreel, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
     preview: { prepare: () => ({ title }) },
   });
 

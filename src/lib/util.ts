@@ -14,3 +14,8 @@ export function embedUrl(u = '') {
   if (v) return `https://player.vimeo.com/video/${v[1]}` + (v[2] ? `?h=${v[2]}` : '');
   return '';
 }
+
+export function fileUrl(f: any) {
+  const m = f?.asset?._ref?.match(/^file-(.+)-(\w+)$/);
+  return m ? `https://cdn.sanity.io/files/on12iq4z/production/${m[1]}.${m[2]}` : '';
+}
