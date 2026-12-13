@@ -69,8 +69,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .contact[aria-current="page"] { font-weight: 800; }
 .contact-info, .boxes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.8%; }
 .contact-info { margin-top: clamp(40px, 8vw, 120px); font-family: "Geist Mono", monospace; font-weight: 500;
-  font-size: clamp(.75rem, 1.35vw, 1.25rem); line-height: 1.1; color: var(--muted); white-space: pre-line; }
+  font-size: clamp(.75rem, 1.35vw, 1.25rem); line-height: 1.1; color: var(--muted); }
 .contact-info p { max-width: 28em; }
+.contact-info .loc { white-space: pre-line; }
 .info-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 .info-cols a { display: block; }
 .info-cols a:hover { text-decoration: underline; }
@@ -92,3 +93,34 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .showreel { aspect-ratio: 4 / 3; }
   .about { grid-template-columns: 1fr; }
 }
+
+/* Lingua: mostra solo il testo nella lingua scelta */
+html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
+.summary, .lead { white-space: pre-line; }
+
+/* Showreel caricato sul sito */
+.showreel { position: relative; }
+.showreel video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.sound { position: absolute; left: 12px; bottom: 12px; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px;
+  text-transform: uppercase; color: #fff; mix-blend-mode: difference; }
+
+/* Titolo del progetto al passaggio del mouse */
+.card .thumb { position: relative; overflow: hidden; }
+.card .thumb::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .35); opacity: 0; }
+.card-title { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; color: #fff; font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 2.25rem); line-height: 1; opacity: 0; }
+.card:hover .thumb::after, .card:focus-visible .thumb::after, .card:hover .card-title, .card:focus-visible .card-title { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .card .thumb::after, .card-title { transition: opacity .2s ease; }
+}
+
+/* Foto e video: mai tagliati. I riquadri grigi sono solo segnaposto e spariscono quando c'è un contenuto vero. */
+.thumb:has(img) { aspect-ratio: auto; background: none; }
+.thumb img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 3px; }
+.main-projects, .gallery, .archive { align-items: start; }
+
+/* DIMENSIONI SHOWREEL: per cambiare quanto è alto il video, modifica solo questo numero (percentuale dell'altezza dello schermo) */
+:root { --showreel-max-h: 62vh; }
+.showreel.has-video { aspect-ratio: auto; background: none; display: flex; justify-content: center; }
+.showreel.has-video video { width: auto; height: auto; max-width: 100%; max-height: var(--showreel-max-h); }
+.showreel.has-embed { aspect-ratio: 16 / 9; width: min(100%, calc(var(--showreel-max-h) * 16 / 9)); margin: 0 auto; }
