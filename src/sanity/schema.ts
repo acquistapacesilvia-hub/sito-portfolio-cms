@@ -40,7 +40,8 @@ const project = defineType({
     defineField({ name: 'year', title: 'Year', type: 'string' }),
     defineField({ name: 'roles', title: 'Roles', type: 'string' }),
     defineField({ name: 'description', title: 'Descrizione', type: 'localizedText' }),
-    defineField({ name: 'gallery', title: 'Galleria foto', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] }),
+    defineField({ name: 'gallery', title: 'Galleria foto', type: 'array', of: [{ type: 'image', options: { hotspot: true } }], options: { layout: 'grid' },
+      description: 'Le foto compaiono sul sito nello stesso ordine che vedi qui. Per spostarle, trascinale con la maniglia (i sei puntini) in alto a sinistra di ogni foto.' }),
   ],
   preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
 });

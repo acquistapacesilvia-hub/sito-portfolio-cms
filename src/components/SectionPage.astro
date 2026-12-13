@@ -26,7 +26,6 @@ const archive = archiveAll.filter((a: any) => a.image?.asset);
         <p class="cat">{p.categories}</p>
       </a>
     ))}
-    <i class="fill"></i>
     {projects.length === 0 && [1, 2, 3].map(() => (
       <div class="card">
         <div class="thumb"></div>
@@ -42,9 +41,9 @@ const archive = archiveAll.filter((a: any) => a.image?.asset);
         <div class="thumb"><img src={img(a.image, 600)} data-full={img(a.image, 2400)} alt={a.alt || ''} loading="lazy" /></div>
       </button>
     ))}
-    <i class="fill"></i>
     {archive.length === 0 && Array.from({ length: 10 }).map(() => (
       <button class="arch" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
     ))}
+    <i class="fill"></i>
   </section>
 </Base>
