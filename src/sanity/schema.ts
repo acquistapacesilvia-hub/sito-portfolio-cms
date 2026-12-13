@@ -26,7 +26,7 @@ const showreelFile = defineField({
 const project = defineType({
   name: 'project', title: 'Progetto', type: 'document',
   fields: [
-    defineField({ name: 'title', title: 'Titolo (uso interno)', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'title', title: 'Titolo', type: 'string', description: 'Compare sopra la copertina quando si passa il mouse.', validation: (r) => r.required() }),
     defineField({ name: 'slug', title: 'Indirizzo della pagina', type: 'slug', options: { source: 'title' }, validation: (r) => r.required() }),
     defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
     defineField({ name: 'featured', title: 'Mostra tra i Main projects', type: 'boolean', initialValue: true }),
