@@ -113,3 +113,11 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .card .thumb::after, .card-title { transition: opacity .2s ease; }
 }
+
+/* Foto e video: mai tagliati. I riquadri grigi sono solo segnaposto e spariscono quando c'è un contenuto vero. */
+.thumb:has(img) { aspect-ratio: auto; background: none; }
+.thumb img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 3px; }
+.main-projects, .gallery, .archive { align-items: start; }
+.showreel.has-video { aspect-ratio: auto; background: none; }
+.showreel.has-video video { width: 100%; height: auto; max-height: 92vh; object-fit: contain; }
+.showreel.has-embed { aspect-ratio: 16 / 9; }

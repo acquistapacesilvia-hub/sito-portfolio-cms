@@ -4,7 +4,7 @@ const { url = '', file = null, wide = false } = Astro.props;
 const video = fileUrl(file);
 const src = video ? '' : embedUrl(url);
 ---
-<section class={wide ? 'showreel wide' : 'showreel'} aria-label="Showreel">
+<section class={['showreel', wide && 'wide', video && 'has-video', src && 'has-embed'].filter(Boolean).join(' ')} aria-label="Showreel">
   {video && <video src={video} autoplay muted loop playsinline preload="metadata"></video>}
   {video && <button class="sound" type="button" aria-label="Attiva o disattiva l'audio"></button>}
   {src && <iframe src={src} title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
