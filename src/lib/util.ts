@@ -19,3 +19,8 @@ export function fileUrl(f: any) {
   const m = f?.asset?._ref?.match(/^file-(.+)-(\w+)$/);
   return m ? `https://cdn.sanity.io/files/on12iq4z/production/${m[1]}.${m[2]}` : '';
 }
+
+export function ratio(src: any) {
+  const m = src?.asset?._ref?.match(/-(\d+)x(\d+)-/);
+  return m ? Number((Number(m[1]) / Number(m[2])).toFixed(4)) : 1;
+}

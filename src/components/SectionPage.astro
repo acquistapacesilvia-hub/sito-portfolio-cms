@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import T from './T.astro';
 import Showreel from './Showreel.astro';
 import { q, img } from '../lib/sanity';
+import { ratio } from '../lib/util';
 const { section, pageId, title, active } = Astro.props;
 const page = (await q(`*[_id==$id][0]`, { id: pageId })) || {};
 const projects = (await q(
@@ -19,12 +20,13 @@ const archive = archiveAll.filter((a: any) => a.image?.asset);
 
   <section class="main-projects" aria-label="Progetti principali">
     {projects.map((p: any) => (
-      <a class="card" href={`/progetti/${p.slug}`}>
+      <a class="card" href={`/progetti/${p.slug}`} style={`--r:${p.cover?.asset ? ratio(p.cover) : 0.8}`}>
         <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}<span class="card-title">{p.title}</span></div>
         <p class="date">{p.period}</p>
         <p class="cat">{p.categories}</p>
       </a>
     ))}
+    <i class="fill"></i>
     {projects.length === 0 && [1, 2, 3].map(() => (
       <div class="card">
         <div class="thumb"></div>
@@ -36,10 +38,11 @@ const archive = archiveAll.filter((a: any) => a.image?.asset);
 
   <section class="archive" aria-label="Archivio">
     {archive.map((a: any) => (
-      <button class="arch" type="button" aria-label="Ingrandisci immagine">
+      <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(a.image)}`}>
         <div class="thumb"><img src={img(a.image, 600)} data-full={img(a.image, 2400)} alt={a.alt || ''} loading="lazy" /></div>
       </button>
     ))}
+    <i class="fill"></i>
     {archive.length === 0 && Array.from({ length: 10 }).map(() => (
       <button class="arch" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
     ))}

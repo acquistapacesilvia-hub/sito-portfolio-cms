@@ -118,6 +118,18 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .thumb:has(img) { aspect-ratio: auto; background: none; }
 .thumb img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 3px; }
 .main-projects, .gallery, .archive { align-items: start; }
-.showreel.has-video { aspect-ratio: auto; background: none; }
-.showreel.has-video video { width: 100%; height: auto; max-height: 92vh; object-fit: contain; }
-.showreel.has-embed { aspect-ratio: 16 / 9; }
+
+/* DIMENSIONI SHOWREEL: per cambiare quanto è alto il video, modifica solo questo numero (percentuale dell'altezza dello schermo) */
+:root { --showreel-max-h: 62vh; }
+.showreel.has-video { aspect-ratio: auto; background: none; display: flex; justify-content: center; }
+.showreel.has-video video { width: auto; height: auto; max-width: 100%; max-height: var(--showreel-max-h); }
+.showreel.has-embed { aspect-ratio: 16 / 9; width: min(100%, calc(var(--showreel-max-h) * 16 / 9)); margin: 0 auto; }
+
+/* Composizione organica: in ogni riga le foto hanno la stessa altezza e riempiono la larghezza, senza spazi vuoti.
+   Per cambiare quanto sono grandi le foto, modifica --row-h (più alto = foto più grandi, meno foto per riga). */
+.main-projects, .gallery, .archive { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.main-projects { --row-h: clamp(180px, 20vw, 300px); }
+.gallery { --row-h: clamp(200px, 24vw, 420px); }
+.archive { --row-h: clamp(140px, 17vw, 260px); gap: 12px 16px; }
+.card, .zoom, .arch { --r: .8; flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; width: auto; }
+.fill { flex: 20 1 0; height: 0; }
