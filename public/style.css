@@ -45,8 +45,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .arch { display: block; width: 66%; }
 
 /* Pagina singolo progetto */
-.project-intro { display: grid; grid-template-columns: 28% 1fr; gap: 16px; margin-top: 14px; }
-.info { font-size: 11px; background: color-mix(in srgb, var(--muted) 18%, var(--bg)); }
+.project-intro { display: grid; grid-template-columns: 28% 1fr; gap: 16px; margin-top: 14px; align-items: start; }
+.info { align-self: start; margin: 0; font-size: 11px; background: color-mix(in srgb, var(--muted) 18%, var(--bg)); }
 .info div { display: grid; grid-template-columns: 35% 1fr; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--bg); }
 .info dt { font-weight: 800; }
 .info dd { margin: 0; }
@@ -139,3 +139,16 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .main-projects .card { flex: none; }
 .main-projects .fill { display: none; }
 @media (max-width: 720px) { .main-projects { grid-template-columns: 1fr; } }
+
+/* Mobile: barra compatta su due righe (come sul sito desktop, ma ordinata)
+   riga 1: nome a sinistra, Get in touch a destra | riga 2: Reportage / Commercial a sinistra, lingua e tema a destra */
+@media (max-width: 720px) {
+  .bar { grid-template-columns: 1fr auto; grid-template-areas: "brand contact" "mid tools"; gap: 6px 12px; padding: 12px 0 10px; font-size: 11px; }
+  .bar .end { display: contents; }
+  .bar .brand { grid-area: brand; }
+  .bar .contact { grid-area: contact; justify-self: end; white-space: nowrap; }
+  .bar .mid { grid-area: mid; width: auto; white-space: nowrap; }
+  .bar .tools { grid-area: tools; justify-self: end; gap: 14px; white-space: nowrap; }
+  .bar.foot { grid-template-areas: "mid contact"; padding: 24px 0 16px; }
+  .bar.foot > span { display: none; }
+}

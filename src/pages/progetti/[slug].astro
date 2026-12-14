@@ -11,13 +11,17 @@ export async function getStaticPaths() {
 }
 const { slug } = Astro.params;
 const p = (await q(`*[_type=="project" && slug.current==$slug][0]`, { slug })) || {};
-const rows = [['Client', p.client], ['Year', p.year], ['Roles', p.roles]].filter((r) => r[1]);
+const rows = [
+  { it: 'Cliente', en: 'Client', vIt: p.client, vEn: p.clientEn },
+  { it: 'Anno', en: 'Year', vIt: p.year, vEn: p.yearEn },
+  { it: 'Ruoli', en: 'Roles', vIt: p.roles, vEn: p.rolesEn },
+].filter((r) => r.vIt || r.vEn);
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
   <Showreel url={p.showreelUrl} file={p.showreelFile} wide />
   <section class="project-intro">
     <dl class="info">
-      {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {rows.map((r) => <div><dt><T it={r.it} en={r.en} /></dt><dd><T it={r.vIt || r.vEn} en={r.vEn || r.vIt} /></dd></div>)}
     </dl>
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
