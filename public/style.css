@@ -152,3 +152,8 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
   .bar.foot { grid-template-areas: "mid contact"; padding: 24px 0 16px; }
   .bar.foot > span { display: none; }
 }
+
+/* Video dentro la galleria del progetto */
+.vid { --r: 1.7778; flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; }
+.vid-box { width: 100%; background: var(--muted); border-radius: 3px; overflow: hidden; }
+.vid-box video, .vid-box iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }

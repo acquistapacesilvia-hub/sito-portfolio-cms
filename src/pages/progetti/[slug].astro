@@ -3,7 +3,8 @@ import Base from '../../components/Base.astro';
 import T from '../../components/T.astro';
 import Showreel from '../../components/Showreel.astro';
 import { q, img } from '../../lib/sanity';
-import { ratio } from '../../lib/util';
+import { ratio, embedUrl, fileUrl } from '../../lib/util';
+const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 
 export async function getStaticPaths() {
   const list = (await q(`*[_type=="project" && defined(slug.current)]{"slug": slug.current}`)) || [];
@@ -26,7 +27,18 @@ const rows = [
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
-    {(p.gallery || []).filter((g: any) => g?.asset).map((g: any) => (
+    {(p.gallery || []).map((g: any) => g?._type === 'galleryVideo' ? (() => {
+      const file = fileUrl(g.file), embed = file ? '' : embedUrl(g.url || '');
+      const r = FORMATS[g.format] || FORMATS.wide;
+      return (file || embed) ? (
+        <div class="vid" style={`--r:${r}`}>
+          <div class="vid-box" style={`aspect-ratio:${r}`}>
+            {file && <video src={file} controls={!g.loop} autoplay={!!g.loop} muted={!!g.loop} loop={!!g.loop} playsinline preload="metadata"></video>}
+            {embed && <iframe src={embed} title="Video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
+          </div>
+        </div>
+      ) : null;
+    })() : !g?.asset ? null : (
       <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(g)}`}>
         <div class="thumb"><img src={img(g, 900)} data-full={img(g, 2400)} alt={p.title || ''} loading="lazy" /></div>
       </button>

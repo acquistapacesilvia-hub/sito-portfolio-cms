@@ -23,6 +23,22 @@ const showreelFile = defineField({
   description: 'Carica un mp4 (meglio sotto i 60 MB). Se c\'è un video caricato, ha la precedenza sul link.',
 });
 
+const galleryVideo = defineType({
+  name: 'galleryVideo', title: 'Video', type: 'object',
+  fields: [
+    defineField({ name: 'file', title: 'Carica il video', type: 'file', options: { accept: 'video/mp4,video/webm' },
+      description: 'Un mp4 (meglio sotto i 60 MB). Se carichi un file, ha la precedenza sul link.' }),
+    defineField({ name: 'url', title: 'Oppure link YouTube / Vimeo', type: 'url' }),
+    defineField({ name: 'format', title: 'Formato del video', type: 'string', initialValue: 'wide',
+      options: { layout: 'radio', list: [
+        { title: 'Orizzontale 16:9', value: 'wide' }, { title: 'Verticale 9:16', value: 'tall' },
+        { title: 'Quadrato 1:1', value: 'square' }, { title: 'Verticale 4:5', value: 'portrait' } ] } }),
+    defineField({ name: 'loop', title: 'Parte da solo, in loop e senza audio', type: 'boolean', initialValue: false,
+      description: 'Se è spento, il video ha i comandi (play, audio, schermo intero).' }),
+  ],
+  preview: { select: { title: 'format' }, prepare: ({ title }) => ({ title: 'Video (' + (title || 'wide') + ')' }) },
+});
+
 const project = defineType({
   name: 'project', title: 'Progetto', type: 'document',
   fields: [
@@ -43,8 +59,8 @@ const project = defineType({
     defineField({ name: 'roles', title: 'Ruoli (italiano)', type: 'string' }),
     defineField({ name: 'rolesEn', title: 'Roles (English)', type: 'string', description: 'Es. Visual Research - Photography - Editorial. Se lo lasci vuoto, il sito usa il testo italiano.' }),
     defineField({ name: 'description', title: 'Descrizione', type: 'localizedText' }),
-    defineField({ name: 'gallery', title: 'Galleria foto', type: 'array', of: [{ type: 'image', options: { hotspot: true } }], options: { layout: 'grid' },
-      description: 'Le foto compaiono sul sito nello stesso ordine che vedi qui. Per spostarle, trascinale con la maniglia (i sei puntini) in alto a sinistra di ogni foto.' }),
+    defineField({ name: 'gallery', title: 'Galleria (foto e video)', type: 'array', of: [{ type: 'image', options: { hotspot: true } }, { type: 'galleryVideo' }], options: { layout: 'grid' },
+      description: 'Per aggiungere un video usa il pulsante Add item e scegli Video. Foto e video compaiono sul sito nello stesso ordine che vedi qui. Per spostarle, trascinale con la maniglia (i sei puntini) in alto a sinistra di ogni foto.' }),
   ],
   preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
 });
@@ -88,6 +104,6 @@ const contact = defineType({
 });
 
 export const schemaTypes = [
-  localizedText, project, archiveImage, home,
+  localizedText, galleryVideo, project, archiveImage, home,
   sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
 ];
