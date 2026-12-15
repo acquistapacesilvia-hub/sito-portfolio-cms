@@ -22,14 +22,28 @@ const locEn = c.location?.en || 'Valtellina, Lombardy\navailable worldwide';
       </p>
     </div>
   </section>
-  <section class="boxes">
-    <div class="box">
-      <h2><T it={"Raccontami\ndel tuo progetto…"} en={"Tell me\nabout your project…"} /></h2>
-      <a class="mail" href={`mailto:${collab}`}>{collab}</a>
-    </div>
-    <div class="box">
-      <h2><T it={"Raccontami\nuna storia…"} en={"Tell me\na story…"} /></h2>
-      <a class="mail" href={`mailto:${hello}`}>{hello}</a>
-    </div>
+  <section class="rows" aria-label="Contatti">
+    <a class="crow" href={`mailto:${collab}`}>
+      <span class="crow-label"><T it="01 / Progetti" en="01 / Projects" /></span>
+      <span class="crow-main">
+        <h2><T it={"Raccontami\ndel tuo progetto…"} en={"Tell me\nabout your project…"} /></h2>
+        <span class="mail">{collab}</span>
+      </span>
+      <span class="crow-side">
+        <span class="crow-text"><T it="Campagne, editoriali, ritratti, cataloghi. Scrivimi di cosa si tratta, quando e dove." en="Campaigns, editorials, portraits, catalogues. Tell me what it is about, when and where." /></span>
+        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
+      </span>
+    </a>
+    <a class="crow" href={`mailto:${hello}`}>
+      <span class="crow-label"><T it="02 / Storie" en="02 / Stories" /></span>
+      <span class="crow-main">
+        <h2><T it={"Raccontami\nuna storia…"} en={"Tell me\na story…"} /></h2>
+        <span class="mail">{hello}</span>
+      </span>
+      <span class="crow-side">
+        <span class="crow-text"><T it="Una comunità, un luogo, qualcosa che merita di essere visto. Scrivimi anche senza budget." en="A community, a place, something worth seeing. Write to me even without a budget." /></span>
+        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
+      </span>
+    </a>
   </section>
 </Base>

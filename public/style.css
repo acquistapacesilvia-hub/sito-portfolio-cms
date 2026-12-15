@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Pagina contatti */
 .contact[aria-current="page"] { font-weight: 800; }
-.contact-info, .boxes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.8%; }
+.contact-info { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.8%; }
 .contact-info { margin-top: clamp(40px, 8vw, 120px); font-family: "Geist Mono", monospace; font-weight: 500;
   font-size: clamp(.75rem, 1.35vw, 1.25rem); line-height: 1.1; color: var(--muted); }
 .contact-info p { max-width: 28em; }
@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .main-projects { grid-template-columns: 1fr; }
   .archive { grid-template-columns: repeat(3, 1fr); }
   .arch { width: 80%; }
-  .project-intro, .gallery, .contact-info, .boxes { grid-template-columns: 1fr; }
+  .project-intro, .gallery, .contact-info { grid-template-columns: 1fr; }
   .contact-info { row-gap: 16px; }
   .boxes { row-gap: 24px; }
   .showreel { aspect-ratio: 4 / 3; }
@@ -157,3 +157,21 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .vid { --r: 1.7778; flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; }
 .vid-box { width: 100%; background: var(--muted); border-radius: 3px; overflow: hidden; }
 .vid-box video, .vid-box iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
+
+/* Contatti: righe */
+.rows { margin-top: clamp(48px, 7vw, 120px); margin-bottom: 96px; border-top: 2px solid var(--fg); }
+.crow { display: grid; grid-template-columns: minmax(110px, 160px) 1fr minmax(220px, 380px); column-gap: 32px; align-items: start;
+  padding: clamp(24px, 3vw, 44px) 0; border-bottom: 2px solid var(--fg); transition: background .2s, color .2s; }
+.crow-label { font-family: "Geist Mono", monospace; font-weight: 500; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.crow h2 { font-weight: 800; font-size: clamp(1.75rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -.02em; white-space: pre-line; }
+.crow .mail { margin-top: 16px; color: var(--muted); font-size: clamp(1rem, 1.9vw, 1.75rem); }
+.crow-side { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; font-family: "Geist Mono", monospace; font-weight: 500; }
+.crow-text { font-size: .875rem; line-height: 1.55; }
+.crow-btn { border: 2px solid currentColor; padding: 10px 18px; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.crow:hover { background: var(--fg); color: var(--bg); }
+.crow:hover .mail, .crow:hover .crow-label { color: var(--bg); }
+.crow:hover .crow-btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+@media (max-width: 720px) {
+  .crow { grid-template-columns: 1fr; row-gap: 16px; }
+  .crow-side { gap: 14px; }
+}
