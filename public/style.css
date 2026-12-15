@@ -188,7 +188,7 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 }
 
 /* Sequenze di foto sulla stessa riga */
-.seq { --r: 1.6; flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; display: flex; gap: 16px; align-items: flex-start; }
+.seq { --r: 1.6; flex: 1 1 100%; max-width: calc(var(--r) * 78vh); min-width: 0; display: flex; gap: 16px; align-items: flex-start; }
 .seq > .zoom { flex: var(--r) 1 0%; }
 
 /* Video: a tutta larghezza e ingrandibili */
@@ -202,3 +202,6 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 @media (hover: none) { .vid-zoom { opacity: 1; } }
 .lb-stage video { max-width: 100%; max-height: 100%; background: #000; }
 .lb-stage iframe { width: min(92vw, calc(80vh * 16 / 9)); aspect-ratio: 16 / 9; border: 0; background: #000; }
+
+/* Verticali/quadrati: non più alti del 70% dello schermo */
+.vid:not(.vid-full) { flex: 0 1 min(100%, calc(var(--r) * 70vh)); }

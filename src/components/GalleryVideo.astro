@@ -3,7 +3,7 @@ import { embedUrl, fileUrl } from '../lib/util';
 const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const { g } = Astro.props;
 const file = fileUrl(g?.file), embed = file ? '' : embedUrl(g?.url || '');
-const full = g?.format === 'full';
+const full = !g?.format || g.format === 'full' || g.format === 'wide'; // orizzontali: da soli su una riga, a tutta larghezza
 const r = full ? 16 / 9 : FORMATS[g?.format] || FORMATS.wide;
 const boxStyle = full && file ? undefined : `aspect-ratio:${r}`;
 ---
