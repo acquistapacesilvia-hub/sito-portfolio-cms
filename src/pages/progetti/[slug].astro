@@ -3,8 +3,8 @@ import Base from '../../components/Base.astro';
 import T from '../../components/T.astro';
 import Showreel from '../../components/Showreel.astro';
 import { q, img } from '../../lib/sanity';
-import { ratio, embedUrl, fileUrl } from '../../lib/util';
-const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
+import GalleryVideo from '../../components/GalleryVideo.astro';
+import { ratio } from '../../lib/util';
 
 export async function getStaticPaths() {
   const list = (await q(`*[_type=="project" && defined(slug.current)]{"slug": slug.current}`)) || [];
@@ -17,6 +17,19 @@ const rows = [
   { it: 'Anno', en: 'Year', vIt: p.year, vEn: p.yearEn },
   { it: 'Ruoli', en: 'Roles', vIt: p.roles, vEn: p.rolesEn },
 ].filter((r) => r.vIt || r.vEn);
+// Le foto con "Sequenza" spuntata si uniscono alla precedente sulla stessa riga
+const blocks: any[] = [];
+for (const g of p.gallery || []) {
+  if (g?._type === 'galleryVideo') { blocks.push({ kind: 'video', g }); continue; }
+  if (!g?.asset) continue;
+  const last = blocks[blocks.length - 1];
+  if (g.withPrevious && last && last.kind === 'img') blocks[blocks.length - 1] = { kind: 'seq', items: [last.g, g] };
+  else if (g.withPrevious && last && last.kind === 'seq') last.items.push(g);
+  else blocks.push({ kind: 'img', g });
+}
+const zoom = (g: any) => (
+  { r: ratio(g), small: img(g, 900), full: img(g, 2400) }
+);
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
   <Showreel url={p.showreelUrl} file={p.showreelFile} wide />
@@ -27,22 +40,19 @@ const rows = [
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
-    {(p.gallery || []).map((g: any) => g?._type === 'galleryVideo' ? (() => {
-      const file = fileUrl(g.file), embed = file ? '' : embedUrl(g.url || '');
-      const r = FORMATS[g.format] || FORMATS.wide;
-      return (file || embed) ? (
-        <div class="vid" style={`--r:${r}`}>
-          <div class="vid-box" style={`aspect-ratio:${r}`}>
-            {file && <video src={file} controls={!g.loop} autoplay={!!g.loop} muted={!!g.loop} loop={!!g.loop} playsinline preload="metadata"></video>}
-            {embed && <iframe src={embed} title="Video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
-          </div>
-        </div>
-      ) : null;
-    })() : !g?.asset ? null : (
-      <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(g)}`}>
-        <div class="thumb"><img src={img(g, 900)} data-full={img(g, 2400)} alt={p.title || ''} loading="lazy" /></div>
+    {blocks.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : b.kind === 'seq' ? (
+      <div class="seq" style={`--r:${b.items.reduce((n: number, g: any) => n + ratio(g), 0)}`}>
+        {b.items.map((g: any) => { const z = zoom(g); return (
+          <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
+            <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
+          </button>
+        ); })}
+      </div>
+    ) : (() => { const z = zoom(b.g); return (
+      <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
+        <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
       </button>
-    ))}
+    ); })())}
     <i class="fill"></i>
   </section>
 </Base>

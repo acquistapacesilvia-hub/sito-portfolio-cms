@@ -36,7 +36,7 @@ document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListen
 
 /* Archivio e gallerie dei progetti: le immagini si ingrandiscono (Esc per chiudere, frecce per scorrere) */
 (function () {
-  var items = [].slice.call(document.querySelectorAll('.arch, .zoom'));
+  var items = [].slice.call(document.querySelectorAll('.arch, .zoom, .vid-zoom'));
   if (!items.length) return;
   var box = document.createElement('div');
   box.className = 'lightbox'; box.hidden = true;
@@ -50,9 +50,15 @@ document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListen
 
   function show(i) {
     current = (i + items.length) % items.length;
-    var img = items[current].querySelector('img'), el;
+    var it = items[current], img = it.querySelector('img'), el;
     stage.innerHTML = '';
-    if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
+    if (it.classList.contains('vid-zoom')) {
+      if (it.dataset.file) {
+        el = document.createElement('video'); el.src = it.dataset.file; el.controls = true; el.autoplay = true; el.playsInline = true;
+        if (it.dataset.loop) { el.loop = true; el.muted = true; }
+      } else { el = document.createElement('iframe'); el.src = it.dataset.embed; el.title = 'Video'; el.allow = 'fullscreen; picture-in-picture'; el.allowFullscreen = true; }
+      var src = it.closest('.vid-box') && it.closest('.vid-box').querySelector('video'); if (src) src.pause();
+    } else if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
     else { el = document.createElement('div'); el.className = 'thumb lb-placeholder'; }
     stage.appendChild(el);
   }
