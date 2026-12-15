@@ -215,3 +215,10 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .archive .vid-full .vid-box video { max-height: none; width: 100%; }
 .archive .fill { display: none; }
 @media (max-width: 720px) { .archive { column-width: auto; column-count: 2; column-gap: 12px; } .archive .arch, .archive .vid { width: 100%; margin-bottom: 12px; } }
+
+/* Archivio: link a un post (Instagram), si apre in una nuova scheda */
+.arch-link { display: block; width: 100%; margin: 0 0 16px; break-inside: avoid; }
+.arch-link .thumb { position: relative; overflow: hidden; }
+.arch-link-label { display: block; margin-top: 6px; font-family: "Geist Mono", monospace; font-weight: 500; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.arch-link:hover .arch-link-label, .arch-link:focus-visible .arch-link-label { color: var(--fg); text-decoration: underline; }
+@media (max-width: 720px) { .arch-link { margin-bottom: 12px; } }

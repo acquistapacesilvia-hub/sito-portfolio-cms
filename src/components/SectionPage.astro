@@ -12,7 +12,7 @@ const projects = (await q(
   `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current, period, categories, cover}`,
   { s: section })) || [];
 const archiveAll = (await q(`*[_id==$aid][0].images`, { aid: section === 'reportage' ? 'archiveReportage' : 'archiveCommercial' })) || [];
-const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?.asset);
+const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?._type === 'archiveLink' ? (a.image?.asset && /^https:\/\//.test(a.url || '')) : a?.asset);
 ---
 <Base title={title} active={active} footer>
   <Showreel url={page.showreelUrl} file={page.showreelFile} wide />
@@ -38,6 +38,11 @@ const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fil
   <section class="archive" aria-label="Archivio">
     {archive.map((a: any) => a._type === 'galleryVideo' ? (
       <GalleryVideo g={a} />
+    ) : a._type === 'archiveLink' ? (
+      <a class="arch-link" href={a.url} target="_blank" rel="noopener noreferrer">
+        <div class="thumb"><img src={img(a.image, 600)} alt={a.label || 'Instagram'} loading="lazy" /></div>
+        <span class="arch-link-label">{a.label || 'Instagram'} ↗</span>
+      </a>
     ) : (
       <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(a)}`}>
         <div class="thumb"><img src={img(a, 600)} data-full={img(a, 2400)} alt={a.alt || ''} loading="lazy" /></div>

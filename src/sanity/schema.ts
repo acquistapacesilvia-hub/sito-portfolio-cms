@@ -48,6 +48,18 @@ const galleryVideo = defineType({
   preview: { select: { title: 'format' }, prepare: ({ title }) => ({ title: 'Video (' + (title || 'wide') + ')' }) },
 });
 
+const archiveLink = defineType({
+  name: 'archiveLink', title: 'Link a un post (Instagram)', type: 'object',
+  fields: [
+    defineField({ name: 'image', title: 'Immagine di anteprima', type: 'image', options: { hotspot: true },
+      description: 'Carica la foto o uno screenshot del post: è quello che si vede nell\'archivio.', validation: (r) => r.required() }),
+    defineField({ name: 'url', title: 'Link del post', type: 'url', description: 'Incolla l\'indirizzo del post Instagram (comincia con https://).',
+      validation: (r) => r.required().uri({ scheme: ['https'] }) }),
+    defineField({ name: 'label', title: 'Scritta sotto l\'immagine (facoltativa)', type: 'string', initialValue: 'Instagram' }),
+  ],
+  preview: { select: { media: 'image', title: 'label', subtitle: 'url' }, prepare: ({ media, title, subtitle }) => ({ media, title: title || 'Link', subtitle }) },
+});
+
 const project = defineType({
   name: 'project', title: 'Progetto', type: 'document',
   fields: [
@@ -80,7 +92,7 @@ const archiveDoc = (name: string, title: string) =>
     fields: [
       defineField({ name: 'images', title: 'Foto e video (' + title + ')', type: 'array', options: { layout: 'grid' },
         description: 'Trascina qui più foto insieme. Per un video usa Add item e scegli Video. Compaiono sul sito nello stesso ordine che vedi qui: per spostarli, trascinali con la maniglia (i sei puntini).',
-        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }] }, { type: 'galleryVideo' }] }),
+        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }] }, { type: 'galleryVideo' }, { type: 'archiveLink' }] }),
     ],
     preview: { prepare: () => ({ title }) },
   });
@@ -113,7 +125,7 @@ const contact = defineType({
 });
 
 export const schemaTypes = [
-  localizedText, galleryVideo, project,
+  localizedText, galleryVideo, archiveLink, project,
   archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
   sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
 ];
