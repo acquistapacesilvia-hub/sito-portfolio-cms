@@ -18,6 +18,22 @@ if (themeBtn) themeBtn.addEventListener('click', function () {
 });
 render();
 
+/* Pagina contatti: il testo intro arriva al massimo fino alla fine del titolo (i puntini di sospensione) */
+function fitIntro() {
+  var ci = document.querySelector('.contact-info'), h = document.querySelector('.crow h2');
+  if (!ci || !h) return;
+  if (window.innerWidth <= 720) { ci.style.removeProperty('--intro-w'); return; }
+  var sp = [].slice.call(h.children).filter(function (e) { return e.offsetParent !== null; })[0] || h;
+  var r = document.createRange(); r.selectNodeContents(sp);
+  var w = r.getBoundingClientRect().right - ci.getBoundingClientRect().left;
+  if (w > 100) ci.style.setProperty('--intro-w', Math.round(w) + 'px');
+}
+fitIntro();
+window.addEventListener('resize', fitIntro);
+window.addEventListener('load', fitIntro);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitIntro);
+document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(fitIntro, 0); }); });
+
 /* Archivio e gallerie dei progetti: le immagini si ingrandiscono (Esc per chiudere, frecce per scorrere) */
 (function () {
   var items = [].slice.call(document.querySelectorAll('.arch, .zoom'));

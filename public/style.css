@@ -70,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .contact-info { --tfs: clamp(1.75rem, 3.6vw, 3.25rem); display: grid; grid-template-columns: 1fr minmax(220px, 380px); column-gap: 32px; align-items: start;
   margin-top: clamp(24px, 4vw, 56px); font-family: "Geist Mono", monospace; font-weight: 500; font-size: .875rem; line-height: 1.55; color: var(--muted); }
 /* il testo arriva al massimo fino ai puntini del titolo "Raccontami del tuo progetto…" */
-.contact-info > p { max-width: calc(192px + 6.2 * var(--tfs)); color: var(--fg); }
+.contact-info > p { max-width: var(--intro-w, calc(192px + 9 * var(--tfs))); color: var(--fg); }
 .contact-info p { margin: 0; }
 .contact-info .loc { white-space: pre-line; }
 .info-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
