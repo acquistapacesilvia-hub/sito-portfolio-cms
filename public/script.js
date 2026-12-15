@@ -34,6 +34,25 @@ window.addEventListener('load', fitIntro);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitIntro);
 document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(fitIntro, 0); }); });
 
+
+/* Proporzioni delle foto: si leggono dalla foto vera appena si carica, così nessuna foto può occupare più spazio del dovuto (niente buchi) */
+(function () {
+  function fix(im) {
+    var host = im.closest('.zoom, .arch');
+    if (!host || !im.naturalWidth || !im.naturalHeight) return;
+    host.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(4));
+    var seq = host.closest('.seq');
+    if (seq) {
+      var sum = 0;
+      [].forEach.call(seq.querySelectorAll('.zoom'), function (z) { sum += parseFloat(z.style.getPropertyValue('--r')) || 0.8; });
+      seq.style.setProperty('--r', sum.toFixed(4));
+    }
+  }
+  [].forEach.call(document.querySelectorAll('.zoom img, .arch img'), function (im) {
+    if (im.complete) fix(im); else im.addEventListener('load', function () { fix(im); });
+  });
+})();
+
 /* Archivio e gallerie dei progetti: le immagini si ingrandiscono (Esc per chiudere, frecce per scorrere) */
 (function () {
   var items = [].slice.call(document.querySelectorAll('.arch, .zoom, .vid-zoom'));
