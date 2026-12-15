@@ -40,14 +40,16 @@ const zoom = (g: any) => (
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
-    {blocks.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : b.kind === 'seq' ? (
-      <div class="seq" style={`--r:${b.items.reduce((n: number, g: any) => n + ratio(g), 0)}`}>
-        {b.items.map((g: any) => { const z = zoom(g); return (
-          <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
-            <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
-          </button>
-        ); })}
-      </div>
+    {blocks.map((b: any) => b.kind === 'video' ? <><i class="fill"></i><GalleryVideo g={b.g} /></> : b.kind === 'seq' ? (
+      <><i class="fill"></i><div class="seq" style={`--r:${b.items.reduce((n: number, g: any) => n + ratio(g), 0)}`}>
+        <div class="seq-in">
+          {b.items.map((g: any) => { const z = zoom(g); return (
+            <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
+              <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
+            </button>
+          ); })}
+        </div>
+      </div></>
     ) : (() => { const z = zoom(b.g); return (
       <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
         <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
