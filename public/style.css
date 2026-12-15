@@ -207,3 +207,11 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 /* Verticali/quadrati: non più alti del 70% dello schermo */
 .vid:not(.vid-full) { flex: 0 1 min(100%, calc(var(--r) * 70vh)); }
 
+
+/* ARCHIVIO: colonne affiancate. Le foto restano intere, mai tagliate, e non può esserci nessun buco, qualunque sia la loro forma. */
+.archive { display: block; column-width: clamp(140px, 17vw, 260px); column-gap: 16px; margin-top: 40px; margin-bottom: 96px; }
+.archive .arch { display: block; width: 100%; flex: none; margin: 0 0 16px; break-inside: avoid; }
+.archive .vid { width: 100%; margin: 0 0 16px; flex: none; break-inside: avoid; }
+.archive .vid-full .vid-box video { max-height: none; width: 100%; }
+.archive .fill { display: none; }
+@media (max-width: 720px) { .archive { column-width: auto; column-count: 2; column-gap: 12px; } .archive .arch, .archive .vid { width: 100%; margin-bottom: 12px; } }
