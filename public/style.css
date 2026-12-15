@@ -141,7 +141,15 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .main-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
 .main-projects .card { flex: none; }
 .main-projects .fill { display: none; }
-@media (max-width: 720px) { .main-projects { grid-template-columns: 1fr; } }
+/* Copertine più piccole: 4 colonne su schermo grande, 3 su tablet, 2 su telefono */
+.main-projects { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 999px) { .main-projects { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) { .main-projects { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+/* Su telefono e touch non c'è l'hover: il titolo si vede sempre, sopra un velo leggero in basso */
+@media (hover: none), (max-width: 720px) {
+  .card .thumb::after { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 50%); }
+  .card-title { opacity: 1; font-size: .875rem; line-height: 1.15; }
+}
 
 /* Mobile: barra compatta su due righe (come sul sito desktop, ma ordinata)
    riga 1: nome a sinistra, Get in touch a destra | riga 2: Reportage / Commercial a sinistra, lingua e tema a destra */
