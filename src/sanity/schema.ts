@@ -65,16 +65,16 @@ const project = defineType({
   preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
 });
 
-const archiveImage = defineType({
-  name: 'archiveImage', title: 'Foto archivio', type: 'document',
-  fields: [
-    defineField({ name: 'image', title: 'Foto', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
-    defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
-    defineField({ name: 'order', title: 'Posizione (1 = prima)', type: 'number' }),
-    defineField({ name: 'alt', title: 'Descrizione breve della foto', type: 'string' }),
-  ],
-  preview: { select: { title: 'alt', subtitle: 'section', media: 'image' } },
-});
+const archiveDoc = (name: string, title: string) =>
+  defineType({
+    name, title, type: 'document',
+    fields: [
+      defineField({ name: 'images', title: 'Foto e video (' + title + ')', type: 'array', options: { layout: 'grid' },
+        description: 'Trascina qui più foto insieme. Per un video usa Add item e scegli Video. Compaiono sul sito nello stesso ordine che vedi qui: per spostarli, trascinali con la maniglia (i sei puntini).',
+        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }] }, { type: 'galleryVideo' }] }),
+    ],
+    preview: { prepare: () => ({ title }) },
+  });
 
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
@@ -104,6 +104,7 @@ const contact = defineType({
 });
 
 export const schemaTypes = [
-  localizedText, galleryVideo, project, archiveImage, home,
+  localizedText, galleryVideo, project,
+  archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
   sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
 ];

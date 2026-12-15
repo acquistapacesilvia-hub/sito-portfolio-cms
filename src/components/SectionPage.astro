@@ -3,16 +3,15 @@ import Base from './Base.astro';
 import T from './T.astro';
 import Showreel from './Showreel.astro';
 import { q, img } from '../lib/sanity';
-import { ratio } from '../lib/util';
+import { ratio, embedUrl, fileUrl } from '../lib/util';
+const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const { section, pageId, title, active } = Astro.props;
 const page = (await q(`*[_id==$id][0]`, { id: pageId })) || {};
 const projects = (await q(
   `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current, period, categories, cover}`,
   { s: section })) || [];
-const archiveAll = (await q(
-  `*[_type=="archiveImage" && section==$s] | order(coalesce(order, 999) asc, _createdAt desc){image, alt}`,
-  { s: section })) || [];
-const archive = archiveAll.filter((a: any) => a.image?.asset);
+const archiveAll = (await q(`*[_id==$aid][0].images`, { aid: section === 'reportage' ? 'archiveReportage' : 'archiveCommercial' })) || [];
+const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?.asset);
 ---
 <Base title={title} active={active} footer>
   <Showreel url={page.showreelUrl} file={page.showreelFile} wide />
@@ -36,9 +35,20 @@ const archive = archiveAll.filter((a: any) => a.image?.asset);
   </section>
 
   <section class="archive" aria-label="Archivio">
-    {archive.map((a: any) => (
-      <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(a.image)}`}>
-        <div class="thumb"><img src={img(a.image, 600)} data-full={img(a.image, 2400)} alt={a.alt || ''} loading="lazy" /></div>
+    {archive.map((a: any) => a._type === 'galleryVideo' ? (() => {
+      const file = fileUrl(a.file), embed = file ? '' : embedUrl(a.url || '');
+      const r = FORMATS[a.format] || FORMATS.wide;
+      return (
+        <div class="vid" style={`--r:${r}`}>
+          <div class="vid-box" style={`aspect-ratio:${r}`}>
+            {file && <video src={file} controls={!a.loop} autoplay={!!a.loop} muted={!!a.loop} loop={!!a.loop} playsinline preload="metadata"></video>}
+            {embed && <iframe src={embed} title="Video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
+          </div>
+        </div>
+      );
+    })() : (
+      <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(a)}`}>
+        <div class="thumb"><img src={img(a, 600)} data-full={img(a, 2400)} alt={a.alt || ''} loading="lazy" /></div>
       </button>
     ))}
     {archive.length === 0 && Array.from({ length: 10 }).map(() => (

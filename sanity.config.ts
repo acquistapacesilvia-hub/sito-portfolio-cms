@@ -8,6 +8,10 @@ const singles = [
   { id: 'commercialPage', type: 'commercialPage', title: 'Pagina Commercial' },
   { id: 'contact', type: 'contact', title: 'Get in touch' },
 ];
+const archives = [
+  { id: 'archiveReportage', type: 'archiveReportage', title: 'Archivio Reportage' },
+  { id: 'archiveCommercial', type: 'archiveCommercial', title: 'Archivio Commercial' },
+];
 
 export default defineConfig({
   name: 'default',
@@ -25,7 +29,9 @@ export default defineConfig({
             ),
             S.divider(),
             S.documentTypeListItem('project').title('Progetti'),
-            S.documentTypeListItem('archiveImage').title('Archivio (foto)'),
+            ...archives.map((s) =>
+              S.listItem().title(s.title).id(s.id).child(S.document().schemaType(s.type).documentId(s.id))
+            ),
           ]),
     }),
   ],
