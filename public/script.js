@@ -2,8 +2,7 @@ var root = document.documentElement;
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
 function render() {
-  var label = document.getElementById('themeLabel');
-  if (label) label.textContent = root.dataset.theme === 'dark' ? 'Dark' : 'Light';
+  document.querySelectorAll('.themeLabel').forEach(function (label) { label.textContent = root.dataset.theme === 'dark' ? 'Dark' : 'Light'; });
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.setAttribute('aria-pressed', String(b.dataset.lang === root.lang));
   });
@@ -11,10 +10,33 @@ function render() {
 document.querySelectorAll('[data-lang]').forEach(function (b) {
   b.addEventListener('click', function () { root.lang = b.dataset.lang; save('lang', root.lang); render(); });
 });
-var themeBtn = document.getElementById('theme');
-if (themeBtn) themeBtn.addEventListener('click', function () {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  save('theme', root.dataset.theme); render();
+document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('theme', root.dataset.theme); render();
+  });
+});
+
+/* Menu su telefono: una sola riga in alto, le voci si aprono a tutto schermo */
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  if (!btn || !menu) return;
+  function set(open) {
+    menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function () { set(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 720) set(false); });
+})();
+
+/* Testo lungo su telefono: si apre con "Leggi tutto" */
+document.querySelectorAll('.more').forEach(function (m) {
+  m.addEventListener('click', function () {
+    var p = m.previousElementSibling; if (!p) return;
+    var open = p.classList.toggle('open'); m.setAttribute('aria-expanded', String(open));
+  });
 });
 render();
 

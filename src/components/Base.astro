@@ -34,11 +34,23 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
     <div class="end">
       <div class="tools">
         <span class="lang"><button type="button" data-lang="it">IT</button> / <button type="button" data-lang="en">EN</button></span>
-        <button type="button" id="theme"><span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span></button>
+        <button type="button" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>
       </div>
       <a class="contact" href="/contatti" aria-current={cur('contact')}>→ Get in touch ←</a>
     </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-open"><T it="Menu" en="Menu" /></span><span class="mb-close"><T it="Chiudi" en="Close" /></span></button>
   </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="/reportage" aria-current={cur('r')}>Reportage</a>
+      <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+      <a href="/contatti" aria-current={cur('contact')}>Get in touch</a>
+    </nav>
+    <div class="menu-tools">
+      <span class="lang"><button type="button" data-lang="it">IT</button> / <button type="button" data-lang="en">EN</button></span>
+      <button type="button" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>
+    </div>
+  </div>
   <main><slot /></main>
   {footer && (
     <footer class="bar foot">

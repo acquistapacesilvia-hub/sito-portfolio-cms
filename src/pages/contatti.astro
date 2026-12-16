@@ -15,7 +15,8 @@ const locEn = c.location?.en || 'Valtellina, Lombardy\navailable worldwide';
 ---
 <Base title="Get in touch — Silvia Acquistapace" active="contact">
   <section class={`contact-info${meVideo ? ' has-video' : ''}`} aria-label="Informazioni">
-    <p><T it={introIt} en={c.intro?.en} /></p>
+    <p class="bio"><T it={introIt} en={c.intro?.en} /></p>
+    <button type="button" class="more" aria-expanded="false"><span class="m-open"><T it="Leggi tutto +" en="Read more +" /></span><span class="m-close"><T it="Meno −" en="Less −" /></span></button>
     <div class="info-cols">
       {meVideo && <video class="me-video" src={meVideo} autoplay muted loop playsinline preload="metadata" aria-label="Video di presentazione"></video>}
       <div class="info-text">

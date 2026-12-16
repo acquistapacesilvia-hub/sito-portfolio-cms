@@ -19,7 +19,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mid:not(:has([aria-current])) a { color: var(--fg); }
 .lang button { color: var(--muted); }
 .lang button[aria-pressed="true"] { color: var(--fg); font-weight: 800; }
-#theme { display: inline-flex; align-items: center; gap: 6px; }
+[data-theme-btn] { display: inline-flex; align-items: center; gap: 6px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fg); }
 :root[data-theme="dark"] .dot { background: var(--fg); }
 
@@ -242,3 +242,29 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .me-video { display: block; width: auto; height: auto; max-width: min(100%, 260px); max-height: 17vh; border-radius: 3px; background: var(--muted); }
 .contact-info.has-video { grid-template-columns: 1fr 380px; }
 @media (max-width: 720px) { .contact-info.has-video { grid-template-columns: 1fr; } }
+
+/* Menu: nascosto su desktop */
+.menu-btn, .menu, .more { display: none; }
+.menu-btn .mb-close, .more .m-close { display: none; }
+.menu-btn[aria-expanded="true"] .mb-open, .more[aria-expanded="true"] .m-open { display: none; }
+.menu-btn[aria-expanded="true"] .mb-close, .more[aria-expanded="true"] .m-close { display: inline; }
+
+@media (max-width: 720px) {
+  /* Telefono: una sola riga, nome a sinistra e Menu a destra */
+  .bar:not(.foot) { grid-template-columns: 1fr auto; grid-template-areas: "brand btn"; padding: 14px 0; position: relative; z-index: 60; }
+  .bar:not(.foot) .mid, .bar:not(.foot) .end { display: none; }
+  .bar .brand { grid-area: brand; }
+  .menu-btn { display: block; grid-area: btn; justify-self: end; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .menu { position: fixed; inset: 0; z-index: 50; background: var(--bg); padding: 88px 16px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .menu[hidden] { display: none; }
+  .menu nav { display: grid; gap: 4px; }
+  .menu nav a { font-family: "Geist", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.25rem, 12vw, 3.5rem); line-height: 1.05; letter-spacing: -.02em; }
+  .menu nav a[aria-current] { color: var(--muted); }
+  .menu-tools { display: flex; gap: 24px; font-size: 13px; text-transform: uppercase; }
+  .menu-tools button { font: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  body.menu-open { overflow: hidden; }
+
+  /* Testo di presentazione: 5 righe e "Leggi tutto" */
+  .bio:not(.open) { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { display: block; justify-self: start; font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; font-size: .75rem; letter-spacing: .04em; }
+}
