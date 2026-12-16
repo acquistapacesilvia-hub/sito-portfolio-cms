@@ -21,11 +21,24 @@ const rows = [
 const blocks: any[] = [];
 for (const g of p.gallery || []) {
   if (g?._type === 'galleryVideo') { blocks.push({ kind: 'video', g }); continue; }
+  if (g?._type === 'gallerySequence') {
+    const items = (g.images || []).filter((x: any) => x?.asset);
+    if (items.length) blocks.push({ kind: 'seq', items });
+    continue;
+  }
   if (!g?.asset) continue;
   const last = blocks[blocks.length - 1];
   if (g.withPrevious && last && last.kind === 'img') blocks[blocks.length - 1] = { kind: 'seq', items: [last.g, g] };
   else if (g.withPrevious && last && last.kind === 'seq') last.items.push(g);
   else blocks.push({ kind: 'img', g });
+}
+// Gruppi: i video spezzano la galleria, le foto tra un video e l'altro formano un gruppo di righe
+const groups: any[] = [];
+for (const b of blocks) {
+  if (b.kind === 'video') { groups.push(b); continue; }
+  let last = groups[groups.length - 1];
+  if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
+  last.units.push({ items: b.kind === 'seq' ? b.items : [b.g] });
 }
 const zoom = (g: any) => (
   { r: ratio(g), small: img(g, 900), full: img(g, 2400) }
@@ -40,21 +53,18 @@ const zoom = (g: any) => (
     <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
-    {blocks.map((b: any) => b.kind === 'video' ? <><i class="fill"></i><GalleryVideo g={b.g} /></> : b.kind === 'seq' ? (
-      <><i class="fill"></i><div class="seq" style={`--r:${b.items.reduce((n: number, g: any) => n + ratio(g), 0)}`}>
-        <div class="seq-in">
-          {b.items.map((g: any) => { const z = zoom(g); return (
-            <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
-              <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
-            </button>
-          ); })}
-        </div>
-      </div></>
-    ) : (() => { const z = zoom(b.g); return (
-      <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
-        <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
-      </button>
-    ); })())}
-    <i class="fill"></i>
+    {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : (
+      <div class="jgroup">
+        {b.units.map((u: any) => (
+          <div class="unit" style={`--r:${u.items.reduce((n: number, g: any) => n + ratio(g), 0)}`} data-n={u.items.length}>
+            {u.items.map((g: any) => { const z = zoom(g); return (
+              <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
+                <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
+              </button>
+            ); })}
+          </div>
+        ))}
+      </div>
+    ))}
   </section>
 </Base>

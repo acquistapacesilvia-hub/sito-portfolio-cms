@@ -222,3 +222,11 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .arch-link-label { display: block; margin-top: 6px; font-family: "Geist Mono", monospace; font-weight: 500; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .arch-link:hover .arch-link-label, .arch-link:focus-visible .arch-link-label { color: var(--fg); text-decoration: underline; }
 @media (max-width: 720px) { .arch-link { margin-bottom: 12px; } }
+
+/* Galleria progetto: righe giustificate (calcolate da script.js). Le sequenze restano sempre unite nella stessa riga. */
+.gallery { display: block; }
+.gallery .jgroup { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+.gallery .unit { display: flex; gap: 16px; align-items: flex-start; flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; }
+.gallery .unit .zoom { flex: calc(var(--r) * 1000) 1 0%; width: 100%; min-width: 0; }
+.gallery .vid { margin: 0 0 16px; }
+.gallery .vid:not(.vid-full) { width: min(100%, calc(var(--r) * 70vh)); flex: none; }

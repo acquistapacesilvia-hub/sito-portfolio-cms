@@ -26,10 +26,20 @@ const showreelFile = defineField({
 const galleryImage = {
   type: 'image', options: { hotspot: true },
   fields: [
-    { name: 'withPrevious', type: 'boolean', title: 'Sequenza: sulla stessa riga della foto prima', initialValue: false,
+    { name: 'withPrevious', type: 'boolean', title: 'Vecchio sistema: unita alla foto prima', initialValue: false,
+      hidden: ({ parent }: any) => !parent?.withPrevious,
       description: 'Spunta per unire questa foto alla precedente (stessa altezza, una accanto all\'altra). Usalo per le sequenze.' },
   ],
 };
+
+const gallerySequence = defineType({
+  name: 'gallerySequence', title: 'Sequenza (più foto insieme)', type: 'object',
+  fields: [
+    defineField({ name: 'images', title: 'Foto della sequenza', type: 'array', of: [{ type: 'image', options: { hotspot: true } }], options: { layout: 'grid' },
+      description: 'Trascina qui tutte le foto della sequenza. Sul sito restano sempre vicine, nell\'ordine che vedi qui.', validation: (r) => r.min(2) }),
+  ],
+  preview: { select: { images: 'images' }, prepare: ({ images }: any) => ({ title: `Sequenza di ${images?.length || 0} foto`, media: images?.[0] }) },
+});
 
 const galleryVideo = defineType({
   name: 'galleryVideo', title: 'Video', type: 'object',
@@ -80,7 +90,7 @@ const project = defineType({
     defineField({ name: 'roles', title: 'Ruoli (italiano)', type: 'string' }),
     defineField({ name: 'rolesEn', title: 'Roles (English)', type: 'string', description: 'Es. Visual Research - Photography - Editorial. Se lo lasci vuoto, il sito usa il testo italiano.' }),
     defineField({ name: 'description', title: 'Descrizione', type: 'localizedText' }),
-    defineField({ name: 'gallery', title: 'Galleria (foto e video)', type: 'array', of: [galleryImage, { type: 'galleryVideo' }], options: { layout: 'grid' },
+    defineField({ name: 'gallery', title: 'Galleria (foto e video)', type: 'array', of: [galleryImage, { type: 'gallerySequence' }, { type: 'galleryVideo' }], options: { layout: 'grid' },
       description: 'Per aggiungere un video usa il pulsante Add item e scegli Video. Foto e video compaiono sul sito nello stesso ordine che vedi qui. Per spostarle, trascinale con la maniglia (i sei puntini) in alto a sinistra di ogni foto.' }),
   ],
   preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
@@ -125,7 +135,7 @@ const contact = defineType({
 });
 
 export const schemaTypes = [
-  localizedText, galleryVideo, archiveLink, project,
+  localizedText, galleryVideo, gallerySequence, archiveLink, project,
   archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
   sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
 ];

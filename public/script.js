@@ -36,17 +36,48 @@ document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListen
 
 
 /* Proporzioni delle foto: si leggono dalla foto vera appena si carica, così nessuna foto può occupare più spazio del dovuto (niente buchi) */
+/* Righe giustificate della galleria: ogni riga riempie tutta la larghezza, foto della stessa riga alla stessa altezza.
+   Le sequenze (.unit con più foto) non si spezzano mai. */
+function justify() {
+  var GAP = 16;
+  [].forEach.call(document.querySelectorAll('.gallery .jgroup'), function (g) {
+    var W = g.clientWidth; if (!W) return;
+    var target = window.innerWidth <= 720 ? 170 : Math.max(200, Math.min(420, window.innerWidth * 0.24));
+    var units = [].slice.call(g.children).map(function (u) {
+      return { el: u, R: parseFloat(u.style.getPropertyValue('--r')) || 0.8, n: +u.getAttribute('data-n') || 1 };
+    });
+    function h(row) { var R = 0, n = 0; row.forEach(function (u) { R += u.R; n += u.n; }); return (W - GAP * (n - 1)) / R; }
+    function apply(row, H) { row.forEach(function (u) { u.el.style.flex = 'none'; u.el.style.width = Math.floor(H * u.R + GAP * (u.n - 1)) + 'px'; }); }
+    var row = [], i;
+    for (i = 0; i < units.length; i++) {
+      row.push(units[i]);
+      if (h(row) <= target) {
+        if (row.length > 1) {
+          var back = row.slice(0, -1);
+          if (Math.abs(h(row) - target) > Math.abs(h(back) - target)) { apply(back, h(back)); row = [units[i]]; if (h(row) <= target) { apply(row, h(row)); row = []; } continue; }
+        }
+        apply(row, h(row)); row = [];
+      }
+    }
+    if (row.length) { var H = h(row); apply(row, H > target * 1.3 ? target : H); }
+  });
+}
+window.addEventListener('resize', justify);
+window.addEventListener('load', justify);
+justify();
+
 (function () {
   function fix(im) {
     var host = im.closest('.zoom, .arch');
     if (!host || !im.naturalWidth || !im.naturalHeight) return;
     host.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(4));
-    var seq = host.closest('.seq');
-    if (seq) {
+    var unit = host.closest('.unit');
+    if (unit) {
       var sum = 0;
-      [].forEach.call(seq.querySelectorAll('.zoom'), function (z) { sum += parseFloat(z.style.getPropertyValue('--r')) || 0.8; });
-      seq.style.setProperty('--r', sum.toFixed(4));
+      [].forEach.call(unit.querySelectorAll('.zoom'), function (z) { sum += parseFloat(z.style.getPropertyValue('--r')) || 0.8; });
+      unit.style.setProperty('--r', sum.toFixed(4));
     }
+    justify();
   }
   [].forEach.call(document.querySelectorAll('.zoom img, .arch img'), function (im) {
     if (im.complete) fix(im); else im.addEventListener('load', function () { fix(im); });
