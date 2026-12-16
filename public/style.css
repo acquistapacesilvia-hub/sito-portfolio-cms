@@ -237,6 +237,8 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .info-text a:hover { text-decoration: underline; }
 .info-text .loc { color: var(--muted); }
 .info-cols { display: block; }
-.has-video .info-cols { display: grid; grid-template-columns: clamp(84px, 8vw, 120px) 1fr; column-gap: 16px; align-items: start; }
-.has-video .info-text { grid-template-columns: 1fr; row-gap: 12px; }
-.me-video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 3px; background: var(--muted); }
+.has-video .info-cols { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 12px; width: 100%; }
+.has-video .info-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+.me-video { display: block; width: auto; height: auto; max-width: min(100%, 260px); max-height: 17vh; border-radius: 3px; background: var(--muted); }
+.contact-info.has-video { grid-template-columns: 1fr 380px; }
+@media (max-width: 720px) { .contact-info.has-video { grid-template-columns: 1fr; } }
