@@ -1,0 +1,70 @@
+---
+import Base from '../../components/Base.astro';
+import T from '../../components/T.astro';
+import Showreel from '../../components/Showreel.astro';
+import { q, img } from '../../lib/sanity';
+import GalleryVideo from '../../components/GalleryVideo.astro';
+import { ratio } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const list = (await q(`*[_type=="project" && defined(slug.current)]{"slug": slug.current}`)) || [];
+  return list.map((p: any) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const p = (await q(`*[_type=="project" && slug.current==$slug][0]`, { slug })) || {};
+const rows = [
+  { it: 'Cliente', en: 'Client', vIt: p.client, vEn: p.clientEn },
+  { it: 'Anno', en: 'Year', vIt: p.year, vEn: p.yearEn },
+  { it: 'Ruoli', en: 'Roles', vIt: p.roles, vEn: p.rolesEn },
+].filter((r) => r.vIt || r.vEn);
+// Le foto con "Sequenza" spuntata si uniscono alla precedente sulla stessa riga
+const blocks: any[] = [];
+for (const g of p.gallery || []) {
+  if (g?._type === 'galleryVideo') { blocks.push({ kind: 'video', g }); continue; }
+  if (g?._type === 'gallerySequence') {
+    const items = (g.images || []).filter((x: any) => x?.asset);
+    if (items.length) blocks.push({ kind: 'seq', items });
+    continue;
+  }
+  if (!g?.asset) continue;
+  const last = blocks[blocks.length - 1];
+  if (g.withPrevious && last && last.kind === 'img') blocks[blocks.length - 1] = { kind: 'seq', items: [last.g, g] };
+  else if (g.withPrevious && last && last.kind === 'seq') last.items.push(g);
+  else blocks.push({ kind: 'img', g });
+}
+// Gruppi: i video spezzano la galleria, le foto tra un video e l'altro formano un gruppo di righe
+const groups: any[] = [];
+for (const b of blocks) {
+  if (b.kind === 'video') { groups.push(b); continue; }
+  let last = groups[groups.length - 1];
+  if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
+  last.units.push({ items: b.kind === 'seq' ? b.items : [b.g] });
+}
+const zoom = (g: any) => (
+  { r: ratio(g), small: img(g, 900), full: img(g, 2400) }
+);
+---
+<Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
+  <Showreel url={p.showreelUrl} file={p.showreelFile} wide />
+  <section class="project-intro">
+    <dl class="info">
+      {rows.map((r) => <div><dt><T it={r.it} en={r.en} /></dt><dd><T it={r.vIt || r.vEn} en={r.vEn || r.vIt} /></dd></div>)}
+    </dl>
+    <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
+  </section>
+  <section class="gallery" aria-label="Immagini del progetto">
+    {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : (
+      <div class="jgroup">
+        {b.units.map((u: any) => (
+          <div class="unit" style={`--r:${u.items.reduce((n: number, g: any) => n + ratio(g), 0)}`} data-n={u.items.length}>
+            {u.items.map((g: any) => { const z = zoom(g); return (
+              <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
+                <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
+              </button>
+            ); })}
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+</Base>

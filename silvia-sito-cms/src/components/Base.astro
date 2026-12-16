@@ -1,0 +1,63 @@
+---
+import T from './T.astro';
+const { title = 'Silvia Acquistapace', active = null, footer = false } = Astro.props;
+const cur = (k: string) => (active === k ? 'page' : undefined);
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="Silvia Acquistapace, fotografa indipendente: reportage e progetti commerciali." />
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var l = localStorage.getItem('lang') || ((navigator.language || 'it').slice(0, 2) === 'en' ? 'en' : 'it');
+        root.dataset.theme = t; root.lang = l;
+      } catch (e) { root.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Silvia Acquistapace</a>
+    <nav class="mid" aria-label="Sezioni">
+      <a href="/reportage" aria-current={cur('r')}>Reportage</a> / <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+    </nav>
+    <div class="end">
+      <div class="tools">
+        <span class="lang"><button type="button" data-lang="it">IT</button> / <button type="button" data-lang="en">EN</button></span>
+        <button type="button" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>
+      </div>
+      <a class="contact" href="/contatti" aria-current={cur('contact')}>→ Get in touch ←</a>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-open"><T it="Menu" en="Menu" /></span><span class="mb-close"><T it="Chiudi" en="Close" /></span></button>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="/reportage" aria-current={cur('r')}>Reportage</a>
+      <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+      <a href="/contatti" aria-current={cur('contact')}>Get in touch</a>
+    </nav>
+  </div>
+  <main><slot /></main>
+  {footer && (
+    <footer class="bar foot">
+      <span></span>
+      <nav class="mid" aria-label="Sezioni">
+        <a href="/reportage" aria-current={cur('r')}>Reportage</a> / <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+      </nav>
+      <div class="end"><a class="contact" href="/contatti">→ Get in touch ←</a></div>
+    </footer>
+  )}
+  <button type="button" class="to-top" aria-label="Torna in alto"><T it="↑ In alto" en="↑ Back to top" /></button>
+  <script is:inline src="/script.js"></script>
+</body>
+</html>
