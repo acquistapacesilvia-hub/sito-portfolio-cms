@@ -126,6 +126,8 @@ const contact = defineType({
   fields: [
     defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' }),
     defineField({ name: 'location', title: 'Dove', type: 'localizedText', description: 'Es. Valtellina, Lombardia (a capo) disponibile worldwide' }),
+    defineField({ name: 'meVideo', title: 'Video su di te (piccolo, facoltativo)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+      description: 'Un mp4 breve, meglio in verticale 4:5 e sotto i 10 MB. Parte da solo, senza audio, in loop. Se lo lasci vuoto non compare.' }),
     defineField({ name: 'collabEmail', title: 'Mail per i progetti', type: 'string' }),
     defineField({ name: 'helloEmail', title: 'Mail per le storie', type: 'string' }),
     defineField({ name: 'instagram', title: 'Link Instagram', type: 'url' }),

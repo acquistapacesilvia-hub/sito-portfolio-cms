@@ -230,3 +230,13 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .gallery .unit .zoom { flex: calc(var(--r) * 1000) 1 0%; width: 100%; min-width: 0; }
 .gallery .vid { margin: 0 0 16px; }
 .gallery .vid:not(.vid-full) { width: min(100%, calc(var(--r) * 70vh)); flex: none; }
+
+/* Contatti: piccolo video su di me, accanto a luogo e social */
+.info-text { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
+.info-text a { display: block; }
+.info-text a:hover { text-decoration: underline; }
+.info-text .loc { color: var(--muted); }
+.info-cols { display: block; }
+.has-video .info-cols { display: grid; grid-template-columns: clamp(84px, 8vw, 120px) 1fr; column-gap: 16px; align-items: start; }
+.has-video .info-text { grid-template-columns: 1fr; row-gap: 12px; }
+.me-video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 3px; background: var(--muted); }
