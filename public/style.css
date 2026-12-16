@@ -251,8 +251,10 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 
 @media (max-width: 720px) {
   /* Telefono: una sola riga, nome a sinistra e Menu a destra */
-  .bar:not(.foot) { grid-template-columns: 1fr auto; grid-template-areas: "brand btn"; padding: 14px 0; position: relative; z-index: 60; }
-  .bar:not(.foot) .mid, .bar:not(.foot) .end { display: none; }
+  .bar:not(.foot) { grid-template-columns: 1fr auto auto; grid-template-areas: "brand tools btn"; column-gap: 16px; padding: 14px 0; position: relative; z-index: 60; }
+  .bar:not(.foot) .mid, .bar:not(.foot) .end .contact { display: none; }
+  .bar:not(.foot) .end { display: contents; }
+  .bar:not(.foot) .tools { grid-area: tools; justify-self: end; gap: 12px; white-space: nowrap; }
   .bar .brand { grid-area: brand; }
   .menu-btn { display: block; grid-area: btn; justify-self: end; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   .menu { position: fixed; inset: 0; z-index: 50; background: var(--bg); padding: 88px 16px 24px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -260,11 +262,16 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
   .menu nav { display: grid; gap: 4px; }
   .menu nav a { font-family: "Geist", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.25rem, 12vw, 3.5rem); line-height: 1.05; letter-spacing: -.02em; }
   .menu nav a[aria-current] { color: var(--muted); }
-  .menu-tools { display: flex; gap: 24px; font-size: 13px; text-transform: uppercase; }
-  .menu-tools button { font: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
   body.menu-open { overflow: hidden; }
 
   /* Testo di presentazione: 5 righe e "Leggi tutto" */
   .bio:not(.open) { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .more { display: block; justify-self: start; font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; font-size: .75rem; letter-spacing: .04em; }
 }
+
+/* Torna in alto: compare solo quando si è scesi molto */
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 40; font: inherit; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg); background: var(--bg); border: 1.5px solid var(--fg); padding: 8px 12px; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+body.menu-open .to-top { display: none; }
+.to-top { display: inline-flex; align-items: center; gap: 8px; }
+.to-top .tt-arrow { flex: none; }

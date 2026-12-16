@@ -166,3 +166,11 @@ justify();
   btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
   label();
 })();
+
+/* Torna in alto */
+(function () {
+  var b = document.querySelector('.to-top'); if (!b) return;
+  function check() { b.classList.toggle('show', window.scrollY > Math.max(30, Math.min(window.innerHeight * 0.6, 400, (document.documentElement.scrollHeight - window.innerHeight) * 0.5))); }
+  window.addEventListener('scroll', check, { passive: true }); check();
+  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
