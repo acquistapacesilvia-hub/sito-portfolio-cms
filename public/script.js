@@ -70,18 +70,39 @@ function justify() {
     });
     function h(row) { var R = 0, n = 0; row.forEach(function (u) { R += u.R; n += u.n; }); return (W - GAP * (n - 1)) / R; }
     function apply(row, H) { row.forEach(function (u) { u.el.style.flex = 'none'; u.el.style.width = Math.floor(H * u.R + GAP * (u.n - 1)) + 'px'; }); }
-    var row = [], i;
-    for (i = 0; i < units.length; i++) {
-      row.push(units[i]);
-      if (h(row) <= target) {
-        if (row.length > 1) {
-          var back = row.slice(0, -1);
-          if (Math.abs(h(row) - target) > Math.abs(h(back) - target)) { apply(back, h(back)); row = [units[i]]; if (h(row) <= target) { apply(row, h(row)); row = []; } continue; }
+    // Divide tutte le unita' in righe tutte giustificate, scegliendo la divisione con altezze piu' vicine a quella ideale (nessun buco sull'ultima riga)
+    var n = units.length; if (!n) return;
+    function cost(i, j) { var H = h(units.slice(i, j)), l = Math.log(H / target); return l * l; }
+    var best = null, INF = 1e18, k, j2, i2;
+    for (k = 1; k <= n; k++) {
+      var dp = [], from = [];
+      for (j2 = 0; j2 <= n; j2++) { dp.push(INF); from.push(-1); }
+      dp[0] = 0;
+      for (var r = 1; r <= k; r++) {
+        var nd = [], nf = [];
+        for (j2 = 0; j2 <= n; j2++) { nd.push(INF); nf.push(-1); }
+        for (j2 = r; j2 <= n; j2++) for (i2 = r - 1; i2 < j2; i2++) {
+          if (dp[i2] >= INF) continue;
+          var c = dp[i2] + cost(i2, j2);
+          if (c < nd[j2]) { nd[j2] = c; nf[j2] = i2; }
         }
-        apply(row, h(row)); row = [];
+        dp = nd; from.push(nf); from = from.length ? from : from;
+        if (r === k) { if (!best || dp[n] < best.c) best = { c: dp[n], k: k }; }
       }
     }
-    if (row.length) { var H = h(row); apply(row, H > target * 1.3 ? target : H); }
+    // ricostruzione con k righe
+    var cuts = [], bk = best.k;
+    (function () {
+      var D = [], F = [], r, jj, ii;
+      D[0] = []; for (jj = 0; jj <= n; jj++) D[0][jj] = jj === 0 ? 0 : INF;
+      for (r = 1; r <= bk; r++) { D[r] = []; F[r] = []; for (jj = 0; jj <= n; jj++) { D[r][jj] = INF; F[r][jj] = -1; }
+        for (jj = r; jj <= n; jj++) for (ii = r - 1; ii < jj; ii++) { if (D[r-1][ii] >= INF) continue; var c = D[r-1][ii] + cost(ii, jj); if (c < D[r][jj]) { D[r][jj] = c; F[r][jj] = ii; } } }
+      var e = n; for (r = bk; r >= 1; r--) { cuts.unshift([F[r][e], e]); e = F[r][e]; }
+    })();
+    cuts.forEach(function (c) {
+      var rw = units.slice(c[0], c[1]), H = h(rw);
+      apply(rw, H > target * 1.6 ? target : H);
+    });
   });
 }
 window.addEventListener('resize', justify);

@@ -275,3 +275,9 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 body.menu-open .to-top { display: none; }
 .to-top { display: inline-flex; align-items: center; gap: 8px; }
 .to-top .tt-arrow { flex: none; }
+
+/* Video verticali/quadrati dentro le righe giustificate delle foto */
+.gallery .unit-vid { display: block; }
+.gallery .unit .vid, .gallery .unit .vid:not(.vid-full) { margin: 0; width: 100%; flex: none; }
+.vid-in .vid-box { width: 100%; background: #000; }
+.vid-in video, .vid-in iframe { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }

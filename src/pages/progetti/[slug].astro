@@ -35,11 +35,16 @@ for (const g of p.gallery || []) {
 // Gruppi: i video spezzano la galleria, le foto tra un video e l'altro formano un gruppo di righe
 const groups: any[] = [];
 for (const b of blocks) {
-  if (b.kind === 'video') { groups.push(b); continue; }
+  const fmt = b.g?.format;
+  const small = b.kind === 'video' && fmt && fmt !== 'full' && fmt !== 'wide';
+  if (b.kind === 'video' && !small) { groups.push(b); continue; }
   let last = groups[groups.length - 1];
   if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
-  last.units.push({ items: b.kind === 'seq' ? b.items : [b.g] });
+  // i video verticali/quadrati entrano nelle righe insieme alle foto, cosi' non restano buchi
+  if (small) last.units.push({ video: b.g });
+  else last.units.push({ items: b.kind === 'seq' ? b.items : [b.g] });
 }
+const VR: Record<string, number> = { tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const zoom = (g: any) => (
   { r: ratio(g), small: img(g, 900), full: img(g, 2400) }
 );
@@ -55,7 +60,9 @@ const zoom = (g: any) => (
   <section class="gallery" aria-label="Immagini del progetto">
     {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : (
       <div class="jgroup">
-        {b.units.map((u: any) => (
+        {b.units.map((u: any) => u.video ? (
+          <div class="unit unit-vid" style={`--r:${VR[u.video.format] || 1}`} data-n="1"><GalleryVideo g={u.video} inline /></div>
+        ) : (
           <div class="unit" style={`--r:${u.items.reduce((n: number, g: any) => n + ratio(g), 0)}`} data-n={u.items.length}>
             {u.items.map((g: any) => { const z = zoom(g); return (
               <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
