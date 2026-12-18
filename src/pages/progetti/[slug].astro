@@ -44,6 +44,13 @@ for (const b of blocks) {
   if (small) last.units.push({ video: b.g });
   else last.units.push({ items: b.kind === 'seq' ? b.items : [b.g] });
 }
+// Precedente / successivo: stessa sezione, stesso ordine della pagina; dopo l'ultimo si torna al primo
+const sib = (await q(
+  `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current}`,
+  { s: p.section || '' })) || [];
+const at = sib.findIndex((x: any) => x.slug === slug);
+const prev = at > -1 && sib.length > 1 ? sib[(at - 1 + sib.length) % sib.length] : null;
+const next = at > -1 && sib.length > 1 ? sib[(at + 1) % sib.length] : null;
 const VR: Record<string, number> = { tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const zoom = (g: any) => (
   { r: ratio(g), small: img(g, 900), full: img(g, 2400), dark: g.altDark?.asset ? { small: img(g.altDark, 900), full: img(g.altDark, 2400) } : null }
@@ -77,4 +84,10 @@ const zoom = (g: any) => (
       </div>
     ))}
   </section>
+  {prev && next && (
+    <nav class="pn" aria-label="Altri progetti">
+      <a class="pn-prev" href={`/progetti/${prev.slug}`} rel="prev"><span class="pn-lab">← <T it="Precedente" en="Previous" /></span><span class="pn-title">{prev.title}</span></a>
+      <a class="pn-next" href={`/progetti/${next.slug}`} rel="next"><span class="pn-lab"><T it="Successivo" en="Next" /> →</span><span class="pn-title">{next.title}</span></a>
+    </nav>
+  )}
 </Base>
