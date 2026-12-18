@@ -55,7 +55,7 @@ const zoom = (g: any) => (
     <dl class="info">
       {rows.map((r) => <div><dt><T it={r.it} en={r.en} /></dt><dd><T it={r.vIt || r.vEn} en={r.vEn || r.vIt} /></dd></div>)}
     </dl>
-    <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} />}</p>
+    <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} link />}</p>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
     {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : (

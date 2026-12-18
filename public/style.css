@@ -362,3 +362,4 @@ body.menu-open .to-top { display: none; }
   .contact-info > p.loc { margin-top: 4px; font-size: .75rem; }
   .contact-info .info-cols { grid-column: 1; grid-row: auto; }
 }
+.summary a { color: var(--fg); text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: 1px; }
