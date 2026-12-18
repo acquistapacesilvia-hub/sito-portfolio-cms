@@ -305,3 +305,10 @@ body.menu-open .to-top { display: none; }
 .archive .unit-vid { display: block; }
 .archive .vid { margin: 0 0 16px; }
 @media (max-width: 720px) { .archive.gallery { column-count: auto; } .archive .jgroup { gap: 12px; margin-bottom: 12px; } }
+
+/* Riga di contesto sotto foto e video dell'archivio */
+.archive .unit { flex-direction: column; gap: 8px; }
+.archive .unit .arch, .archive .unit .arch-link { flex: none; width: 100%; }
+.archive .unit .vid { flex: none; width: 100%; margin: 0; }
+.cap { margin: 0; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 11px; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
+.lb-cap { position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; text-align: center; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: .15em; color: #fff; text-shadow: 0 0 6px #000; }

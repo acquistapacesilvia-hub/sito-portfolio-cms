@@ -54,6 +54,8 @@ const galleryVideo = defineType({
         { title: 'Orizzontale 16:9', value: 'wide' }, { title: 'Verticale 9:16', value: 'tall' },
         { title: 'Quadrato 1:1', value: 'square' }, { title: 'Verticale 4:5', value: 'portrait' },
         { title: 'Larghezza intera (proporzioni originali, per far vedere bene un lavoro)', value: 'full' } ] } }),
+    defineField({ name: 'caption', title: 'Riga di contesto sotto (italiano, facoltativa)', type: 'string' }),
+    defineField({ name: 'captionEn', title: 'Riga di contesto sotto (inglese, facoltativa)', type: 'string' }),
     defineField({ name: 'loop', title: 'Parte da solo, in loop e senza audio', type: 'boolean', initialValue: false,
       description: 'Se è spento, il video ha i comandi (play, audio, schermo intero).' }),
   ],
@@ -104,7 +106,7 @@ const archiveDoc = (name: string, title: string) =>
     fields: [
       defineField({ name: 'images', title: 'Foto e video (' + title + ')', type: 'array', options: { layout: 'grid' },
         description: 'Trascina qui più foto insieme. Per un video usa Add item e scegli Video. Compaiono sul sito nello stesso ordine che vedi qui: per spostarli, trascinali con la maniglia (i sei puntini).',
-        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }] }, { type: 'galleryVideo' }, { type: 'archiveLink' }] }),
+        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }, { name: 'caption', type: 'string', title: 'Riga di contesto sotto (italiano, facoltativa)', description: 'Es. Parigi, aprile 2024. Una riga sotto alla foto.' }, { name: 'captionEn', type: 'string', title: 'Riga di contesto sotto (inglese, facoltativa)' }] }, { type: 'galleryVideo' }, { type: 'archiveLink' }] }),
     ],
     preview: { prepare: () => ({ title }) },
   });

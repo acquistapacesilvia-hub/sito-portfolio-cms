@@ -155,6 +155,8 @@ justify();
     } else if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
     else { el = document.createElement('div'); el.className = 'thumb lb-placeholder'; }
     stage.appendChild(el);
+    var cp = it.parentNode && it.parentNode.querySelector('.cap');
+    if (cp) { var c = document.createElement('p'); c.className = 'lb-cap'; c.innerHTML = cp.innerHTML; stage.appendChild(c); }
   }
   function open(i) {
     opener = document.activeElement; show(i); box.hidden = false;
