@@ -346,3 +346,11 @@ body.menu-open .to-top { display: none; }
   .crow:active { background: var(--fg); color: var(--bg); }
   .crow:active .mail, .crow:active .crow-label { color: var(--bg); }
 }
+
+/* Nome che si scrive: lo spazio è già riservato dal testo completo (invisibile), così il resto dell'header non si muove */
+.bar .brand { position: relative; display: inline-block; }
+.bar .brand .tw-live { display: none; }
+.bar .brand.typing .tw-full { visibility: hidden; }
+.bar .brand.typing .tw-live { display: block; position: absolute; left: 0; top: 0; white-space: nowrap; }
+.bar .brand.typing .tw-live::after { content: ""; display: inline-block; width: .6em; height: 1.05em; margin-left: .1em; vertical-align: -.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }

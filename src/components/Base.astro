@@ -27,7 +27,7 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="/">Silvia Acquistapace</a>
+    <a class="brand" href="/" aria-label="Silvia Acquistapace"><span class="tw-full" aria-hidden="true">Silvia Acquistapace</span><span class="tw-live" aria-hidden="true"></span></a>
     <nav class="mid" aria-label="Sezioni">
       <a href="/personali" aria-current={cur('r')}><T it="Personali" en="Personal" /></a> / <a href="/commissionati" aria-current={cur('c')}><T it="Commissionati" en="Commissioned" /></a>
     </nav>
