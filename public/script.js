@@ -64,7 +64,8 @@ function justify() {
   var GAP = 16;
   [].forEach.call(document.querySelectorAll('.gallery .jgroup'), function (g) {
     var W = g.clientWidth; if (!W) return;
-    var target = window.innerWidth <= 720 ? 170 : Math.max(200, Math.min(420, window.innerWidth * 0.24));
+    var mob = window.innerWidth <= 720;
+    var target = mob ? Math.round((W - GAP) / 2 / 0.8) : Math.max(200, Math.min(420, window.innerWidth * 0.24));
     var units = [].slice.call(g.children).map(function (u) {
       return { el: u, R: parseFloat(u.style.getPropertyValue('--r')) || 0.8, n: +u.getAttribute('data-n') || 1 };
     });
@@ -72,7 +73,10 @@ function justify() {
     function apply(row, H) { row.forEach(function (u) { u.el.style.flex = 'none'; u.el.style.width = Math.floor(H * u.R + GAP * (u.n - 1)) + 'px'; }); }
     // Divide tutte le unita' in righe tutte giustificate, scegliendo la divisione con altezze piu' vicine a quella ideale (nessun buco sull'ultima riga)
     var n = units.length; if (!n) return;
-    function cost(i, j) { var H = h(units.slice(i, j)), l = Math.log(H / target); return l * l; }
+    function cost(i, j) {
+      if (mob && j - i > 2) return 1e9; /* telefono: al massimo due colonne */
+      var H = h(units.slice(i, j)), l = Math.log(H / target); return l * l + (mob && j - i === 1 ? 0.35 : 0);
+    }
     var best = null, INF = 1e18, k, j2, i2;
     for (k = 1; k <= n; k++) {
       var dp = [], from = [];
