@@ -354,3 +354,11 @@ body.menu-open .to-top { display: none; }
 .bar .brand.typing .tw-live { display: block; position: absolute; left: 0; top: 0; white-space: nowrap; }
 .bar .brand.typing .tw-live::after { content: ""; display: inline-block; width: .6em; height: 1.05em; margin-left: .1em; vertical-align: -.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+
+/* Luogo e disponibilità: sotto il testo di presentazione, non accanto al video */
+.contact-info > p.loc { grid-column: 1; max-width: none; margin-top: 24px; font-family: "Geist Mono", monospace; font-weight: 500; font-size: .875rem; line-height: 1.2; letter-spacing: .15em; color: var(--muted); white-space: pre-line; }
+.contact-info .info-cols { grid-column: 2; grid-row: 1 / span 3; }
+@media (max-width: 720px) {
+  .contact-info > p.loc { margin-top: 4px; font-size: .75rem; }
+  .contact-info .info-cols { grid-column: 1; grid-row: auto; }
+}
