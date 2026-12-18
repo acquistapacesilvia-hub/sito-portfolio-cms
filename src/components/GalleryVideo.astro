@@ -5,10 +5,10 @@ const { g, inline = false } = Astro.props;
 const file = fileUrl(g?.file), embed = file ? '' : embedUrl(g?.url || '');
 const full = !g?.format || g.format === 'full' || g.format === 'wide'; // orizzontali: da soli su una riga, a tutta larghezza
 const r = full ? 16 / 9 : FORMATS[g?.format] || FORMATS.wide;
-const boxStyle = full && file ? undefined : `aspect-ratio:${r}`;
+const boxStyle = full && file && !inline ? undefined : `aspect-ratio:${r}`;
 ---
 {(file || embed) && (
-  <div class={`vid${full ? ' vid-full' : ''}${inline ? ' vid-in' : ''}`} style={`--r:${r}`}>
+  <div class={`vid${full && !inline ? ' vid-full' : ''}${inline ? ' vid-in' : ''}`} style={`--r:${r}`}>
     <div class="vid-box" style={boxStyle}>
       {file && <video src={file} controls={!g.loop} autoplay={!!g.loop} muted={!!g.loop} loop={!!g.loop} playsinline preload="metadata"></video>}
       {embed && <iframe src={embed} title="Video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}

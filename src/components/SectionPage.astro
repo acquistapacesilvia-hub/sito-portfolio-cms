@@ -13,15 +13,14 @@ const projects = (await q(
   { s: section })) || [];
 const archiveAll = (await q(`*[_id==$aid][0].images`, { aid: section === 'reportage' ? 'archiveReportage' : 'archiveCommercial' })) || [];
 const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?._type === 'archiveLink' ? (a.image?.asset && /^https:\/\//.test(a.url || '')) : a?.asset);
-// Archivio: righe da sinistra a destra, nell'ordine di Sanity. I video orizzontali stanno da soli a tutta larghezza (hanno peso), gli altri entrano nelle righe.
+// Archivio: righe da sinistra a destra, nell'ordine di Sanity. I video entrano nelle righe come le foto (un 16:9 è naturalmente più largo di una foto verticale).
 const groups: any[] = [];
 for (const a of archive) {
   const isVid = a._type === 'galleryVideo';
   const fmt = a.format;
-  if (isVid && (!fmt || fmt === 'full' || fmt === 'wide')) { groups.push({ kind: 'video', a }); continue; }
   let last = groups[groups.length - 1];
   if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
-  const r = isVid ? FORMATS[fmt] || 1 : a._type === 'archiveLink' ? ratio(a.image) : ratio(a);
+  const r = isVid ? FORMATS[fmt] || FORMATS.wide : a._type === 'archiveLink' ? ratio(a.image) : ratio(a);
   last.units.push({ a, r });
 }
 ---
