@@ -200,21 +200,21 @@ justify();
 })();
 
 
-/* Nome nell'header: si scrive da solo, come a computer. Solo alla prima pagina vista in una visita, e non se si preferisce meno movimento. */
+/* Nome nell'header: si scrive come a computer, resta un momento, si cancella e riparte, in loop. Se si preferisce meno movimento resta fermo. */
 (function () {
   var b = document.querySelector('.bar .brand'); if (!b) return;
   var full = b.querySelector('.tw-full'), live = b.querySelector('.tw-live'); if (!full || !live) return;
-  var seen = false; try { seen = sessionStorage.getItem('typed') === '1'; sessionStorage.setItem('typed', '1'); } catch (e) {}
-  if (seen || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var text = full.textContent, i = 0;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var text = full.textContent, i = 0, dir = 1;
   b.classList.add('typing');
   function tick() {
     live.textContent = text.slice(0, i);
-    if (i++ < text.length) {
-      var ch = text.charAt(i - 1), d = ch === ' ' ? 170 : 70 + Math.random() * 80;
-      setTimeout(tick, d);
+    if (dir === 1) {
+      if (i < text.length) { var ch = text.charAt(i); i++; setTimeout(tick, ch === ' ' ? 170 : 70 + Math.random() * 80); }
+      else { dir = -1; setTimeout(tick, 2600); }
     } else {
-      setTimeout(function () { b.classList.remove('typing'); b.classList.add('typed'); }, 1600);
+      if (i > 0) { i--; setTimeout(tick, 38); }
+      else { dir = 1; setTimeout(tick, 700); }
     }
   }
   setTimeout(tick, 500);
