@@ -311,4 +311,5 @@ body.menu-open .to-top { display: none; }
 .archive .unit .arch, .archive .unit .arch-link { flex: none; width: 100%; }
 .archive .unit .vid { flex: none; width: 100%; margin: 0; }
 .cap { margin: 0; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 11px; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
-.lb-cap { position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; text-align: center; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: .15em; color: #fff; text-shadow: 0 0 6px #000; }
+.lb-cap { margin: 12px 0 0; text-align: center; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
+.lb-cap[hidden] { display: none; }

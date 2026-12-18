@@ -134,7 +134,7 @@ justify();
   var box = document.createElement('div');
   box.className = 'lightbox'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Immagine ingrandita');
-  box.innerHTML = '<div class="lb-stage"></div><div class="lb-bar">' +
+  box.innerHTML = '<div class="lb-stage"></div><p class="lb-cap" hidden></p><div class="lb-bar">' +
     '<button type="button" data-lb="prev" aria-label="Precedente">\u2190</button>' +
     '<button type="button" data-lb="close" aria-label="Chiudi">\u00d7</button>' +
     '<button type="button" data-lb="next" aria-label="Successiva">\u2192</button></div>';
@@ -155,8 +155,8 @@ justify();
     } else if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
     else { el = document.createElement('div'); el.className = 'thumb lb-placeholder'; }
     stage.appendChild(el);
-    var cp = it.parentNode && it.parentNode.querySelector('.cap');
-    if (cp) { var c = document.createElement('p'); c.className = 'lb-cap'; c.innerHTML = cp.innerHTML; stage.appendChild(c); }
+    var cp = it.parentNode && it.parentNode.querySelector('.cap'), lc = box.querySelector('.lb-cap');
+    lc.innerHTML = cp ? cp.innerHTML : ''; lc.hidden = !cp;
   }
   function open(i) {
     opener = document.activeElement; show(i); box.hidden = false;
