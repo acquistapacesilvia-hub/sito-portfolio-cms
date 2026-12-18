@@ -334,3 +334,15 @@ body.menu-open .to-top { display: none; }
 
 /* Testo di presentazione in Geist, come nella home */
 .contact-info > p.bio { font-family: "Geist", system-ui, sans-serif; font-weight: 800; letter-spacing: 0; line-height: 1.05; }
+
+/* Get in touch su telefono: ordine presentazione, foto, mail. Le due mail sono due riquadri separati. */
+@media (max-width: 720px) {
+  .rows { display: grid; gap: 12px; margin-top: 24px; }
+  .crow { border: 2px solid var(--fg); padding: 16px; row-gap: 12px; }
+  .crow-text { display: block; font-size: .75rem; line-height: 1.35; letter-spacing: .1em; }
+  .crow-side { gap: 12px; width: 100%; }
+  .crow-btn { display: block; width: 100%; text-align: center; padding: 12px 16px; font-size: .8rem; letter-spacing: .15em; }
+  .crow .mail { text-decoration: none; }
+  .crow:active { background: var(--fg); color: var(--bg); }
+  .crow:active .mail, .crow:active .crow-label { color: var(--bg); }
+}
