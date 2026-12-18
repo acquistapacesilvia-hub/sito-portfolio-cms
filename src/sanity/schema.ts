@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity';
 
 const sections = [
-  { title: 'Reportage', value: 'reportage' },
+  { title: 'Personali', value: 'reportage' },
   { title: 'Commercial', value: 'commercial' },
 ];
 
@@ -114,7 +114,7 @@ const archiveDoc = (name: string, title: string) =>
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
   fields: [showreelFile, showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
-    description: 'Le parole "reportage" e "commerciali" (o "commercial") diventano link in automatico.' })],
+    description: 'Le parole "personali" e "commissionati" (in inglese "personal" e "commissioned") diventano link in automatico.' })],
   preview: { prepare: () => ({ title: 'Home' }) },
 });
 
@@ -143,5 +143,5 @@ const contact = defineType({
 export const schemaTypes = [
   localizedText, galleryVideo, gallerySequence, archiveLink, project,
   archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
-  sectionPage('reportagePage', 'Pagina Reportage'), sectionPage('commercialPage', 'Pagina Commercial'), contact,
+  sectionPage('reportagePage', 'Pagina Personali'), sectionPage('commercialPage', 'Pagina Commissionati'), contact,
 ];

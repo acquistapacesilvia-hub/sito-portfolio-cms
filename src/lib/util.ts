@@ -2,8 +2,8 @@ export const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp
 
 export function linkify(s = '') {
   let h = esc(s);
-  h = h.replace(/\b(reportage)\b/i, '<a href="/reportage">$1</a>');
-  h = h.replace(/\b(commerciali|commercial)\b/i, '<a href="/commercial">$1</a>');
+  h = h.replace(/\b(personali|personal|reportage)\b/i, '<a href="/personali">$1</a>');
+  h = h.replace(/\b(commissionati|commissioned|commerciali|commercial)\b/i, '<a href="/commissionati">$1</a>');
   return h;
 }
 

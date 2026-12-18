@@ -3,6 +3,8 @@ import react from '@astrojs/react';
 import sanity from '@sanity/astro';
 
 export default defineConfig({
+  // i vecchi indirizzi rimandano ai nuovi, così i link già condivisi continuano a funzionare
+  redirects: { '/reportage': '/personali', '/commercial': '/commissionati' },
   integrations: [
     sanity({
       projectId: 'on12iq4z',

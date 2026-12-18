@@ -9,7 +9,7 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content="Silvia Acquistapace, fotografa indipendente: reportage e progetti commerciali." />
+  <meta name="description" content="Silvia Acquistapace, fotografa indipendente: progetti personali e lavori commissionati." />
   <script is:inline>
     (function () {
       var root = document.documentElement;
@@ -29,7 +29,7 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
   <header class="bar">
     <a class="brand" href="/">Silvia Acquistapace</a>
     <nav class="mid" aria-label="Sezioni">
-      <a href="/reportage" aria-current={cur('r')}>Reportage</a> / <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+      <a href="/personali" aria-current={cur('r')}><T it="Personali" en="Personal" /></a> / <a href="/commissionati" aria-current={cur('c')}><T it="Commissionati" en="Commissioned" /></a>
     </nav>
     <div class="end">
       <div class="tools">
@@ -42,8 +42,8 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
   </header>
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menu">
-      <a href="/reportage" aria-current={cur('r')}>Reportage</a>
-      <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+      <a href="/personali" aria-current={cur('r')}><T it="Personali" en="Personal" /></a>
+      <a href="/commissionati" aria-current={cur('c')}><T it="Commissionati" en="Commissioned" /></a>
       <a href="/contatti" aria-current={cur('contact')}>Get in touch</a>
     </nav>
   </div>
@@ -52,7 +52,7 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
     <footer class="bar foot">
       <span></span>
       <nav class="mid" aria-label="Sezioni">
-        <a href="/reportage" aria-current={cur('r')}>Reportage</a> / <a href="/commercial" aria-current={cur('c')}>Commercial</a>
+        <a href="/personali" aria-current={cur('r')}><T it="Personali" en="Personal" /></a> / <a href="/commissionati" aria-current={cur('c')}><T it="Commissionati" en="Commissioned" /></a>
       </nav>
       <div class="end"><a class="contact" href="/contatti">→ Get in touch ←</a></div>
     </footer>
