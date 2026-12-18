@@ -281,3 +281,8 @@ body.menu-open .to-top { display: none; }
 .gallery .unit .vid, .gallery .unit .vid:not(.vid-full) { margin: 0; width: 100%; flex: none; }
 .vid-in .vid-box { width: 100%; background: #000; }
 .vid-in video, .vid-in iframe { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
+
+/* Immagine con due versioni: chiara per il tema chiaro, scura per il tema scuro */
+.t-dark { display: none !important; }
+:root[data-theme="dark"] .t-dark { display: block !important; }
+:root[data-theme="dark"] .t-light { display: none !important; }

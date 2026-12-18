@@ -112,7 +112,7 @@ justify();
 (function () {
   function fix(im) {
     var host = im.closest('.zoom, .arch');
-    if (!host || !im.naturalWidth || !im.naturalHeight) return;
+    if (!host || !im.naturalWidth || !im.naturalHeight || im.offsetParent === null) return;
     host.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(4));
     var unit = host.closest('.unit');
     if (unit) {
@@ -143,7 +143,8 @@ justify();
 
   function show(i) {
     current = (i + items.length) % items.length;
-    var it = items[current], img = it.querySelector('img'), el;
+    var it = items[current], el, img = null;
+    [].forEach.call(it.querySelectorAll('img'), function (x) { if (!img || x.offsetParent !== null) img = x; });
     stage.innerHTML = '';
     if (it.classList.contains('vid-zoom')) {
       if (it.dataset.file) {

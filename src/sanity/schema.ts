@@ -26,6 +26,8 @@ const showreelFile = defineField({
 const galleryImage = {
   type: 'image', options: { hotspot: true },
   fields: [
+    { name: 'altDark', type: 'image', title: 'Versione per il tema scuro (facoltativa)',
+      description: 'Per i disegni o i PNG neri che nel tema scuro non si vedono: carica qui la versione chiara (bianca). Sul sito esce questa quando è attivo il tema scuro, e l\'immagine principale quando è attivo il chiaro.' },
     { name: 'withPrevious', type: 'boolean', title: 'Vecchio sistema: unita alla foto prima', initialValue: false,
       hidden: ({ parent }: any) => !parent?.withPrevious,
       description: 'Spunta per unire questa foto alla precedente (stessa altezza, una accanto all\'altra). Usalo per le sequenze.' },

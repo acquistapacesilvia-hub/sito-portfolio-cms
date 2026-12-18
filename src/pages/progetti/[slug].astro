@@ -46,7 +46,7 @@ for (const b of blocks) {
 }
 const VR: Record<string, number> = { tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const zoom = (g: any) => (
-  { r: ratio(g), small: img(g, 900), full: img(g, 2400) }
+  { r: ratio(g), small: img(g, 900), full: img(g, 2400), dark: g.altDark?.asset ? { small: img(g.altDark, 900), full: img(g.altDark, 2400) } : null }
 );
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
@@ -66,7 +66,10 @@ const zoom = (g: any) => (
           <div class="unit" style={`--r:${u.items.reduce((n: number, g: any) => n + ratio(g), 0)}`} data-n={u.items.length}>
             {u.items.map((g: any) => { const z = zoom(g); return (
               <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
-                <div class="thumb"><img src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" /></div>
+                <div class="thumb">
+                  <img class={z.dark ? 't-light' : ''} src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" />
+                  {z.dark && <img class="t-dark" src={z.dark.small} data-full={z.dark.full} alt={p.title || ''} loading="lazy" />}
+                </div>
               </button>
             ); })}
           </div>
