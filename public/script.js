@@ -139,19 +139,21 @@ justify();
     '<button type="button" data-lb="close" aria-label="Chiudi">\u00d7</button>' +
     '<button type="button" data-lb="next" aria-label="Successiva">\u2192</button></div>';
   document.body.appendChild(box);
-  var stage = box.querySelector('.lb-stage'), current = 0, opener = null;
+  var stage = box.querySelector('.lb-stage'), current = 0, opener = null, paused = [];
+  // i video della pagina fermati per aprire l'ingrandimento ripartono quando si chiude o si passa ad un altro
+  function resume() { paused.forEach(function (v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }); paused = []; }
 
   function show(i) {
     current = (i + items.length) % items.length;
     var it = items[current], el, img = null;
     [].forEach.call(it.querySelectorAll('img'), function (x) { if (!img || x.offsetParent !== null) img = x; });
-    stage.innerHTML = '';
+    stage.innerHTML = ''; resume();
     if (it.classList.contains('vid-zoom')) {
       if (it.dataset.file) {
         el = document.createElement('video'); el.src = it.dataset.file; el.controls = true; el.autoplay = true; el.playsInline = true;
         if (it.dataset.loop) { el.loop = true; el.muted = true; }
       } else { el = document.createElement('iframe'); el.src = it.dataset.embed; el.title = 'Video'; el.allow = 'fullscreen; picture-in-picture'; el.allowFullscreen = true; }
-      var src = it.closest('.vid-box') && it.closest('.vid-box').querySelector('video'); if (src) src.pause();
+      var src = it.closest('.vid-box') && it.closest('.vid-box').querySelector('video'); if (src && !src.paused) { src.pause(); paused.push(src); }
     } else if (img) { el = document.createElement('img'); el.src = img.dataset.full || img.src; el.alt = img.alt || ''; }
     else { el = document.createElement('div'); el.className = 'thumb lb-placeholder'; }
     stage.appendChild(el);
@@ -165,7 +167,8 @@ justify();
   }
   function close() {
     box.hidden = true; document.body.style.overflow = '';
-    if (opener) opener.focus();
+    stage.innerHTML = ''; resume();
+    if (opener) { try { opener.focus({ preventScroll: true }); } catch (e) { opener.focus(); } }
   }
   items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
   box.addEventListener('click', function (e) {
