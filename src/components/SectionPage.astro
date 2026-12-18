@@ -13,6 +13,17 @@ const projects = (await q(
   { s: section })) || [];
 const archiveAll = (await q(`*[_id==$aid][0].images`, { aid: section === 'reportage' ? 'archiveReportage' : 'archiveCommercial' })) || [];
 const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?._type === 'archiveLink' ? (a.image?.asset && /^https:\/\//.test(a.url || '')) : a?.asset);
+// Archivio: righe da sinistra a destra, nell'ordine di Sanity. I video orizzontali stanno da soli a tutta larghezza (hanno peso), gli altri entrano nelle righe.
+const groups: any[] = [];
+for (const a of archive) {
+  const isVid = a._type === 'galleryVideo';
+  const fmt = a.format;
+  if (isVid && (!fmt || fmt === 'full' || fmt === 'wide')) { groups.push({ kind: 'video', a }); continue; }
+  let last = groups[groups.length - 1];
+  if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
+  const r = isVid ? FORMATS[fmt] || 1 : a._type === 'archiveLink' ? ratio(a.image) : ratio(a);
+  last.units.push({ a, r });
+}
 ---
 <Base title={title} active={active} footer>
   <Showreel url={page.showreelUrl} file={page.showreelFile} wide />
@@ -35,22 +46,33 @@ const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fil
     ))}
   </section>
 
-  <section class="archive" aria-label="Archivio">
-    {archive.map((a: any) => a._type === 'galleryVideo' ? (
-      <GalleryVideo g={a} />
-    ) : a._type === 'archiveLink' ? (
-      <a class="arch-link" href={a.url} target="_blank" rel="noopener noreferrer">
-        <div class="thumb"><img src={img(a.image, 600)} alt={a.label || 'Instagram'} loading="lazy" /></div>
-        <span class="arch-link-label">{a.label || 'Instagram'} ↗</span>
-      </a>
-    ) : (
-      <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(a)}`}>
-        <div class="thumb"><img src={img(a, 600)} data-full={img(a, 2400)} alt={a.alt || ''} loading="lazy" /></div>
-      </button>
+  <section class="archive gallery" aria-label="Archivio">
+    {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.a} /> : (
+      <div class="jgroup">
+        {b.units.map((u: any) => u.a._type === 'galleryVideo' ? (
+          <div class="unit unit-vid" style={`--r:${u.r}`} data-n="1"><GalleryVideo g={u.a} inline /></div>
+        ) : u.a._type === 'archiveLink' ? (
+          <div class="unit" style={`--r:${u.r}`} data-n="1">
+            <a class="arch-link" style={`--r:${u.r}`} href={u.a.url} target="_blank" rel="noopener noreferrer">
+              <div class="thumb"><img src={img(u.a.image, 900)} alt={u.a.label || 'Instagram'} loading="lazy" /></div>
+              <span class="arch-link-label">{u.a.label || 'Instagram'} ↗</span>
+            </a>
+          </div>
+        ) : (
+          <div class="unit" style={`--r:${u.r}`} data-n="1">
+            <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${u.r}`}>
+              <div class="thumb"><img src={img(u.a, 900)} data-full={img(u.a, 2400)} alt={u.a.alt || ''} loading="lazy" /></div>
+            </button>
+          </div>
+        ))}
+      </div>
     ))}
-    {archive.length === 0 && Array.from({ length: 10 }).map(() => (
-      <button class="arch" type="button" aria-label="Ingrandisci immagine"><div class="thumb"></div></button>
-    ))}
-    <i class="fill"></i>
+    {archive.length === 0 && (
+      <div class="jgroup">
+        {Array.from({ length: 10 }).map(() => (
+          <div class="unit" style="--r:.8" data-n="1"><button class="arch" type="button" aria-label="Ingrandisci immagine" style="--r:.8"><div class="thumb"></div></button></div>
+        ))}
+      </div>
+    )}
   </section>
 </Base>

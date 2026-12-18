@@ -117,7 +117,7 @@ justify();
     var unit = host.closest('.unit');
     if (unit) {
       var sum = 0;
-      [].forEach.call(unit.querySelectorAll('.zoom'), function (z) { sum += parseFloat(z.style.getPropertyValue('--r')) || 0.8; });
+      [].forEach.call(unit.querySelectorAll('.zoom, .arch'), function (z) { sum += parseFloat(z.style.getPropertyValue('--r')) || 0.8; });
       unit.style.setProperty('--r', sum.toFixed(4));
     }
     justify();

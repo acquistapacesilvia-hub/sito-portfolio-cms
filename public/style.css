@@ -298,3 +298,10 @@ body.menu-open .to-top { display: none; }
   .bar .end { gap: 20px; }
   .bar .tools { gap: 16px; }
 }
+
+/* Archivio: stesse righe giustificate della galleria dei progetti, nell'ordine scelto in Sanity (da sinistra a destra) */
+.archive.gallery { display: block; column-width: auto; column-count: auto; margin-top: 40px; margin-bottom: 96px; }
+.archive .unit .arch, .archive .unit .arch-link { flex: calc(var(--r) * 1000) 1 0%; width: 100%; min-width: 0; margin: 0; break-inside: auto; }
+.archive .unit-vid { display: block; }
+.archive .vid { margin: 0 0 16px; }
+@media (max-width: 720px) { .archive.gallery { column-count: auto; } .archive .jgroup { gap: 12px; margin-bottom: 12px; } }
