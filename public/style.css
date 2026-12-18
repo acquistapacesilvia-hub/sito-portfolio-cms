@@ -11,9 +11,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Barra superiore e in fondo */
 .bar { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 16px; padding: 14px 0;
   font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
-/* Header e footer in Geist Mono (il nome resta in Geist). Nel mono il grassetto non cambia la larghezza: niente salti. */
+/* Header e footer in Geist Mono, nome compreso (il nome non diventa mai bold). Nel mono il grassetto non cambia la larghezza: niente salti. */
 .bar { font-family: "Geist Mono", monospace; font-weight: 500; }
-.bar .brand { font-family: "Geist", system-ui, sans-serif; font-weight: 500; }
+.bar .brand { font-weight: 500; }
 .end { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .foot .end { justify-content: flex-end; }
 .tools { display: flex; gap: 24px; align-items: center; }
