@@ -1,0 +1,7 @@
+---
+/* Testo bilingue: mostra la versione IT o EN secondo la lingua scelta. Se manca l'inglese, usa l'italiano. */
+import { esc, linkify } from '../lib/util';
+const { it = '', en = '', link = false } = Astro.props;
+const fmt = (s: string) => (link ? linkify(s) : esc(s));
+---
+<span class="t-it" set:html={fmt(it)}></span><span class="t-en" set:html={fmt(en || it)}></span>
