@@ -11,6 +11,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Barra superiore e in fondo */
 .bar { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 16px; padding: 14px 0;
   font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
+/* Header e footer in Geist Mono (il nome resta in Geist). Nel mono il grassetto non cambia la larghezza: niente salti. */
+.bar { font-family: "Geist Mono", monospace; font-weight: 500; }
+.bar .brand { font-family: "Geist", system-ui, sans-serif; font-weight: 500; }
 .end { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .foot .end { justify-content: flex-end; }
 .tools { display: flex; gap: 24px; align-items: center; }
@@ -260,8 +263,8 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
   .menu { position: fixed; inset: 0; z-index: 50; background: var(--bg); padding: 88px 16px 24px; display: flex; flex-direction: column; justify-content: space-between; }
   .menu[hidden] { display: none; }
   .menu nav { display: grid; gap: 4px; }
-  .menu nav a { font-family: "Geist", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.25rem, 12vw, 3.5rem); line-height: 1.05; letter-spacing: -.02em; }
-  .menu nav a[aria-current] { color: var(--muted); }
+  .menu nav a { font-family: "Geist Mono", monospace; font-weight: 500; text-transform: uppercase; font-size: clamp(1.75rem, 8.4vw, 3rem); line-height: 1.15; letter-spacing: -.02em; }
+  .menu nav a[aria-current] { font-weight: 800; }
   body.menu-open { overflow: hidden; }
 
   /* Testo di presentazione: 5 righe e "Leggi tutto" */
