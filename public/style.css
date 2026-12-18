@@ -314,3 +314,23 @@ body.menu-open .to-top { display: none; }
 .cap { margin: 0; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 11px; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
 .lb-cap { margin: 12px 0 0; text-align: center; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
 .lb-cap[hidden] { display: none; }
+
+/* Get in touch su telefono: più compatta, meno blocchi grandi uno dopo l'altro */
+@media (max-width: 720px) {
+  .contact-info { margin-top: 8px; row-gap: 12px; }
+  .contact-info > p.bio { font-size: 1.25rem; color: var(--fg); }
+  .contact-info .info-cols, .contact-info.has-video .info-cols { display: grid; grid-template-columns: 42% 1fr; column-gap: 16px; align-items: end; row-gap: 0; }
+  .contact-info .me-video { max-width: 100%; max-height: none; width: 100%; }
+  .contact-info .info-text, .contact-info.has-video .info-text { grid-template-columns: 1fr; row-gap: 12px; width: auto; font-size: .75rem; }
+  .contact-info .info-text .loc { line-height: 1.35; }
+  .crow { row-gap: 10px; padding: 18px 0; }
+  .crow-main { display: block; }
+  .crow h2 { font-size: 1.5rem; line-height: 1.05; }
+  .crow .mail { display: block; margin-top: 8px; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+  .crow-side { gap: 0; }
+  .crow-text { font-size: .75rem; line-height: 1.35; letter-spacing: .1em; }
+  .crow-btn { display: none; }
+}
+
+/* Testo di presentazione in Geist, come nella home */
+.contact-info > p.bio { font-family: "Geist", system-ui, sans-serif; font-weight: 800; letter-spacing: 0; line-height: 1.05; }
