@@ -104,8 +104,15 @@ function justify() {
       var e = n; for (r = bk; r >= 1; r--) { cuts.unshift([F[r][e], e]); e = F[r][e]; }
     })();
     cuts.forEach(function (c) {
-      var rw = units.slice(c[0], c[1]), H = h(rw);
-      apply(rw, H > target * 3 ? target * 3 : H); /* mai un buco: la riga riempie sempre tutta la larghezza, il limite scatta solo in casi estremi */
+      var rw = units.slice(c[0], c[1]), H = h(rw), cap = target * 2;
+      rw.forEach(function (u) { u.el.style.marginLeft = ''; });
+      if (H > cap) {
+        /* riga troppo alta (poche foto): si ferma a un'altezza ragionevole e resta al centro, senza ingrandire oltre */
+        apply(rw, cap);
+        var used = 0, n2 = 0; rw.forEach(function (u) { used += Math.floor(cap * u.R + GAP * (u.n - 1)); n2++; });
+        used += GAP * (n2 - 1);
+        rw[0].el.style.marginLeft = Math.max(0, Math.floor((W - used) / 2)) + 'px';
+      } else apply(rw, H);
     });
   });
 }

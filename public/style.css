@@ -199,7 +199,7 @@ html[lang="it"] .t-en, html[lang="en"] .t-it { display: none; }
 .vid-box { position: relative; }
 .vid-full { flex: 1 1 100%; }
 .vid-full .vid-box { background: #000; display: flex; justify-content: center; }
-.vid-full .vid-box video { width: auto; height: auto; max-width: 100%; max-height: 88vh; }
+.vid-full .vid-box video { width: 100%; height: auto; max-height: 88vh; }
 .vid-zoom { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 2px;
   background: rgba(0,0,0,.65); color: #fff; cursor: zoom-in; opacity: 0; transition: opacity .2s; }
 .vid-box:hover .vid-zoom, .vid-zoom:focus-visible { opacity: 1; }

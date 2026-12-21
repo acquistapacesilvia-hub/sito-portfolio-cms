@@ -36,7 +36,7 @@ for (const g of p.gallery || []) {
 const groups: any[] = [];
 for (const b of blocks) {
   const fmt = b.g?.format;
-  const small = b.kind === 'video' && fmt && fmt !== 'full' && fmt !== 'wide';
+  const small = b.kind === 'video' && fmt && fmt !== 'full';
   if (b.kind === 'video' && !small) { groups.push(b); continue; }
   let last = groups[groups.length - 1];
   if (!last || last.kind !== 'photos') { last = { kind: 'photos', units: [] }; groups.push(last); }
@@ -51,7 +51,7 @@ const sib = (await q(
 const at = sib.findIndex((x: any) => x.slug === slug);
 const prev = at > -1 && sib.length > 1 ? sib[(at - 1 + sib.length) % sib.length] : null;
 const next = at > -1 && sib.length > 1 ? sib[(at + 1) % sib.length] : null;
-const VR: Record<string, number> = { tall: 9 / 16, square: 1, portrait: 4 / 5 };
+const VR: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const zoom = (g: any) => (
   { r: ratio(g), small: img(g, 900), full: img(g, 2400), dark: g.altDark?.asset ? { small: img(g.altDark, 900), full: img(g.altDark, 2400) } : null }
 );
