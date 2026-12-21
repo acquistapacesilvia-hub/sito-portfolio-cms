@@ -61,9 +61,9 @@ document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListen
 /* Righe giustificate della galleria: ogni riga riempie tutta la larghezza, foto della stessa riga alla stessa altezza.
    Le sequenze (.unit con più foto) non si spezzano mai. */
 function justify() {
-  var GAP = 16;
   [].forEach.call(document.querySelectorAll('.gallery .jgroup'), function (g) {
     var W = g.clientWidth; if (!W) return;
+    var GAP = parseFloat(getComputedStyle(g).columnGap) || 16;
     var mob = window.innerWidth <= 720;
     var target = mob ? Math.round((W - GAP) / 2 / 0.8) : Math.max(200, Math.min(420, window.innerWidth * 0.24));
     var units = [].slice.call(g.children).map(function (u) {
@@ -105,7 +105,7 @@ function justify() {
     })();
     cuts.forEach(function (c) {
       var rw = units.slice(c[0], c[1]), H = h(rw);
-      apply(rw, H > target * 1.6 ? target : H);
+      apply(rw, H > target * 3 ? target * 3 : H); /* mai un buco: la riga riempie sempre tutta la larghezza, il limite scatta solo in casi estremi */
     });
   });
 }
