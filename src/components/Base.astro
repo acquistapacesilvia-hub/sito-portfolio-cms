@@ -18,14 +18,20 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
         var l = localStorage.getItem('lang') || ((navigator.language || 'it').slice(0, 2) === 'en' ? 'en' : 'it');
         root.dataset.theme = t; root.lang = l;
       } catch (e) { root.dataset.theme = 'light'; }
+      // Intro: una volta per visita, mai con "riduci movimento"
+      try {
+        if (!sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('splash-on');
+      } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true"></div>
+  <div class="splash-name" id="splash-name" aria-hidden="true"><span class="splash-t"></span><i class="splash-c"></i></div>
   <header class="bar">
     <a class="brand" href="/" aria-label="Silvia Acquistapace"><span class="tw-full" aria-hidden="true">Silvia Acquistapace</span><span class="tw-live" aria-hidden="true"></span></a>
     <nav class="mid" aria-label="Sezioni">

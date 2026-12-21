@@ -1,3 +1,67 @@
+/* Intro: il nome si scrive in basso, sale nell'header e resta; il testo della home si illumina parola per parola */
+(function () {
+  var root = document.documentElement, bg = document.getElementById('splash'), nm = document.getElementById('splash-name');
+  if (!bg || !nm || !root.classList.contains('splash-on')) return;
+  var out = nm.querySelector('.splash-t'), NAME = 'Silvia Acquistapace', i = 0, done = false, timer, started = false;
+  try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+  var intro = document.querySelector('.intro'), words = [];
+  if (intro) {
+    (function wrap(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          if (!n.nodeValue.trim()) return;
+          var f = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+            var sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = t; f.appendChild(sp);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    })(intro);
+    intro.classList.add('lit-pre');
+    words = [].slice.call(intro.querySelectorAll('.sw')).filter(function (w) { return w.offsetParent !== null; });
+  }
+  function finish() {
+    root.classList.remove('splash-on');
+    bg.style.display = 'none'; nm.style.display = 'none';
+    window.dispatchEvent(new Event('splashdone'));
+  }
+  function light() {
+    var step = Math.min(45, 1600 / Math.max(1, words.length));
+    words.forEach(function (w, k) { setTimeout(function () { w.classList.add('lit'); }, 200 + k * step); });
+    [].forEach.call(document.querySelectorAll('.intro .sw'), function (w) { if (words.indexOf(w) < 0) w.classList.add('lit'); });
+  }
+  function reveal(skip) {
+    if (done) return; done = true; clearTimeout(timer);
+    bg.classList.add('out');
+    light();
+    var brand = document.querySelector('.bar:not(.foot) .brand .tw-full');
+    if (skip || !brand || !nm.animate) { setTimeout(finish, skip ? 300 : 900); return; }
+    var a = nm.getBoundingClientRect(), t = brand.getBoundingClientRect();
+    var s = parseFloat(getComputedStyle(brand).fontSize) / parseFloat(getComputedStyle(nm).fontSize);
+    var anim = nm.animate([{ transform: 'none' }, { transform: 'translate(' + (t.left - a.left) + 'px,' + (t.bottom - a.bottom) + 'px) scale(' + s + ')' }],
+      { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+    anim.onfinish = function () {
+      root.classList.remove('splash-on');
+      nm.classList.add('gone'); nm.style.transition = 'opacity .3s ease'; nm.style.opacity = 0;
+      window.dispatchEvent(new Event('splashdone'));
+      setTimeout(function () { bg.style.display = 'none'; nm.style.display = 'none'; }, 400);
+    };
+  }
+  bg.addEventListener('click', function () { reveal(true); });
+  function type() {
+    if (done) return;
+    out.textContent = NAME.slice(0, i);
+    if (i < NAME.length) { var d = NAME.charAt(i) === ' ' ? 150 : 55 + Math.random() * 60; i++; timer = setTimeout(type, d); }
+    else timer = setTimeout(function () { reveal(false); }, 700);
+  }
+  function go() { if (started) return; started = true; type(); }
+  try { document.fonts.load('600 20px "Geist Mono"').then(go, go); } catch (e) { go(); }
+  setTimeout(go, 1500);
+})();
+
 var root = document.documentElement;
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
@@ -231,5 +295,7 @@ justify();
       else { dir = 1; setTimeout(tick, 700); }
     }
   }
-  setTimeout(tick, 500);
+  if (document.documentElement.classList.contains('splash-on')) {
+    window.addEventListener('splashdone', function () { i = text.length; dir = -1; live.textContent = text; setTimeout(tick, 2600); });
+  } else setTimeout(tick, 500);
 })();

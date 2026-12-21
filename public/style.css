@@ -372,3 +372,18 @@ body.menu-open .to-top { display: none; }
 .pn-title { font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.8rem); line-height: 1.05; transition: color .2s; }
 .pn a:hover .pn-title, .pn a:focus-visible .pn-title { color: var(--muted); }
 @media (max-width: 720px) { .pn { margin-top: 48px; gap: 16px; } .pn-title { font-size: 1.25rem; overflow-wrap: anywhere; } .pn a { max-width: 48%; } }
+
+/* Intro all'apertura: il nome si scrive in basso a sinistra, poi sale nell'header e resta; il testo della home si illumina */
+.splash, .splash-name { display: none; }
+html.splash-on { overflow: hidden; }
+html.splash-on .splash { display: block; position: fixed; inset: 0; z-index: 1000; background: var(--bg); cursor: pointer; transition: opacity .9s ease; animation: splashfail 0s 9s forwards; }
+html.splash-on .splash.out { opacity: 0; pointer-events: none; }
+html.splash-on .splash-name { display: flex; align-items: flex-end; position: fixed; left: var(--pad); bottom: var(--pad); z-index: 1001; transform-origin: left bottom; color: var(--fg);
+  font-family: "Geist Mono", monospace; font-weight: 600; font-size: clamp(16px, 5.6vw, 40px); line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; pointer-events: none; animation: splashfail 0s 9s forwards; }
+html.splash-on .splash-name.gone { opacity: 0; transition: opacity .3s ease; }
+html.splash-on .bar:not(.foot) .brand { opacity: 0; }
+.bar .brand { transition: opacity .3s ease; }
+.splash-c { display: inline-block; width: .6em; height: 1em; margin-left: .1em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes splashfail { to { opacity: 0; visibility: hidden; } }
+.intro.lit-pre .sw { color: var(--muted); transition: color .7s ease; }
+.intro.lit-pre .sw.lit { color: var(--fg); }
