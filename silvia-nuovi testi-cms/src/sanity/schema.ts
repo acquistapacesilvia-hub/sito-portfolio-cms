@@ -1,0 +1,147 @@
+import { defineType, defineField } from 'sanity';
+
+const sections = [
+  { title: 'Personali', value: 'reportage' },
+  { title: 'Commercial', value: 'commercial' },
+];
+
+const localizedText = defineType({
+  name: 'localizedText', title: 'Testo IT / EN', type: 'object',
+  fields: [
+    { name: 'it', title: 'Italiano', type: 'text', rows: 4 },
+    { name: 'en', title: 'English', type: 'text', rows: 4 },
+  ],
+});
+
+const showreel = defineField({
+  name: 'showreelUrl', title: 'Showreel (link Vimeo o YouTube)', type: 'url',
+  description: 'Incolla il link del video. Se è vuoto, il sito mostra un riquadro grigio.',
+});
+
+const showreelFile = defineField({
+  name: 'showreelFile', title: 'Showreel (carica il video)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  description: 'Carica un mp4 (meglio sotto i 60 MB). Se c\'è un video caricato, ha la precedenza sul link.',
+});
+
+const galleryImage = {
+  type: 'image', options: { hotspot: true },
+  fields: [
+    { name: 'altDark', type: 'image', title: 'Versione per il tema scuro (facoltativa)',
+      description: 'Per i disegni o i PNG neri che nel tema scuro non si vedono: carica qui la versione chiara (bianca). Sul sito esce questa quando è attivo il tema scuro, e l\'immagine principale quando è attivo il chiaro.' },
+    { name: 'withPrevious', type: 'boolean', title: 'Vecchio sistema: unita alla foto prima', initialValue: false,
+      hidden: ({ parent }: any) => !parent?.withPrevious,
+      description: 'Spunta per unire questa foto alla precedente (stessa altezza, una accanto all\'altra). Usalo per le sequenze.' },
+  ],
+};
+
+const gallerySequence = defineType({
+  name: 'gallerySequence', title: 'Sequenza (più foto insieme)', type: 'object',
+  fields: [
+    defineField({ name: 'images', title: 'Foto della sequenza', type: 'array', of: [{ type: 'image', options: { hotspot: true } }], options: { layout: 'grid' },
+      description: 'Trascina qui tutte le foto della sequenza. Sul sito restano sempre vicine, nell\'ordine che vedi qui.', validation: (r) => r.min(2) }),
+  ],
+  preview: { select: { images: 'images' }, prepare: ({ images }: any) => ({ title: `Sequenza di ${images?.length || 0} foto`, media: images?.[0] }) },
+});
+
+const galleryVideo = defineType({
+  name: 'galleryVideo', title: 'Video', type: 'object',
+  fields: [
+    defineField({ name: 'file', title: 'Carica il video', type: 'file', options: { accept: 'video/mp4,video/webm' },
+      description: 'Un mp4 (meglio sotto i 60 MB). Se carichi un file, ha la precedenza sul link.' }),
+    defineField({ name: 'url', title: 'Oppure link YouTube / Vimeo', type: 'url' }),
+    defineField({ name: 'format', title: 'Formato del video', type: 'string', initialValue: 'wide',
+      options: { layout: 'radio', list: [
+        { title: 'Orizzontale 16:9', value: 'wide' }, { title: 'Verticale 9:16', value: 'tall' },
+        { title: 'Quadrato 1:1', value: 'square' }, { title: 'Verticale 4:5', value: 'portrait' },
+        { title: 'Larghezza intera (proporzioni originali, per far vedere bene un lavoro)', value: 'full' } ] } }),
+    defineField({ name: 'caption', title: 'Riga di contesto sotto (italiano, facoltativa)', type: 'string' }),
+    defineField({ name: 'captionEn', title: 'Riga di contesto sotto (inglese, facoltativa)', type: 'string' }),
+    defineField({ name: 'loop', title: 'Parte da solo, in loop e senza audio', type: 'boolean', initialValue: false,
+      description: 'Se è spento, il video ha i comandi (play, audio, schermo intero).' }),
+  ],
+  preview: { select: { title: 'format' }, prepare: ({ title }) => ({ title: 'Video (' + (title || 'wide') + ')' }) },
+});
+
+const archiveLink = defineType({
+  name: 'archiveLink', title: 'Link a un post (Instagram)', type: 'object',
+  fields: [
+    defineField({ name: 'image', title: 'Immagine di anteprima', type: 'image', options: { hotspot: true },
+      description: 'Carica la foto o uno screenshot del post: è quello che si vede nell\'archivio.', validation: (r) => r.required() }),
+    defineField({ name: 'url', title: 'Link del post', type: 'url', description: 'Incolla l\'indirizzo del post Instagram (comincia con https://).',
+      validation: (r) => r.required().uri({ scheme: ['https'] }) }),
+    defineField({ name: 'label', title: 'Scritta sotto l\'immagine (facoltativa)', type: 'string', initialValue: 'Instagram' }),
+  ],
+  preview: { select: { media: 'image', title: 'label', subtitle: 'url' }, prepare: ({ media, title, subtitle }) => ({ media, title: title || 'Link', subtitle }) },
+});
+
+const project = defineType({
+  name: 'project', title: 'Progetto', type: 'document',
+  fields: [
+    defineField({ name: 'title', title: 'Titolo', type: 'string', description: 'Compare sopra la copertina quando si passa il mouse.', validation: (r) => r.required() }),
+    defineField({ name: 'slug', title: 'Indirizzo della pagina', type: 'slug', options: { source: 'title' }, validation: (r) => r.required() }),
+    defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
+    defineField({ name: 'featured', title: 'Mostra tra i Main projects', type: 'boolean', initialValue: true }),
+    defineField({ name: 'order', title: 'Posizione (1 = primo)', type: 'number' }),
+    defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
+    defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
+    defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),
+    showreelFile,
+    showreel,
+    defineField({ name: 'client', title: 'Cliente (italiano)', type: 'string' }),
+    defineField({ name: 'clientEn', title: 'Client (English)', type: 'string', description: 'Se lo lasci vuoto, il sito usa il testo italiano.' }),
+    defineField({ name: 'year', title: 'Anno (italiano)', type: 'string' }),
+    defineField({ name: 'yearEn', title: 'Year (English)', type: 'string', description: 'Se lo lasci vuoto, il sito usa il testo italiano.' }),
+    defineField({ name: 'roles', title: 'Ruoli (italiano)', type: 'string' }),
+    defineField({ name: 'rolesEn', title: 'Roles (English)', type: 'string', description: 'Es. Visual Research - Photography - Editorial. Se lo lasci vuoto, il sito usa il testo italiano.' }),
+    defineField({ name: 'description', title: 'Descrizione', type: 'localizedText' }),
+    defineField({ name: 'gallery', title: 'Galleria (foto e video)', type: 'array', of: [galleryImage, { type: 'gallerySequence' }, { type: 'galleryVideo' }], options: { layout: 'grid' },
+      description: 'Per aggiungere un video usa il pulsante Add item e scegli Video. Foto e video compaiono sul sito nello stesso ordine che vedi qui. Per spostarle, trascinale con la maniglia (i sei puntini) in alto a sinistra di ogni foto.' }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'section', media: 'cover' } },
+});
+
+const archiveDoc = (name: string, title: string) =>
+  defineType({
+    name, title, type: 'document',
+    fields: [
+      defineField({ name: 'images', title: 'Foto e video (' + title + ')', type: 'array', options: { layout: 'grid' },
+        description: 'Trascina qui più foto insieme. Per un video usa Add item e scegli Video. Compaiono sul sito nello stesso ordine che vedi qui: per spostarli, trascinali con la maniglia (i sei puntini).',
+        of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Descrizione breve (facoltativa)' }, { name: 'caption', type: 'string', title: 'Riga di contesto sotto (italiano, facoltativa)', description: 'Es. Parigi, aprile 2024. Una riga sotto alla foto.' }, { name: 'captionEn', type: 'string', title: 'Riga di contesto sotto (inglese, facoltativa)' }] }, { type: 'galleryVideo' }, { type: 'archiveLink' }] }),
+    ],
+    preview: { prepare: () => ({ title }) },
+  });
+
+const home = defineType({
+  name: 'home', title: 'Home', type: 'document',
+  fields: [showreelFile, showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+    description: 'Le parole "personali" e "commissionati" (in inglese "personal" e "commissioned") diventano link in automatico.' })],
+  preview: { prepare: () => ({ title: 'Home' }) },
+});
+
+const sectionPage = (name: string, title: string) =>
+  defineType({
+    name, title, type: 'document',
+    fields: [showreelFile, showreel, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
+    preview: { prepare: () => ({ title }) },
+  });
+
+const contact = defineType({
+  name: 'contact', title: 'Get in touch', type: 'document',
+  fields: [
+    defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' }),
+    defineField({ name: 'location', title: 'Dove', type: 'localizedText', description: 'Es. Valtellina, Lombardia (a capo) disponibile worldwide' }),
+    defineField({ name: 'meVideo', title: 'Video su di te (piccolo, facoltativo)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+      description: 'Un mp4 breve, meglio in verticale 4:5 e sotto i 10 MB. Parte da solo, senza audio, in loop. Se lo lasci vuoto non compare.' }),
+    defineField({ name: 'collabEmail', title: 'Mail per i progetti', type: 'string' }),
+    defineField({ name: 'helloEmail', title: 'Mail per le storie', type: 'string' }),
+    defineField({ name: 'instagram', title: 'Link Instagram', type: 'url' }),
+    defineField({ name: 'linkedin', title: 'Link LinkedIn', type: 'url' }),
+  ],
+  preview: { prepare: () => ({ title: 'Get in touch' }) },
+});
+
+export const schemaTypes = [
+  localizedText, galleryVideo, gallerySequence, archiveLink, project,
+  archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
+  sectionPage('reportagePage', 'Pagina Personali'), sectionPage('commercialPage', 'Pagina Commissionati'), contact,
+];

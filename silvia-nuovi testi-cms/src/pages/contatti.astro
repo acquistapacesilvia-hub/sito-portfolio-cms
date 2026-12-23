@@ -1,0 +1,55 @@
+---
+import Base from '../components/Base.astro';
+import T from '../components/T.astro';
+import { q } from '../lib/sanity';
+import { fileUrl } from '../lib/util';
+const c = (await q(`*[_id=="contact"][0]`)) || {};
+const meVideo = fileUrl(c.meVideo);
+const collab = c.collabEmail || 'collab@silviacquistapace.it';
+const hello = c.helloEmail || 'hello@silviacquistapace.it';
+const insta = c.instagram || 'https://www.instagram.com/silviabuyspeace/';
+const linkedin = c.linkedin || 'https://www.linkedin.com/in/silvia-acquistapace-1a9152205/';
+const introIt = c.intro?.it || 'Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum.';
+const locIt = c.location?.it || 'Valtellina, Lombardia\ndisponibile worldwide';
+const locEn = c.location?.en || 'Valtellina, Lombardy\navailable worldwide';
+---
+<Base title="Get in touch — Silvia Acquistapace" active="contact">
+  <section class={`contact-info${meVideo ? ' has-video' : ''}`} aria-label="Informazioni">
+    <p class="bio"><T it={introIt} en={c.intro?.en} /></p>
+    <button type="button" class="more" aria-expanded="false"><span class="m-open"><T it="Leggi tutto +" en="Read more +" /></span><span class="m-close"><T it="Meno −" en="Less −" /></span></button>
+    <p class="loc"><T it={locIt} en={locEn} /></p>
+    <div class="info-cols">
+      {meVideo && <video class="me-video" src={meVideo} autoplay muted loop playsinline preload="metadata" aria-label="Video di presentazione"></video>}
+      <div class="info-text">
+        <p>
+          <a href={insta} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="rows" aria-label="Contatti">
+    <a class="crow" href={`mailto:${collab}`}>
+      <span class="crow-label"><T it="01 / Progetti" en="01 / Projects" /></span>
+      <span class="crow-main">
+        <h2><T it={"Raccontami\ndel tuo progetto…"} en={"Tell me\nabout your project…"} /></h2>
+        <span class="mail">{collab}</span>
+      </span>
+      <span class="crow-side">
+        <span class="crow-text"><T it="Campagne, editoriali, ritratti, cataloghi. Scrivimi di cosa si tratta, quando e dove." en="Campaigns, editorials, portraits, catalogues. Tell me what it is about, when and where." /></span>
+        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
+      </span>
+    </a>
+    <a class="crow" href={`mailto:${hello}`}>
+      <span class="crow-label"><T it="02 / Storie" en="02 / Stories" /></span>
+      <span class="crow-main">
+        <h2><T it={"Raccontami\nuna storia…"} en={"Tell me\na story…"} /></h2>
+        <span class="mail">{hello}</span>
+      </span>
+      <span class="crow-side">
+        <span class="crow-text"><T it="Una comunità, un luogo, qualcosa che merita di essere visto. Scrivimi anche senza budget." en="A community, a place, something worth seeing. Write to me even without a budget." /></span>
+        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
+      </span>
+    </a>
+  </section>
+</Base>
