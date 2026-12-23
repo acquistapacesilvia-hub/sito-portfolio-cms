@@ -1,0 +1,20 @@
+---
+import { embedUrl, fileUrl } from '../lib/util';
+const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
+const { g, inline = false } = Astro.props;
+const file = fileUrl(g?.file), embed = file ? '' : embedUrl(g?.url || '');
+const full = !g?.format || g.format === 'full'; // solo "Larghezza intera": da solo su una riga. Gli altri formati (anche 16:9) entrano nelle righe con le foto
+const r = full ? 16 / 9 : FORMATS[g?.format] || FORMATS.wide;
+const boxStyle = full && file && !inline ? undefined : `aspect-ratio:${r}`;
+---
+{(file || embed) && (
+  <div class={`vid${full && !inline ? ' vid-full' : ''}${inline ? ' vid-in' : ''}`} style={`--r:${r}`}>
+    <div class="vid-box" style={boxStyle}>
+      {file && <video src={file} controls={!g.loop} autoplay={!!g.loop} muted={!!g.loop} loop={!!g.loop} playsinline preload="metadata"></video>}
+      {embed && <iframe src={embed} title="Video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
+      <button class="vid-zoom" type="button" aria-label="Ingrandisci video" data-file={file || undefined} data-embed={embed || undefined} data-loop={g.loop ? '1' : undefined}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </div>
+)}
