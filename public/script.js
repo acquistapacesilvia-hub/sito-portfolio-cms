@@ -1,67 +1,3 @@
-/* Intro: il nome si scrive in basso, sale nell'header e resta; il testo della home si illumina parola per parola */
-(function () {
-  var root = document.documentElement, bg = document.getElementById('splash'), nm = document.getElementById('splash-name');
-  if (!bg || !nm || !root.classList.contains('splash-on')) return;
-  var out = nm.querySelector('.splash-t'), NAME = 'Silvia Acquistapace', i = 0, done = false, timer, started = false;
-  try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-  var intro = document.querySelector('.intro'), words = [];
-  if (intro) {
-    (function wrap(node) {
-      [].slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          if (!n.nodeValue.trim()) return;
-          var f = document.createDocumentFragment();
-          n.nodeValue.split(/(\s+)/).forEach(function (t) {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
-            var sp = document.createElement('span'); sp.className = 'sw'; sp.textContent = t; f.appendChild(sp);
-          });
-          n.parentNode.replaceChild(f, n);
-        } else if (n.nodeType === 1) wrap(n);
-      });
-    })(intro);
-    intro.classList.add('lit-pre');
-    words = [].slice.call(intro.querySelectorAll('.sw')).filter(function (w) { return w.offsetParent !== null; });
-  }
-  function finish() {
-    root.classList.remove('splash-on');
-    bg.style.display = 'none'; nm.style.display = 'none';
-    window.dispatchEvent(new Event('splashdone'));
-  }
-  function light() {
-    var step = Math.min(45, 1600 / Math.max(1, words.length));
-    words.forEach(function (w, k) { setTimeout(function () { w.classList.add('lit'); }, 200 + k * step); });
-    [].forEach.call(document.querySelectorAll('.intro .sw'), function (w) { if (words.indexOf(w) < 0) w.classList.add('lit'); });
-  }
-  function reveal(skip) {
-    if (done) return; done = true; clearTimeout(timer);
-    bg.classList.add('out');
-    light();
-    var brand = document.querySelector('.bar:not(.foot) .brand .tw-full');
-    if (skip || !brand || !nm.animate) { setTimeout(finish, skip ? 300 : 900); return; }
-    var a = nm.getBoundingClientRect(), t = brand.getBoundingClientRect();
-    var s = parseFloat(getComputedStyle(brand).fontSize) / parseFloat(getComputedStyle(nm).fontSize);
-    var anim = nm.animate([{ transform: 'none' }, { transform: 'translate(' + (t.left - a.left) + 'px,' + (t.bottom - a.bottom) + 'px) scale(' + s + ')' }],
-      { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-    anim.onfinish = function () {
-      root.classList.remove('splash-on');
-      nm.classList.add('gone'); nm.style.transition = 'opacity .3s ease'; nm.style.opacity = 0;
-      window.dispatchEvent(new Event('splashdone'));
-      setTimeout(function () { bg.style.display = 'none'; nm.style.display = 'none'; }, 400);
-    };
-  }
-  bg.addEventListener('click', function () { reveal(true); });
-  function type() {
-    if (done) return;
-    out.textContent = NAME.slice(0, i);
-    if (i < NAME.length) { var d = NAME.charAt(i) === ' ' ? 150 : 55 + Math.random() * 60; i++; timer = setTimeout(type, d); }
-    else timer = setTimeout(function () { reveal(false); }, 700);
-  }
-  function go() { if (started) return; started = true; type(); }
-  try { document.fonts.load('600 20px "Geist Mono"').then(go, go); } catch (e) { go(); }
-  setTimeout(go, 1500);
-})();
-
 var root = document.documentElement;
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
@@ -278,24 +214,32 @@ justify();
 })();
 
 
-/* Nome nell'header: si scrive come a computer, resta un momento, si cancella e riparte, in loop. Se si preferisce meno movimento resta fermo. */
+
+
+/* Copertine dei progetti: scorrimento laterale (trascinamento, frecce, barra di avanzamento) */
 (function () {
-  var b = document.querySelector('.bar .brand'); if (!b) return;
-  var full = b.querySelector('.tw-full'), live = b.querySelector('.tw-live'); if (!full || !live) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var text = full.textContent, i = 0, dir = 1;
-  b.classList.add('typing');
-  function tick() {
-    live.textContent = text.slice(0, i);
-    if (dir === 1) {
-      if (i < text.length) { var ch = text.charAt(i); i++; setTimeout(tick, ch === ' ' ? 170 : 70 + Math.random() * 80); }
-      else { dir = -1; setTimeout(tick, 2600); }
-    } else {
-      if (i > 0) { i--; setTimeout(tick, 38); }
-      else { dir = 1; setTimeout(tick, 700); }
-    }
+  var st = document.querySelector('.main-projects'), ctl = document.querySelector('.hs-ctl');
+  if (!st || !ctl) return;
+  var bar = ctl.querySelector('i');
+  function upd() {
+    var over = st.scrollWidth - st.clientWidth > 4;
+    ctl.classList.toggle('off', !over);
+    if (!over) return;
+    var w = st.clientWidth / st.scrollWidth * 100, m = st.scrollWidth - st.clientWidth;
+    bar.style.width = w + '%'; bar.style.left = (st.scrollLeft / m * (100 - w)) + '%';
   }
-  if (document.documentElement.classList.contains('splash-on')) {
-    window.addEventListener('splashdone', function () { i = text.length; dir = -1; live.textContent = text; setTimeout(tick, 2600); });
-  } else setTimeout(tick, 500);
+  st.addEventListener('scroll', upd); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+  ctl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hs]'); if (!b) return;
+    st.scrollBy({ left: +b.dataset.hs * st.clientWidth * .6, behavior: 'smooth' });
+  });
+  var down = false, sx = 0, sl = 0, moved = 0;
+  st.addEventListener('mousedown', function (e) { if (e.button) return; down = true; sx = e.pageX; sl = st.scrollLeft; moved = 0; });
+  window.addEventListener('mousemove', function (e) {
+    if (!down) return; moved = Math.abs(e.pageX - sx);
+    if (moved > 4) { st.classList.add('drag'); st.scrollLeft = sl - (e.pageX - sx); }
+  });
+  window.addEventListener('mouseup', function () { down = false; setTimeout(function () { st.classList.remove('drag'); }, 0); });
+  st.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  st.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', upd); });
 })();

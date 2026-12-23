@@ -26,7 +26,7 @@ for (const a of archive) {
 ---
 <Base title={title} active={active} footer>
   <Showreel url={page.showreelUrl} file={page.showreelFile} wide />
-  {page.intro?.it && <p class="lead"><T it={page.intro.it} en={page.intro.en} /></p>}
+  {page.intro?.it && <p class="lead lead-mono"><T it={page.intro.it} en={page.intro.en} /></p>}
 
   <section class="main-projects" aria-label="Progetti principali">
     {projects.map((p: any) => (
@@ -44,6 +44,7 @@ for (const a of archive) {
       </div>
     ))}
   </section>
+  <div class="hs-ctl" aria-hidden="true"><button type="button" data-hs="-1" tabindex="-1">←</button><div class="hs-track"><i></i></div><button type="button" data-hs="1" tabindex="-1">→</button></div>
 
   <section class="archive gallery" aria-label="Archivio">
     {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.a} /> : (

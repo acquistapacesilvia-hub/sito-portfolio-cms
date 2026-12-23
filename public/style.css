@@ -349,10 +349,6 @@ body.menu-open .to-top { display: none; }
 
 /* Nome che si scrive: lo spazio è già riservato dal testo completo (invisibile), così il resto dell'header non si muove */
 .bar .brand { position: relative; display: inline-block; }
-.bar .brand .tw-live { display: none; }
-.bar .brand.typing .tw-full { visibility: hidden; }
-.bar .brand.typing .tw-live { display: block; position: absolute; left: 0; top: 0; white-space: nowrap; }
-.bar .brand.typing .tw-live::after { content: ""; display: inline-block; width: .6em; height: 1.05em; margin-left: .1em; vertical-align: -.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 
 /* Luogo e disponibilità: sotto il testo di presentazione, non accanto al video */
@@ -374,16 +370,21 @@ body.menu-open .to-top { display: none; }
 @media (max-width: 720px) { .pn { margin-top: 48px; gap: 16px; } .pn-title { font-size: 1.25rem; overflow-wrap: anywhere; } .pn a { max-width: 48%; } }
 
 /* Intro all'apertura: il nome si scrive in basso a sinistra, poi sale nell'header e resta; il testo della home si illumina */
-.splash, .splash-name { display: none; }
-html.splash-on { overflow: hidden; }
-html.splash-on .splash { display: block; position: fixed; inset: 0; z-index: 1000; background: var(--bg); cursor: pointer; transition: opacity .9s ease; animation: splashfail 0s 9s forwards; }
-html.splash-on .splash.out { opacity: 0; pointer-events: none; }
-html.splash-on .splash-name { display: flex; align-items: flex-end; position: fixed; left: var(--pad); bottom: var(--pad); z-index: 1001; transform-origin: left bottom; color: var(--fg);
-  font-family: "Geist Mono", monospace; font-weight: 600; font-size: clamp(16px, 5.6vw, 40px); line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; pointer-events: none; animation: splashfail 0s 9s forwards; }
-html.splash-on .splash-name.gone { opacity: 0; transition: opacity .3s ease; }
-html.splash-on .bar:not(.foot) .brand { opacity: 0; }
-.bar .brand { transition: opacity .3s ease; }
-.splash-c { display: inline-block; width: .6em; height: 1em; margin-left: .1em; background: currentColor; animation: caret 1s steps(1) infinite; }
-@keyframes splashfail { to { opacity: 0; visibility: hidden; } }
-.intro.lit-pre .sw { opacity: .15; transition: opacity .7s ease; }
-.intro.lit-pre .sw.lit { opacity: 1; }
+
+
+/* Pagine Personali / Commissionati: testi in mono e copertine in una riga che scorre di lato */
+.lead.lead-mono { font-family: "Geist Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.8rem, 1.15vw, 1.05rem); max-width: 56em; margin-bottom: 8px; }
+.main-projects { display: flex; flex-wrap: nowrap; gap: 24px; overflow-x: auto; margin: 28px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 8px; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; cursor: grab; align-items: flex-start; }
+.main-projects::-webkit-scrollbar { display: none; }
+.main-projects.drag { cursor: grabbing; scroll-snap-type: none; }
+.main-projects .card { flex: none; width: clamp(260px, 25vw, 480px); scroll-snap-align: start; }
+.main-projects .card img { user-select: none; -webkit-user-drag: none; }
+.main-projects .date, .main-projects .cat { font-family: "Geist Mono", monospace; font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; margin: 0; }
+.main-projects .date { margin-top: 14px; margin-bottom: 6px; color: var(--fg); }
+.main-projects .cat { color: var(--muted); }
+.hs-ctl { display: flex; align-items: center; gap: 20px; margin-top: 16px; font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .15em; }
+.hs-ctl button { font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.hs-track { flex: 1; height: 2px; position: relative; background: color-mix(in srgb, var(--fg) 22%, transparent); }
+.hs-track i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; background: var(--fg); }
+.hs-ctl.off { display: none; }
+@media (max-width: 720px) { .main-projects { display: flex; gap: 12px; } .main-projects .card { width: 74vw; } }
