@@ -373,7 +373,6 @@ body.menu-open .to-top { display: none; }
 
 
 /* Pagine Personali / Commissionati: testi in mono e copertine in una riga che scorre di lato */
-.lead.lead-mono { font-family: "Geist Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.8rem, 1.15vw, 1.05rem); max-width: 56em; margin-bottom: 8px; }
 .main-projects { display: flex; flex-wrap: nowrap; gap: 24px; overflow-x: auto; margin: 28px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 8px; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; cursor: grab; align-items: flex-start; }
 .main-projects::-webkit-scrollbar { display: none; }
 .main-projects.drag { cursor: grabbing; scroll-snap-type: none; }
@@ -388,3 +387,14 @@ body.menu-open .to-top { display: none; }
 .hs-track i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; background: var(--fg); }
 .hs-ctl.off { display: none; }
 @media (max-width: 720px) { .main-projects { display: flex; gap: 12px; } .main-projects .card { width: 74vw; } }
+
+/* Testi in Geist SemiBold: puliti, non troppo grandi. Il mono resta per header, etichette, anno e categorie. */
+.intro, .lead, .summary { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.3; font-size: clamp(.95rem, 1.2vw, 1.125rem); max-width: 40em; }
+.lead { margin-bottom: 8px; }
+.summary { color: var(--fg); }
+.contact-info > p.bio { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.3; font-size: clamp(1rem, 1.5vw, 1.25rem); color: var(--fg); }
+.contact-info h2, .crow h2 { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: -.01em; line-height: 1.1; font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.pn-title { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.1; font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.card-title { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.15; font-size: .95rem; }
+@media (max-width: 720px) { .pn-title { font-size: 1.1rem; } .contact-info > p.bio { font-size: 1rem; } }
+.crow .mail { font-weight: 600; font-size: clamp(.95rem, 1.3vw, 1.125rem); letter-spacing: 0; }
