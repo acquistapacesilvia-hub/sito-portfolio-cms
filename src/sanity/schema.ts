@@ -92,6 +92,8 @@ const project = defineType({
     defineField({ name: 'section', title: 'Sezione', type: 'string', options: { list: sections, layout: 'radio' }, validation: (r) => r.required() }),
     defineField({ name: 'featured', title: 'Mostra tra i Main projects', type: 'boolean', initialValue: true }),
     defineField({ name: 'order', title: 'Posizione (1 = primo)', type: 'number' }),
+    defineField({ name: 'homeFeatured', title: 'Mostra nella Home (Progetti in evidenza)', type: 'boolean', initialValue: false, description: 'Se non ne spunti nessuno, la Home mostra i primi 4 Main projects.' }),
+    defineField({ name: 'homeOrder', title: 'Posizione nella Home (1 = primo)', type: 'number' }),
     defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
     defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
     defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),

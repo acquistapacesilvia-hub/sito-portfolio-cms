@@ -447,3 +447,9 @@ body.menu-open .to-top { display: none; }
 .showreel.has-video { justify-content: center; }
 .showreel.has-video video { width: auto; max-width: 100%; height: auto; max-height: var(--showreel-max-h); }
 .showreel.has-embed { width: min(100%, calc(var(--showreel-max-h) * 16 / 9)); margin: 0 auto; }
+
+/* Home: progetti in evidenza (stesse copertine, stesso hover e stessi font delle pagine Personali / Commissionati, più piccole) */
+.featured { margin-top: clamp(40px, 7vh, 80px); }
+.featured .main-projects { margin-top: 20px; gap: 20px; }
+.featured .main-projects .card { width: clamp(200px, 17vw, 320px); }
+@media (max-width: 720px) { .featured .main-projects .card { width: 56vw; } }

@@ -228,9 +228,9 @@ justify();
 
 
 /* Copertine dei progetti: scorrimento laterale (trascinamento, frecce, barra di avanzamento) */
-(function () {
-  var st = document.querySelector('.main-projects'), ctl = document.querySelector('.hs-ctl');
-  if (!st || !ctl) return;
+document.querySelectorAll('.main-projects').forEach(function (st) {
+  var ctl = st.nextElementSibling;
+  if (!ctl || !ctl.classList.contains('hs-ctl')) return;
   var bar = ctl.querySelector('i');
   function upd() {
     var over = st.scrollWidth - st.clientWidth > 4;
@@ -253,7 +253,7 @@ justify();
   window.addEventListener('mouseup', function () { down = false; setTimeout(function () { st.classList.remove('drag'); }, 0); });
   st.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   st.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', upd); });
-})();
+});
 
 
 /* Testi che si accendono parola per parola mentre scorri: dal grigio al colore di contrasto */
