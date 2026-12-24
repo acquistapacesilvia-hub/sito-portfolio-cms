@@ -254,3 +254,52 @@ justify();
   st.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   st.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', upd); });
 })();
+
+
+/* Testi che si accendono parola per parola mentre scorri: dal grigio al colore di contrasto */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.intro, .lead, .summary, .contact-info > p.bio'));
+  if (!els.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mix = window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)');
+  els.forEach(function (el) {
+    var words = [];
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (s) {
+            if (!s) return;
+            if (/^\s+$/.test(s)) { frag.appendChild(document.createTextNode(s)); return; }
+            var sp = document.createElement('span'); sp.className = 'rw'; sp.textContent = s; frag.appendChild(sp); words.push(sp);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+    el._rw = words;
+  });
+  function paint(w, t) {
+    if (mix) w.style.color = 'color-mix(in srgb, var(--fg) ' + Math.round(t * 100) + '%, var(--muted))';
+    else w.style.opacity = String(0.3 + 0.7 * t);
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, de = document.documentElement;
+    var atEnd = reduce || de.scrollHeight - vh <= 4 || window.scrollY >= de.scrollHeight - vh - 4;
+    els.forEach(function (el) {
+      var ws = el._rw.filter(function (w) { return w.offsetParent !== null; });
+      if (!ws.length) return;
+      var p = atEnd ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - el.getBoundingClientRect().top) / (vh * 0.5)));
+      var n = ws.length, span = Math.min(6, n);
+      ws.forEach(function (w, i) { paint(w, Math.max(0, Math.min(1, (p * (n + span) - i) / span))); });
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  window.addEventListener('load', req);
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(update, 0); }); });
+  update();
+})();
