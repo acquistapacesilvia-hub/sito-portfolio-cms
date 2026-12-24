@@ -14,13 +14,23 @@ const localizedText = defineType({
 });
 
 const showreel = defineField({
-  name: 'showreelUrl', title: 'Showreel (link Vimeo o YouTube)', type: 'url',
+  name: 'showreelUrl', title: 'Showreel italiano (link Vimeo o YouTube)', type: 'url',
   description: 'Incolla il link del video. Se è vuoto, il sito mostra un riquadro grigio.',
 });
 
 const showreelFile = defineField({
-  name: 'showreelFile', title: 'Showreel (carica il video)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  name: 'showreelFile', title: 'Showreel italiano (carica il video)', type: 'file', options: { accept: 'video/mp4,video/webm' },
   description: 'Carica un mp4 (meglio sotto i 60 MB). Se c\'è un video caricato, ha la precedenza sul link.',
+});
+
+const showreelEn = defineField({
+  name: 'showreelUrlEn', title: 'Showreel inglese (link Vimeo o YouTube)', type: 'url',
+  description: 'Facoltativo. Se lo lasci vuoto, in inglese si vede il showreel italiano.',
+});
+
+const showreelFileEn = defineField({
+  name: 'showreelFileEn', title: 'Showreel inglese (carica il video)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  description: 'Facoltativo. È il video che vedono i visitatori con il sito in inglese (EN). Se lo lasci vuoto, vedono quello italiano.',
 });
 
 const galleryImage = {
@@ -87,6 +97,8 @@ const project = defineType({
     defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),
     showreelFile,
     showreel,
+    showreelFileEn,
+    showreelEn,
     defineField({ name: 'client', title: 'Cliente (italiano)', type: 'string' }),
     defineField({ name: 'clientEn', title: 'Client (English)', type: 'string', description: 'Se lo lasci vuoto, il sito usa il testo italiano.' }),
     defineField({ name: 'year', title: 'Anno (italiano)', type: 'string' }),
@@ -113,7 +125,7 @@ const archiveDoc = (name: string, title: string) =>
 
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
-  fields: [showreelFile, showreel, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+  fields: [showreelFile, showreel, showreelFileEn, showreelEn, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
     description: 'Le parole "personali" e "commissionati" (in inglese "personal" e "commissioned") diventano link in automatico.' })],
   preview: { prepare: () => ({ title: 'Home' }) },
 });
@@ -121,7 +133,7 @@ const home = defineType({
 const sectionPage = (name: string, title: string) =>
   defineType({
     name, title, type: 'document',
-    fields: [showreelFile, showreel, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
+    fields: [showreelFile, showreel, showreelFileEn, showreelEn, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
     preview: { prepare: () => ({ title }) },
   });
 

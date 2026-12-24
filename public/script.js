@@ -196,13 +196,24 @@ justify();
   });
 })();
 
-/* Showreel: pulsante audio */
+/* Showreel: pulsante audio + video IT/EN (parte solo quello della lingua attiva) */
 (function () {
-  var btn = document.querySelector('.sound'), vid = document.querySelector('.showreel video');
-  if (!btn || !vid) return;
-  function label() { btn.textContent = vid.muted ? 'Sound off' : 'Sound on'; }
-  btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
-  label();
+  var secs = document.querySelectorAll('.showreel');
+  secs.forEach(function (sec) {
+    var btn = sec.querySelector('.sound'), vid = sec.querySelector('video');
+    if (!btn || !vid) return;
+    function label() { btn.textContent = vid.muted ? 'Sound off' : 'Sound on'; }
+    btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
+    label();
+  });
+  function sync() {
+    document.querySelectorAll('.showreel video').forEach(function (v) {
+      if (v.offsetParent === null) { v.pause(); v.muted = true; }
+      else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(sync, 0); }); });
+  sync();
 })();
 
 /* Torna in alto */

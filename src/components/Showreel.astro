@@ -1,11 +1,24 @@
 ---
 import { embedUrl, fileUrl } from '../lib/util';
-const { url = '', file = null, wide = false } = Astro.props;
-const video = fileUrl(file);
-const src = video ? '' : embedUrl(url);
+/* Showreel in due lingue: se c'è un video (o link) inglese, il sito mostra quello in EN e quello italiano in IT.
+   Se ne manca uno, l'altro vale per entrambe le lingue. */
+const { url = '', file = null, urlEn = '', fileEn = null, wide = false } = Astro.props;
+const mk = (f: any, u: string) => { const video = fileUrl(f); return { video, src: video ? '' : embedUrl(u) }; };
+const itm = mk(file, url);
+const enm = mk(fileEn, urlEn);
+const hasIt = !!(itm.video || itm.src);
+const hasEn = !!(enm.video || enm.src);
+const two = hasIt && hasEn;
+const variants = two
+  ? [{ lang: 'it', m: itm }, { lang: 'en', m: enm }]
+  : [{ lang: '', m: hasIt ? itm : hasEn ? enm : itm }];
 ---
-<section class={['showreel', wide && 'wide', video && 'has-video', src && 'has-embed'].filter(Boolean).join(' ')} aria-label="Showreel">
-  {video && <video src={video} autoplay muted loop playsinline preload="metadata"></video>}
-  {video && <button class="sound" type="button" aria-label="Attiva o disattiva l'audio"></button>}
-  {src && <iframe src={src} title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
-</section>
+{variants.map((v) => (
+  <div class={v.lang ? `t-${v.lang}` : undefined} data-sr={v.lang || undefined}>
+    <section class={['showreel', wide && 'wide', v.m.video && 'has-video', v.m.src && 'has-embed'].filter(Boolean).join(' ')} aria-label="Showreel">
+      {v.m.video && <video src={v.m.video} autoplay muted loop playsinline preload="metadata"></video>}
+      {v.m.video && <button class="sound" type="button" aria-label="Attiva o disattiva l'audio"></button>}
+      {v.m.src && <iframe src={v.m.src} title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
+    </section>
+  </div>
+))}

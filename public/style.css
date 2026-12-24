@@ -430,3 +430,10 @@ body.menu-open .to-top { display: none; }
   .crow:active .mail, .crow:active .crow-label { color: var(--bg); }
   .crow:active .crow-btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
 }
+
+/* Contatti da telefono: riquadri con bordo (come prima), riempimento che copre esattamente il riquadro */
+@media (max-width: 720px) {
+  .rows { margin-left: 0; margin-right: 0; border-top: 0; display: flex; flex-direction: column; gap: 14px; }
+  .crow { border: 2px solid var(--fg); padding: 18px 16px 16px; row-gap: 12px; }
+  .crow-btn { border: 2px solid currentColor; }
+}
