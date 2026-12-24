@@ -406,3 +406,6 @@ body.menu-open .to-top { display: none; }
 /* Testi sempre nel colore di contrasto (nero su light, bianco su dark); i link si riconoscono dalla sottolineatura */
 .intro, .lead, .summary, .contact-info > p.bio { color: var(--fg); }
 .intro a, .lead a, .summary a { color: var(--fg); text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+/* Pagina Contatti: bio più piccola e larga, non un muro di testo */
+.contact-info > p.bio { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.3; max-width: 46em; }
+@media (max-width: 720px) { .contact-info > p.bio { font-size: 1rem; max-width: none; } }
