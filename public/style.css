@@ -398,3 +398,10 @@ body.menu-open .to-top { display: none; }
 .card-title { font-family: "Geist", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.15; font-size: .95rem; }
 @media (max-width: 720px) { .pn-title { font-size: 1.1rem; } .contact-info > p.bio { font-size: 1rem; } }
 .crow .mail { font-weight: 600; font-size: clamp(.95rem, 1.3vw, 1.125rem); letter-spacing: 0; }
+
+/* Testi più grandi e larghi; titolo del progetto sempre visibile sotto la copertina */
+.intro, .lead, .summary { font-size: clamp(1.125rem, 1.7vw, 1.6rem); line-height: 1.2; max-width: 62em; }
+.contact-info > p.bio { font-size: clamp(1.125rem, 1.7vw, 1.6rem); }
+.main-projects .ptitle { margin: 14px 0 6px; font-family: "Geist", system-ui, sans-serif; font-weight: 600; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--fg); }
+.main-projects .date { margin-top: 0; }
+@media (max-width: 720px) { .intro, .lead, .summary, .contact-info > p.bio { font-size: 1.125rem; } }
