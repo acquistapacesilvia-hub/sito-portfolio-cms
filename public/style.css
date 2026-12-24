@@ -409,3 +409,24 @@ body.menu-open .to-top { display: none; }
 /* Pagina Contatti: bio più piccola e larga, non un muro di testo */
 .contact-info > p.bio { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.3; max-width: 46em; }
 @media (max-width: 720px) { .contact-info > p.bio { font-size: 1rem; max-width: none; } }
+
+/* Contatti: righe a tutta larghezza, linee e riempimento in hover da bordo a bordo (nessun scalino) */
+.rows { margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); border-top: 2px solid var(--fg); }
+.crow { border: 0; border-bottom: 2px solid var(--fg); padding: clamp(18px, 3vh, 36px) var(--pad); }
+.crow h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.05; }
+.crow .mail { margin-top: 14px; font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 600; letter-spacing: -.01em; text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.crow:hover .mail { color: var(--bg); }
+.crow-text { font-family: "Geist", system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.3; letter-spacing: 0; max-width: 24em; }
+.crow-btn { display: inline-block; font-family: "Geist Mono", monospace; }
+@media (max-width: 720px) {
+  .crow { border: 0; border-bottom: 2px solid var(--fg); padding: 22px var(--pad) 24px; row-gap: 12px; }
+  .crow-main { display: block; }
+  .crow h2 { font-size: 1.75rem; line-height: 1.05; margin: 0 0 12px; }
+  .crow .mail { display: block; margin-top: 0; font-size: 1.1875rem; text-decoration: underline; }
+  .crow-side { gap: 14px; width: 100%; }
+  .crow-text { display: block; font-size: .9375rem; line-height: 1.3; letter-spacing: 0; }
+  .crow-btn { display: block; width: 100%; text-align: center; padding: 12px 16px; font-size: .75rem; letter-spacing: .06em; }
+  .crow:active { background: var(--fg); color: var(--bg); }
+  .crow:active .mail, .crow:active .crow-label { color: var(--bg); }
+  .crow:active .crow-btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+}
