@@ -31,8 +31,7 @@ for (const a of archive) {
   <section class="main-projects" aria-label="Progetti principali">
     {projects.map((p: any) => (
       <a class="card" href={`/progetti/${p.slug}`} style={`--r:${p.cover?.asset ? ratio(p.cover) : 0.8}`}>
-        <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}</div>
-        <p class="ptitle">{p.title}</p>
+        <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}<span class="card-title">{p.title}</span></div>
         <p class="date">{p.period}</p>
         <p class="cat">{p.categories}</p>
       </a>
