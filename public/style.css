@@ -453,3 +453,7 @@ body.menu-open .to-top { display: none; }
 .featured .main-projects { margin-top: 20px; gap: 20px; }
 .featured .main-projects .card { width: clamp(200px, 17vw, 320px); }
 @media (max-width: 720px) { .featured .main-projects .card { width: 56vw; } }
+
+/* Home: più aria tra showreel e testo "Chi sono" */
+.about { margin-top: clamp(56px, 12vh, 140px); }
+@media (max-width: 720px) { .about { margin-top: 64px; } .featured { margin-top: 72px; } }
