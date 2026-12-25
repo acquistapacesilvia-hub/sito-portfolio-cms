@@ -57,7 +57,7 @@ const zoom = (g: any) => (
 );
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
-  <Showreel url={p.showreelUrl} file={p.showreelFile} urlEn={p.showreelUrlEn} fileEn={p.showreelFileEn} wide />
+  <Showreel url={p.showreelUrl} file={p.showreelFile} urlEn={p.showreelUrlEn} fileEn={p.showreelFileEn} fileMobile={p.showreelFileMobile} fileMobileEn={p.showreelFileMobileEn} wide />
   <section class="project-intro">
     <dl class="info">
       {rows.map((r) => <div><dt><T it={r.it} en={r.en} /></dt><dd><T it={r.vIt || r.vEn} en={r.vEn || r.vIt} /></dd></div>)}

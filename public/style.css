@@ -457,3 +457,7 @@ body.menu-open .to-top { display: none; }
 /* Home: più aria tra showreel e testo "Chi sono" */
 .about { margin-top: clamp(56px, 12vh, 140px); }
 @media (max-width: 720px) { .about { margin-top: 64px; } .featured { margin-top: 72px; } }
+
+/* Showreel per telefono: da telefono si vede la versione verticale (se c'è), da computer quella orizzontale */
+.sr-m { display: none; }
+@media (max-width: 720px) { .sr-m { display: block; } .sr-d.has-m { display: none; } .showreel.has-video video { max-height: none; } }

@@ -1,20 +1,27 @@
 ---
 import { embedUrl, fileUrl } from '../lib/util';
-/* Showreel in due lingue: se c'è un video (o link) inglese, il sito mostra quello in EN e quello italiano in IT.
-   Se ne manca uno, l'altro vale per entrambe le lingue. */
-const { url = '', file = null, urlEn = '', fileEn = null, wide = false } = Astro.props;
+/* Showreel in due lingue (IT/EN) e, se vuoi, una versione verticale per il telefono.
+   Se manca una versione, vale l'altra: nessuna lingua o dispositivo resta vuoto. */
+const { url = '', file = null, urlEn = '', fileEn = null, fileMobile = null, fileMobileEn = null, wide = false } = Astro.props;
 const mk = (f: any, u: string) => { const video = fileUrl(f); return { video, src: video ? '' : embedUrl(u) }; };
 const itm = mk(file, url);
 const enm = mk(fileEn, urlEn);
 const hasIt = !!(itm.video || itm.src);
 const hasEn = !!(enm.video || enm.src);
 const two = hasIt && hasEn;
-const variants = two
-  ? [{ lang: 'it', m: itm }, { lang: 'en', m: enm }]
-  : [{ lang: '', m: hasIt ? itm : hasEn ? enm : itm }];
+const mIt = fileUrl(fileMobile), mEn = fileUrl(fileMobileEn);
+const desk = (l: string) => (l === 'en' ? (hasEn ? enm : itm) : (hasIt ? itm : enm));
+const mob = (l: string) => (l === 'en' ? (mEn || mIt) : (mIt || mEn));
+const langs = two ? ['it', 'en'] : [''];
+const variants: any[] = [];
+langs.forEach((l) => {
+  const m = mob(l);
+  variants.push({ lang: l, dev: 'd', m: l ? desk(l) : (hasIt ? itm : hasEn ? enm : itm), hasM: !!m });
+  if (m) variants.push({ lang: l, dev: 'm', m: { video: m, src: '' }, hasM: true });
+});
 ---
 {variants.map((v) => (
-  <div class={v.lang ? `t-${v.lang}` : undefined} data-sr={v.lang || undefined}>
+  <div class={[v.lang && `t-${v.lang}`, v.dev === 'm' ? 'sr-m' : v.hasM ? 'sr-d has-m' : ''].filter(Boolean).join(' ') || undefined}>
     <section class={['showreel', wide && 'wide', v.m.video && 'has-video', v.m.src && 'has-embed'].filter(Boolean).join(' ')} aria-label="Showreel">
       {v.m.video && <video src={v.m.video} autoplay muted loop playsinline preload="metadata"></video>}
       {v.m.video && <button class="sound" type="button" aria-label="Attiva o disattiva l'audio"></button>}

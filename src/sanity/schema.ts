@@ -33,6 +33,16 @@ const showreelFileEn = defineField({
   description: 'Facoltativo. È il video che vedono i visitatori con il sito in inglese (EN). Se lo lasci vuoto, vedono quello italiano.',
 });
 
+const showreelFileMobile = defineField({
+  name: 'showreelFileMobile', title: 'Showreel italiano per telefono (video verticale, facoltativo)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  description: 'Si vede solo da telefono. Se lo lasci vuoto, anche da telefono si vede il showreel italiano normale.',
+});
+
+const showreelFileMobileEn = defineField({
+  name: 'showreelFileMobileEn', title: 'Showreel inglese per telefono (video verticale, facoltativo)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+  description: 'Si vede solo da telefono con il sito in inglese. Se lo lasci vuoto, si vede quello italiano per telefono.',
+});
+
 const galleryImage = {
   type: 'image', options: { hotspot: true },
   fields: [
@@ -101,6 +111,8 @@ const project = defineType({
     showreel,
     showreelFileEn,
     showreelEn,
+    showreelFileMobile,
+    showreelFileMobileEn,
     defineField({ name: 'client', title: 'Cliente (italiano)', type: 'string' }),
     defineField({ name: 'clientEn', title: 'Client (English)', type: 'string', description: 'Se lo lasci vuoto, il sito usa il testo italiano.' }),
     defineField({ name: 'year', title: 'Anno (italiano)', type: 'string' }),
@@ -127,7 +139,7 @@ const archiveDoc = (name: string, title: string) =>
 
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
-  fields: [showreelFile, showreel, showreelFileEn, showreelEn, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+  fields: [showreelFile, showreel, showreelFileEn, showreelEn, showreelFileMobile, showreelFileMobileEn, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
     description: 'Le parole "personali" e "commissionati" (in inglese "personal" e "commissioned") diventano link in automatico.' })],
   preview: { prepare: () => ({ title: 'Home' }) },
 });
@@ -135,7 +147,7 @@ const home = defineType({
 const sectionPage = (name: string, title: string) =>
   defineType({
     name, title, type: 'document',
-    fields: [showreelFile, showreel, showreelFileEn, showreelEn, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
+    fields: [showreelFile, showreel, showreelFileEn, showreelEn, showreelFileMobile, showreelFileMobileEn, defineField({ name: 'intro', title: 'Testo introduttivo', type: 'localizedText' })],
     preview: { prepare: () => ({ title }) },
   });
 
