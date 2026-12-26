@@ -59,7 +59,7 @@ const zoom = (g: any) => (
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
   <Showreel url={p.showreelUrl} file={p.showreelFile} urlEn={p.showreelUrlEn} fileEn={p.showreelFileEn} fileMobile={p.showreelFileMobile} fileMobileEn={p.showreelFileMobileEn} wide />
   <header class="proj-head">
-    <p class="label"><T it={p.section === 'commercial' ? 'Commissionati' : 'Personali'} en={p.section === 'commercial' ? 'Commissioned' : 'Personal'} />{(p.year || p.yearEn) && <span> · <T it={p.year || p.yearEn} en={p.yearEn || p.year} /></span>}</p>
+    <p class="label"><a class="sec-link" href={p.section === 'commercial' ? '/commissionati' : '/personali'}><T it={p.section === 'commercial' ? 'Commissionati' : 'Personali'} en={p.section === 'commercial' ? 'Commissioned' : 'Personal'} /></a>{(p.year || p.yearEn) && <span> · <T it={p.year || p.yearEn} en={p.yearEn || p.year} /></span>}</p>
     <h1 class="proj-title">{p.title}</h1>
   </header>
   <section class="project-intro">
