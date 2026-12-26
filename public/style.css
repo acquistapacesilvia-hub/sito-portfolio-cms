@@ -477,3 +477,17 @@ body.menu-open .to-top { display: none; }
 .vt-gal { margin-top: clamp(40px, 8vh, 96px); margin-bottom: 48px; }
 .vt-gal > .vt-text:first-child { margin-top: 0; }
 @media (max-width: 720px) { .vt-text { margin-left: 0; } }
+
+/* Pagina progetto: nome del progetto grande e testo che si accorcia / allunga */
+.proj-head { margin: 28px 0 0; }
+.proj-title { font-family: "Geist", system-ui, sans-serif; font-weight: 600; font-size: clamp(3rem, 10vw, 9rem); line-height: .9; letter-spacing: 0; text-transform: none; margin: 8px 0 26px; overflow-wrap: break-word; }
+.proj-head .label { color: var(--muted); }
+.sum-wrap { min-width: 0; }
+.sum-wrap .summary { position: relative; overflow: hidden; transition: max-height .35s ease; }
+.sum-wrap.clamped:not(.open) .summary { max-height: 6em; }
+.sum-wrap.clamped:not(.open) .summary::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.pmore { display: block; margin-top: 14px; padding: 0; background: none; border: 0; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
+.pmore[hidden] { display: none; }
+.pmore .pm-close, .pmore[aria-expanded="true"] .pm-open { display: none; }
+.pmore[aria-expanded="true"] .pm-close { display: inline; }
+@media (prefers-reduced-motion: reduce) { .sum-wrap .summary { transition: none; } }

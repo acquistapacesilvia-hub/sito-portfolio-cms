@@ -306,3 +306,34 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(update, 0); }); });
   update();
 })();
+
+
+/* Pagina progetto: testo lungo accorciato, "Leggi tutto" lo apre */
+(function () {
+  var w = document.querySelector('.sum-wrap'); if (!w) return;
+  var s = w.querySelector('.summary'), b = w.querySelector('.pmore');
+  function measure() {
+    if (w.classList.contains('open')) return;
+    w.classList.remove('clamped'); s.style.maxHeight = '';
+    var line = parseFloat(getComputedStyle(s).lineHeight) || 24;
+    var tall = s.scrollHeight > line * 6.6;
+    w.classList.toggle('clamped', tall);
+    b.hidden = !tall;
+  }
+  b.addEventListener('click', function () {
+    var open = !w.classList.contains('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      w.classList.add('open'); s.style.maxHeight = s.scrollHeight + 'px';
+      setTimeout(function () { if (w.classList.contains('open')) s.style.maxHeight = 'none'; }, 400);
+    } else {
+      s.style.maxHeight = s.scrollHeight + 'px'; void s.offsetHeight;
+      w.classList.remove('open'); s.style.maxHeight = '';
+    }
+  });
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  document.querySelectorAll('[data-lang]').forEach(function (x) { x.addEventListener('click', function () { setTimeout(measure, 0); }); });
+})();

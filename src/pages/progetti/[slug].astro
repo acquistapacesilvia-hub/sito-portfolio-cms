@@ -58,11 +58,18 @@ const zoom = (g: any) => (
 ---
 <Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
   <Showreel url={p.showreelUrl} file={p.showreelFile} urlEn={p.showreelUrlEn} fileEn={p.showreelFileEn} fileMobile={p.showreelFileMobile} fileMobileEn={p.showreelFileMobileEn} wide />
+  <header class="proj-head">
+    <p class="label"><T it={p.section === 'commercial' ? 'Commissionati' : 'Personali'} en={p.section === 'commercial' ? 'Commissioned' : 'Personal'} />{(p.year || p.yearEn) && <span> · <T it={p.year || p.yearEn} en={p.yearEn || p.year} /></span>}</p>
+    <h1 class="proj-title">{p.title}</h1>
+  </header>
   <section class="project-intro">
     <dl class="info">
       {rows.map((r) => <div><dt><T it={r.it} en={r.en} /></dt><dd><T it={r.vIt || r.vEn} en={r.vEn || r.vIt} /></dd></div>)}
     </dl>
-    <p class="summary">{p.description?.it && <T it={p.description.it} en={p.description.en} link />}</p>
+    <div class="sum-wrap">
+      <p class="summary" id="proj-summary">{p.description?.it && <T it={p.description.it} en={p.description.en} link />}</p>
+      <button type="button" class="pmore" aria-expanded="false" aria-controls="proj-summary" hidden><span class="pm-open"><T it="Leggi tutto +" en="Read more +" /></span><span class="pm-close"><T it="Meno −" en="Less −" /></span></button>
+    </div>
   </section>
   <section class="gallery" aria-label="Immagini del progetto">
     {groups.map((b: any) => b.kind === 'video' ? <GalleryVideo g={b.g} /> : (
