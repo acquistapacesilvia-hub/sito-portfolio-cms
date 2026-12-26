@@ -463,9 +463,8 @@ body.menu-open .to-top { display: none; }
 @media (max-width: 720px) { .sr-m { display: block; } .sr-d.has-m { display: none; } .showreel.has-video video { max-height: none; } }
 
 /* Pagina Valtellina (design A: foto grandi, testo breve, foto sfalsate) */
-.vt-link { margin-top: 18px; }
-.vt-link a { color: var(--fg); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.contact-info .info-text .vt-link { margin: 0 0 14px; }
+.contact-info > p.bio a { color: var(--fg); text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+.contact-info > p.loc a, .info-text .loc a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .vt { padding-top: 12px; }
 .vt-hero { margin: 0 auto; width: fit-content; max-width: 100%; }
 .vt-hero img { display: block; width: auto; max-width: 100%; max-height: 82vh; height: auto; }
