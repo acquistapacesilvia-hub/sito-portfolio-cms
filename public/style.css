@@ -518,3 +518,5 @@ body.menu-open .to-top { display: none; }
 /* Etichetta Commissionati / Personali nella pagina progetto: link alla sezione */
 .proj-head .label a.sec-link { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .proj-head .label a.sec-link:hover { color: var(--fg); }
+.proj-head .label { position: relative; z-index: 3; }
+.proj-head .proj-title { position: relative; z-index: 1; }
