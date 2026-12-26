@@ -32,3 +32,17 @@ export function ratio(src: any) {
   const m = src?.asset?._ref?.match(/-(\d+)x(\d+)-/);
   return m ? Number((Number(m[1]) / Number(m[2])).toFixed(4)) : 1;
 }
+
+/* Categorie dei progetti: se manca l'inglese scritto a mano, traduce i termini più comuni */
+const CAT: Record<string, string> = {
+  'fotografia': 'photography', 'curatela': 'curation', 'post-produzione': 'post-production', 'post produzione': 'post-production',
+  'direzione artistica': 'art direction', 'regia': 'direction', 'montaggio': 'editing', 'ritratti': 'portraits', 'ritratto': 'portrait',
+  'eventi': 'events', 'evento': 'event', 'moda': 'fashion', 'campagna': 'campaign', 'campagne': 'campaigns', 'editoriale': 'editorial',
+  'editoriali': 'editorials', 'grafica': 'graphic design', 'sito web': 'website', 'identità visiva': 'visual identity',
+  'produzione': 'production', 'musica': 'music', 'concerti': 'concerts', 'video musicale': 'music video', 'video musicali': 'music videos',
+  'progettazione': 'design', 'allestimento': 'set design', 'social media': 'social media', 'contenuti': 'content', 'documentario': 'documentary',
+};
+export function catEn(it = '', en = '') {
+  if (en) return en;
+  return it.split('/').map((x) => { const k = x.trim().toLowerCase(); return CAT[k] ? CAT[k].toUpperCase() : x.trim(); }).join(' / ');
+}

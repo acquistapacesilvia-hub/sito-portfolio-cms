@@ -106,6 +106,7 @@ const project = defineType({
     defineField({ name: 'homeOrder', title: 'Posizione nella Home (1 = primo)', type: 'number' }),
     defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
     defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
+    defineField({ name: 'categoriesEn', title: 'Categorie (inglese)', type: 'string', description: 'Facoltativo. Se lo lasci vuoto, le parole più comuni (fotografia, curatela, post-produzione…) vengono tradotte da sole.' }),
     defineField({ name: 'cover', title: 'Copertina', type: 'image', options: { hotspot: true } }),
     showreelFile,
     showreel,

@@ -502,3 +502,8 @@ body.menu-open .to-top { display: none; }
 .pmore .pm-close, .pmore[aria-expanded="true"] .pm-open { display: none; }
 .pmore[aria-expanded="true"] .pm-close { display: inline; }
 @media (prefers-reduced-motion: reduce) { .sum-wrap .summary { transition: none; } }
+
+/* Home: spazi più stretti tra showreel, "Chi sono" e progetti in evidenza */
+.about { margin-top: clamp(28px, 5vh, 56px); }
+.featured { margin-top: clamp(28px, 5vh, 56px); }
+@media (max-width: 720px) { .about { margin-top: 24px; } .featured { margin-top: 36px; } }

@@ -3,9 +3,9 @@ import Base from '../components/Base.astro';
 import T from '../components/T.astro';
 import Showreel from '../components/Showreel.astro';
 import { q, img } from '../lib/sanity';
-import { ratio } from '../lib/util';
+import { ratio, catEn } from '../lib/util';
 const home = (await q(`*[_id=="home"][0]`)) || {};
-const proj = `{title, "slug": slug.current, period, categories, cover}`;
+const proj = `{title, "slug": slug.current, period, categories, categoriesEn, cover}`;
 let featured: any[] = (await q(`*[_type=="project" && homeFeatured == true && defined(slug.current)] | order(coalesce(homeOrder, 999) asc, _createdAt desc)${proj}`)) || [];
 featured = featured.slice(0, 4);
 if (!featured.length) featured = ((await q(`*[_type=="project" && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc)${proj}`)) || []).slice(0, 4);
@@ -26,7 +26,7 @@ const enText = home.about?.en || 'I\u2019m an independent photographer based bet
           <a class="card" href={`/progetti/${p.slug}`} style={`--r:${p.cover?.asset ? ratio(p.cover) : 0.8}`}>
             <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 700)} alt={p.title} loading="lazy" />}<span class="card-title">{p.title}</span></div>
             <p class="date">{p.period}</p>
-            <p class="cat">{p.categories}</p>
+            <p class="cat"><T it={p.categories} en={catEn(p.categories, p.categoriesEn)} /></p>
           </a>
         ))}
       </div>

@@ -4,12 +4,12 @@ import T from './T.astro';
 import GalleryVideo from './GalleryVideo.astro';
 import Showreel from './Showreel.astro';
 import { q, img } from '../lib/sanity';
-import { ratio, embedUrl, fileUrl } from '../lib/util';
+import { ratio, catEn, embedUrl, fileUrl } from '../lib/util';
 const FORMATS: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const { section, pageId, title, active } = Astro.props;
 const page = (await q(`*[_id==$id][0]`, { id: pageId })) || {};
 const projects = (await q(
-  `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current, period, categories, cover}`,
+  `*[_type=="project" && section==$s && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc){title, "slug": slug.current, period, categories, categoriesEn, cover}`,
   { s: section })) || [];
 const archiveAll = (await q(`*[_id==$aid][0].images`, { aid: section === 'reportage' ? 'archiveReportage' : 'archiveCommercial' })) || [];
 const archive = archiveAll.filter((a: any) => a?._type === 'galleryVideo' ? (fileUrl(a.file) || embedUrl(a.url || '')) : a?._type === 'archiveLink' ? (a.image?.asset && /^https:\/\//.test(a.url || '')) : a?.asset);
@@ -33,7 +33,7 @@ for (const a of archive) {
       <a class="card" href={`/progetti/${p.slug}`} style={`--r:${p.cover?.asset ? ratio(p.cover) : 0.8}`}>
         <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 900)} alt={p.title} loading="lazy" />}<span class="card-title">{p.title}</span></div>
         <p class="date">{p.period}</p>
-        <p class="cat">{p.categories}</p>
+        <p class="cat"><T it={p.categories} en={catEn(p.categories, p.categoriesEn)} /></p>
       </a>
     ))}
     {projects.length === 0 && [1, 2, 3].map(() => (
