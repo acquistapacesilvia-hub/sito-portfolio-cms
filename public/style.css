@@ -461,3 +461,33 @@ body.menu-open .to-top { display: none; }
 /* Showreel per telefono: da telefono si vede la versione verticale (se c'è), da computer quella orizzontale */
 .sr-m { display: none; }
 @media (max-width: 720px) { .sr-m { display: block; } .sr-d.has-m { display: none; } .showreel.has-video video { max-height: none; } }
+
+/* Pagina Valtellina (design A: foto grandi, testo breve, foto sfalsate) */
+.vt-link { margin-top: 18px; }
+.vt-link a { color: var(--fg); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.contact-info .info-text .vt-link { margin: 0 0 14px; }
+.vt { padding-top: 12px; }
+.vt-hero { margin: 0 auto; width: fit-content; max-width: 100%; }
+.vt-hero img { display: block; width: auto; max-width: 100%; max-height: 82vh; height: auto; }
+.vt-head { margin: 22px 0 0; }
+.vt-head h1 { font-family: "Geist", system-ui, sans-serif; font-weight: 600; font-size: clamp(2.8rem, 9vw, 8rem); line-height: .95; letter-spacing: 0; text-transform: none; margin-top: 10px; }
+.vt-cap { margin-top: 10px; color: var(--muted); }
+.vt-text { margin: clamp(56px, 12vh, 140px) 0 clamp(56px, 12vh, 140px) auto; max-width: 34em; }
+.vt-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: start; margin: 0 0 clamp(40px, 8vh, 96px); }
+.vt-row:first-of-type { margin-top: clamp(56px, 12vh, 140px); }
+.vt-ph { margin: 0; }
+.vt-ph img { display: block; width: 100%; height: auto; }
+.vt-ph figcaption { margin-top: 8px; color: var(--muted); }
+.vt-row.v0 .p0 { grid-column: 1 / 7; }
+.vt-row.v0 .p1 { grid-column: 8 / 13; margin-top: clamp(40px, 9vw, 140px); }
+.vt-row.v1 .p0 { grid-column: 3 / 9; }
+.vt-row.v1 .p1 { grid-column: 9 / 13; margin-top: clamp(60px, 14vw, 200px); }
+.vt-row.solo.v0 .p0 { grid-column: 1 / 8; }
+.vt-row.solo.v1 .p0 { grid-column: 5 / 13; }
+@media (max-width: 720px) {
+  .vt-row { display: block; }
+  .vt-row .vt-ph { margin: 0 0 28px !important; }
+  .vt-row.v1 .p0 { margin-left: 18% !important; }
+  .vt-row.v0 .p1 { margin-left: 18% !important; }
+  .vt-text { margin-left: 0; }
+}

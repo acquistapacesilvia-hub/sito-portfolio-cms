@@ -6,6 +6,7 @@ const singles = [
   { id: 'home', type: 'home', title: 'Home' },
   { id: 'reportagePage', type: 'reportagePage', title: 'Pagina Reportage' },
   { id: 'commercialPage', type: 'commercialPage', title: 'Pagina Commercial' },
+  { id: 'valtellina', type: 'valtellinaPage', title: 'Pagina Valtellina' },
   { id: 'contact', type: 'contact', title: 'Get in touch' },
 ];
 const archives = [

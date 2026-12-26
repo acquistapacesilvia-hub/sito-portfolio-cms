@@ -151,6 +151,26 @@ const sectionPage = (name: string, title: string) =>
     preview: { prepare: () => ({ title }) },
   });
 
+const vtText = defineType({
+  name: 'valtellinaText', title: 'Testo', type: 'object',
+  fields: [defineField({ name: 'text', title: 'Testo IT / EN', type: 'localizedText' })],
+  preview: { select: { t: 'text.it' }, prepare: ({ t }) => ({ title: t || 'Testo' }) },
+});
+
+const valtellinaPage = defineType({
+  name: 'valtellinaPage', title: 'Pagina Valtellina', type: 'document',
+  fields: [
+    defineField({ name: 'intro', title: 'Testo sotto la prima foto', type: 'localizedText' }),
+    defineField({ name: 'items', title: 'Foto e testi', type: 'array', options: { layout: 'grid' },
+      description: 'La prima foto è quella grande in alto. Le altre vanno a coppie, in ordine. Per mettere un testo in mezzo: Add item → Testo. Per spostare: trascina con la maniglia (i sei puntini).',
+      of: [{ type: 'image', options: { hotspot: true }, fields: [
+        { name: 'caption', type: 'string', title: 'Didascalia (italiano, facoltativa)', description: 'Es. Morbegno · 2024' },
+        { name: 'captionEn', type: 'string', title: 'Didascalia (inglese, facoltativa)' },
+      ] }, { type: 'valtellinaText' }] }),
+  ],
+  preview: { prepare: () => ({ title: 'Pagina Valtellina' }) },
+});
+
 const contact = defineType({
   name: 'contact', title: 'Get in touch', type: 'document',
   fields: [
@@ -167,7 +187,7 @@ const contact = defineType({
 });
 
 export const schemaTypes = [
-  localizedText, galleryVideo, gallerySequence, archiveLink, project,
+  localizedText, vtText, valtellinaPage, galleryVideo, gallerySequence, archiveLink, project,
   archiveDoc('archiveReportage', 'Archivio Reportage'), archiveDoc('archiveCommercial', 'Archivio Commercial'), home,
   sectionPage('reportagePage', 'Pagina Personali'), sectionPage('commercialPage', 'Pagina Commissionati'), contact,
 ];
