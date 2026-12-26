@@ -315,6 +315,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   function measure() {
     if (w.classList.contains('open')) return;
     w.classList.remove('clamped'); s.style.maxHeight = '';
+    if (window.innerWidth > 720) { b.hidden = true; return; }
     var line = parseFloat(getComputedStyle(s).lineHeight) || 24;
     var tall = s.scrollHeight > line * 6.6;
     w.classList.toggle('clamped', tall);

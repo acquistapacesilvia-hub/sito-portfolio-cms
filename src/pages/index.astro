@@ -7,6 +7,7 @@ import { ratio } from '../lib/util';
 const home = (await q(`*[_id=="home"][0]`)) || {};
 const proj = `{title, "slug": slug.current, period, categories, cover}`;
 let featured: any[] = (await q(`*[_type=="project" && homeFeatured == true && defined(slug.current)] | order(coalesce(homeOrder, 999) asc, _createdAt desc)${proj}`)) || [];
+featured = featured.slice(0, 4);
 if (!featured.length) featured = ((await q(`*[_type=="project" && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc)${proj}`)) || []).slice(0, 4);
 const itText = home.about?.it || 'Sono una fotografa indipendente con base tra Milano e la Valtellina. Il mio approccio è documentaristico, anche quando lavoro su commissione. Nel mio lavoro convivono due parti: i progetti personali, dove costruisco il mio archivio con uno sguardo attento al sociale, e i lavori commissionati, tra campagne, editoriali e ritratti.';
 const enText = home.about?.en || 'I\u2019m an independent photographer based between Milan and Valtellina. My approach is documentary, even when I work on commission. My work has two sides: personal projects, where I build my archive with an eye on social issues, and commissioned work, from campaigns to editorials and portraits.';

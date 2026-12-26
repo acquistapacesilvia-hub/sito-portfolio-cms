@@ -453,6 +453,13 @@ body.menu-open .to-top { display: none; }
 .featured .main-projects { margin-top: 20px; gap: 20px; }
 .featured .main-projects .card { width: clamp(200px, 17vw, 320px); }
 @media (max-width: 720px) { .featured .main-projects .card { width: 56vw; } }
+/* Da computer: 4 riquadri che riempiono tutta la riga, senza scorrimento */
+@media (min-width: 721px) {
+  .featured .main-projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; overflow: visible; cursor: default; padding-bottom: 0; }
+  .featured .main-projects .card { width: auto; flex: none; min-width: 0; }
+  .featured .hs-ctl { display: none; }
+}
+@media (min-width: 721px) and (max-width: 1000px) { .featured .main-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
 
 /* Home: più aria tra showreel e testo "Chi sono" */
 .about { margin-top: clamp(56px, 12vh, 140px); }
@@ -484,9 +491,13 @@ body.menu-open .to-top { display: none; }
 .proj-head .label { color: var(--muted); }
 .sum-wrap { min-width: 0; }
 .sum-wrap .summary { position: relative; overflow: hidden; transition: max-height .35s ease; }
+.pmore { display: none; }
+@media (max-width: 720px) {
+.pmore { display: block; }
 .sum-wrap.clamped:not(.open) .summary { max-height: 6em; }
 .sum-wrap.clamped:not(.open) .summary::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-.pmore { display: block; margin-top: 14px; padding: 0; background: none; border: 0; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
+}
+.pmore { margin-top: 14px; padding: 0; background: none; border: 0; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
 .pmore[hidden] { display: none; }
 .pmore .pm-close, .pmore[aria-expanded="true"] .pm-open { display: none; }
 .pmore[aria-expanded="true"] .pm-close { display: inline; }
