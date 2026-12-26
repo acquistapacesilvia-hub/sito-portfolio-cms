@@ -40,6 +40,10 @@ const CAT: Record<string, string> = {
   'eventi': 'events', 'evento': 'event', 'moda': 'fashion', 'campagna': 'campaign', 'campagne': 'campaigns', 'editoriale': 'editorial',
   'editoriali': 'editorials', 'grafica': 'graphic design', 'sito web': 'website', 'identità visiva': 'visual identity',
   'produzione': 'production', 'musica': 'music', 'concerti': 'concerts', 'video musicale': 'music video', 'video musicali': 'music videos',
+  'ricerca visiva': 'visual research', 'ricerca': 'research', 'editoria': 'publishing', 'libro': 'book', 'libri': 'books', 'mostra': 'exhibition',
+  'mostre': 'exhibitions', 'scrittura': 'writing', 'strategia': 'strategy', 'strategia social': 'social strategy', 'gestione social': 'social media management',
+  'fotografia di scena': 'set photography', 'fotografia di moda': 'fashion photography', 'fotografia di evento': 'event photography', 'natura morta': 'still life',
+  'architettura': 'architecture', 'cinema': 'film', 'video': 'video', 'sociale': 'social', 'progetto personale': 'personal project', 'ricerca personale': 'personal research',
   'progettazione': 'design', 'allestimento': 'set design', 'social media': 'social media', 'contenuti': 'content', 'documentario': 'documentary',
 };
 export function catEn(it = '', en = '') {

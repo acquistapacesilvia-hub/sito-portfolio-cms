@@ -25,6 +25,7 @@ langs.forEach((l) => {
     <section class={['showreel', wide && 'wide', v.m.video && 'has-video', v.m.src && 'has-embed'].filter(Boolean).join(' ')} aria-label="Showreel">
       {v.m.video && <video src={v.m.video} autoplay muted loop playsinline preload="metadata"></video>}
       {v.m.video && <button class="sound" type="button" aria-label="Attiva o disattiva l'audio"></button>}
+      {v.m.video && <button class="fs" type="button" aria-label="Schermo intero"><span class="t-it">Schermo intero</span><span class="t-en">Fullscreen</span></button>}
       {v.m.src && <iframe src={v.m.src} title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>}
     </section>
   </div>

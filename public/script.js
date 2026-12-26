@@ -203,6 +203,14 @@ justify();
     var btn = sec.querySelector('.sound'), vid = sec.querySelector('video');
     if (!btn || !vid) return;
     vid.loop = true; vid.addEventListener('ended', function () { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {}); });
+    var fs = sec.querySelector('.fs');
+    if (fs) fs.addEventListener('click', function () {
+      var d = document;
+      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+      var r = sec.requestFullscreen || sec.webkitRequestFullscreen;
+      if (r) { var p = r.call(sec); if (p && p.catch) p.catch(function () { if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); }); }
+      else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+    });
     function label() { btn.textContent = vid.muted ? 'Sound off' : 'Sound on'; }
     btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
     label();
