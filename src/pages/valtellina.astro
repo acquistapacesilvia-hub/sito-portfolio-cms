@@ -7,38 +7,43 @@ const page = (await q(`*[_id=="valtellina"][0]`)) || {};
 const items: any[] = (page.items || []).filter((a: any) => a?._type === 'valtellinaText' ? (a.text?.it || a.text?.en) : a?.asset);
 const first = items.find((a) => a._type !== 'valtellinaText' && a.asset);
 const rest = items.filter((a) => a !== first);
-// Dopo la prima foto: le foto vanno a coppie, un testo chiude la coppia in corso.
+// Dopo la prima foto: righe di foto giustificate (come l'archivio); un testo chiude la riga in corso.
 const blocks: any[] = [];
 let pend: any[] = [];
-const flush = () => { for (let i = 0; i < pend.length; i += 2) blocks.push({ k: 'row', a: pend[i], b: pend[i + 1] }); pend = []; };
+const flush = () => { if (pend.length) blocks.push({ k: 'photos', items: pend }); pend = []; };
 for (const a of rest) { if (a._type === 'valtellinaText') { flush(); blocks.push({ k: 'text', a }); } else pend.push(a); }
 flush();
-let n = 0;
 ---
 <Base title="Valtellina — Silvia Acquistapace" footer>
   <section class="vt">
     {first && (
       <figure class="vt-hero">
-        <img src={img(first, 2000)} alt="Valtellina" style={`aspect-ratio:${ratio(first)}`} />
+        <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(first)}`}>
+          <div class="thumb"><img src={img(first, 1600)} data-full={img(first, 2400)} alt="Valtellina" /></div>
+        </button>
       </figure>
     )}
     <div class="vt-head">
       <p class="label"><T it="Da dove vengo" en="Where I'm from" /></p>
       <h1>Valtellina</h1>
-      {first && (first.caption || first.captionEn) && <p class="label vt-cap"><T it={first.caption || ''} en={first.captionEn || ''} /></p>}
+      {first && (first.caption || first.captionEn) && <p class="label vt-cap" data-cap-it={first.caption} data-cap-en={first.captionEn || first.caption}><T it={first.caption || ''} en={first.captionEn || ''} /></p>}
     </div>
     {page.intro?.it && <p class="lead vt-text"><T it={page.intro.it} en={page.intro.en} /></p>}
-    {blocks.map((b) => b.k === 'text' ? (
-      <p class="lead vt-text"><T it={b.a.text.it || ''} en={b.a.text.en} /></p>
-    ) : (() => { const v = n++ % 2; return (
-      <div class={`vt-row v${v}${b.b ? '' : ' solo'}`}>
-        {[b.a, b.b].filter(Boolean).map((p: any, i: number) => (
-          <figure class={`vt-ph p${i}`} style={`--r:${ratio(p)}`}>
-            <img src={img(p, 1400)} alt={p.caption || 'Valtellina'} loading="lazy" style={`aspect-ratio:${ratio(p)}`} />
-            {(p.caption || p.captionEn) && <figcaption class="label"><T it={p.caption || ''} en={p.captionEn || ''} /></figcaption>}
-          </figure>
-        ))}
-      </div>
-    ); })())}
+    <div class="archive gallery vt-gal">
+      {blocks.map((b) => b.k === 'text' ? (
+        <p class="lead vt-text"><T it={b.a.text.it || ''} en={b.a.text.en} /></p>
+      ) : (
+        <div class="jgroup">
+          {b.items.map((p: any) => (
+            <div class="unit" style={`--r:${ratio(p)}`} data-n="1">
+              <button class="arch" type="button" aria-label="Ingrandisci immagine" style={`--r:${ratio(p)}`}>
+                <div class="thumb"><img src={img(p, 900)} data-full={img(p, 2400)} alt={p.caption || 'Valtellina'} loading="lazy" /></div>
+              </button>
+              {(p.caption || p.captionEn) && <p class="cap" data-cap-it={p.caption || p.captionEn} data-cap-en={p.captionEn || p.caption}><T it={p.caption || ''} en={p.captionEn || ''} /></p>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
   </section>
 </Base>
