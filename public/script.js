@@ -202,6 +202,7 @@ justify();
   secs.forEach(function (sec) {
     var btn = sec.querySelector('.sound'), vid = sec.querySelector('video');
     if (!btn || !vid) return;
+    vid.loop = true; vid.addEventListener('ended', function () { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {}); });
     function label() { btn.textContent = vid.muted ? 'Sound off' : 'Sound on'; }
     btn.addEventListener('click', function () { vid.muted = !vid.muted; label(); });
     label();

@@ -17,9 +17,9 @@ export function linkify(s = '', vtOnly = false) {
 
 export function embedUrl(u = '') {
   const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
-  if (y) return `https://www.youtube.com/embed/${y[1]}`;
+  if (y) return `https://www.youtube.com/embed/${y[1]}?loop=1&playlist=${y[1]}&autoplay=1&mute=1&playsinline=1`;
   const v = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
-  if (v) return `https://player.vimeo.com/video/${v[1]}` + (v[2] ? `?h=${v[2]}` : '');
+  if (v) return `https://player.vimeo.com/video/${v[1]}?loop=1&autoplay=1&muted=1&autopause=0` + (v[2] ? `&h=${v[2]}` : '');
   return '';
 }
 
