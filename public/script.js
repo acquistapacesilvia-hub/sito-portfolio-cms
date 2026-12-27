@@ -354,39 +354,59 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
 })();
 
 
-/* Copertine dei progetti su computer: mentre scorri in basso la riga scivola piano di lato (nessun blocco della pagina) */
+/* Copertine dei progetti su computer: quando la riga è davanti a te la pagina si ferma, la riga scorre di lato
+   fino all'ultimo progetto (e un po' oltre), poi la pagina riprende a scendere */
 (function () {
   var strips = [].slice.call(document.querySelectorAll('.main-projects'));
   if (!strips.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur = new Map(), raf = 0;
-  function target(st) {
-    var over = st.scrollWidth - st.clientWidth, vh = window.innerHeight;
-    if (reduce || window.innerWidth <= 720 || over <= 4) return null;
-    var y0 = st.getBoundingClientRect().top + window.scrollY;
-    // parte quando la riga arriva in alto (25% dello schermo), finisce al 55% del tempo in cui resta visibile: gli ultimi progetti restano fermi in vista
-    var V = vh * 0.25 + st.offsetHeight - 64;
-    var range = Math.max(V * 0.55, 300);
-    var p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, y0 - vh * 0.25)) / range));
-    return p * over;
+  var items = strips.map(function (st) {
+    var ctl = st.nextElementSibling;
+    if (!ctl || !ctl.classList.contains('hs-ctl')) return null;
+    var pin = document.createElement('div'); pin.className = 'hpin';
+    var inn = document.createElement('div'); inn.className = 'hpin-in';
+    st.parentNode.insertBefore(pin, st); pin.appendChild(inn); inn.appendChild(st); inn.appendChild(ctl);
+    st.style.scrollSnapType = 'none';
+    return { st: st, pin: pin, inn: inn, over: 0, dist: 0, top: 64, cur: 0, tgt: 0 };
+  }).filter(Boolean);
+  var raf = 0;
+  function layout() {
+    var vh = window.innerHeight;
+    items.forEach(function (it) {
+      it.pin.style.height = ''; it.inn.style.position = ''; it.over = 0; it.st.classList.remove('pinned');
+      var over = it.st.scrollWidth - it.st.clientWidth, ih = it.inn.offsetHeight;
+      if (reduce || window.innerWidth <= 720 || over <= 4 || ih > vh - 72) return;
+      it.over = over; it.dist = over * 0.85; it.st.classList.add('pinned');
+      it.top = Math.max(64, Math.round((vh - ih) / 2));
+      it.pin.style.height = Math.round(ih + it.dist + vh * 0.3) + 'px';   // + sosta finale
+      it.inn.style.position = 'sticky'; it.inn.style.top = it.top + 'px';
+    });
+    go();
   }
+  function go() { if (!raf) raf = requestAnimationFrame(tick); }
   function tick() {
     raf = 0; var again = false;
-    strips.forEach(function (st) {
-      var t = target(st); if (t == null) return;
-      var c = cur.has(st) ? cur.get(st) : st.scrollLeft;
-      c += (t - c) * 0.14;
-      if (Math.abs(t - c) < 0.5) c = t; else again = true;
-      cur.set(st, c); st.scrollLeft = c;
+    items.forEach(function (it) {
+      if (!it.over) return;
+      var t = -(it.pin.getBoundingClientRect().top - it.top);
+      it.tgt = Math.max(0, Math.min(1, t / it.dist)) * it.over;
+      it.cur += (it.tgt - it.cur) * 0.16;
+      if (Math.abs(it.tgt - it.cur) < 0.5) it.cur = it.tgt; else again = true;
+      it.st.scrollLeft = it.cur;
     });
     if (again) raf = requestAnimationFrame(tick);
   }
-  function go() { if (!raf) raf = requestAnimationFrame(tick); }
   window.addEventListener('scroll', go, { passive: true });
-  window.addEventListener('resize', go); window.addEventListener('load', go);
-  strips.forEach(function (st) {
-    st.style.scrollSnapType = 'none';
-    ['mousedown', 'touchstart', 'wheel'].forEach(function (ev) { st.addEventListener(ev, function () { cur.delete(st); }, { passive: true }); });
+  window.addEventListener('resize', layout); window.addEventListener('load', layout);
+  document.querySelectorAll('.main-projects img').forEach(function (i) { i.addEventListener('load', layout); });
+  items.forEach(function (it) {
+    it.st.addEventListener('click', function () {}, true);
+    var ctl = it.inn.querySelector('.hs-ctl');
+    // frecce: fanno avanzare la pagina (e quindi la riga)
+    ctl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hs]'); if (!b || !it.over) return;
+      e.stopImmediatePropagation(); window.scrollBy({ top: +b.dataset.hs * it.dist * 0.3, behavior: 'smooth' });
+    }, true);
   });
-  go();
+  layout();
 })();
