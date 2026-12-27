@@ -432,23 +432,15 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', go); upd();
 })();
 
-/* Nome nell'header: come la GIF. Resta intero col cursore a blocco che lampeggia, sfuma, il cursore da solo, poi si scrive lettera per lettera e ricomincia. Lo spazio è riservato, l'header non si muove. */
+/* Nome nell'header, come la GIF: si scrive, resta col cursore che lampeggia, si cancella lettera per lettera, e ricomincia. Non sfuma mai.
+   Lo spazio è riservato, l'header non si muove. */
 (function () {
   var nm = document.getElementById('name'), nt = document.getElementById('nt'), cur = nm && nm.querySelector('.cur');
   if (!nm || !nt || !cur || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var FULL = 'Silvia Acquistapace', timers = [];
-  function later(f, ms) { timers.push(setTimeout(f, ms)); }
-  function cycle() {
-    nm.style.opacity = '0';
-    later(function () {
-      nt.textContent = ''; cur.className = 'cur on'; nm.style.opacity = '1';
-      var i = 0;
-      later(function type() {
-        i++; nt.textContent = FULL.slice(0, i);
-        if (i < FULL.length) later(type, FULL.charAt(i) === ' ' ? 150 : 90);
-        else { later(function () { cur.className = 'cur on blink'; }, 540); later(cycle, 2800); }
-      }, 400);
-    }, 600);
-  }
-  cur.className = 'cur on blink'; later(cycle, 2200);
+  var FULL = 'Silvia Acquistapace', i = FULL.length;
+  function draw() { nt.textContent = FULL.slice(0, i); }
+  function hold(ms, next) { cur.className = 'cur on blink'; setTimeout(function () { cur.className = 'cur on'; next(); }, ms); }
+  function del() { if (i > 0) { i--; draw(); setTimeout(del, 55); } else setTimeout(write, 500); }
+  function write() { if (i < FULL.length) { i++; draw(); setTimeout(write, FULL.charAt(i - 1) === ' ' ? 150 : 90); } else hold(2200, del); }
+  hold(1800, del);
 })();
