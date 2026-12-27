@@ -542,9 +542,9 @@ body.home-new { padding-top: 0; }
 .nh .lang button[aria-pressed="false"] { opacity: .55; }
 .nh .dot { border-color: #fff; } :root[data-theme="dark"] .nh .dot { background: #fff; }
 .nh .menu-btn { display: none; }
-#name { position: fixed; left: 0; top: 0; z-index: 71; white-space: nowrap; text-transform: uppercase; font-family: "Geist Mono", monospace; font-weight: 600; line-height: 1; color: #fff; mix-blend-mode: difference; will-change: transform; text-align: center; }
-#name .cur { display: inline-block; width: .55em; opacity: 0; }
-#name.docked .cur { opacity: 1; animation: nameBlink 1s steps(1) infinite; }
+#name { position: fixed; left: 0; top: 0; z-index: 71; white-space: nowrap; text-transform: uppercase; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; letter-spacing: .15em; line-height: 1; color: #fff; mix-blend-mode: difference; transform-origin: 0 0; text-align: left; transition: opacity .55s ease; }
+#name .cur { display: inline-block; width: .62em; height: .95em; margin-left: .12em; vertical-align: -.1em; background: #fff; }
+#name .cur.blink { animation: nameBlink 1s steps(1) infinite; }
 @keyframes nameBlink { 50% { opacity: 0; } }
 .hero-n { position: relative; height: 100vh; height: 100svh; margin: 0 calc(var(--pad) * -1); overflow: hidden; background: #111; }
 .hero-n img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); }
