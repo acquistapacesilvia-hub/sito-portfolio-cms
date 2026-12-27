@@ -251,13 +251,18 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   st.addEventListener('scroll', upd); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
   ctl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-hs]'); if (!b) return;
-    st.scrollBy({ left: +b.dataset.hs * st.clientWidth * .6, behavior: 'smooth' });
+    if (st.classList.contains('pinned')) window.scrollBy({ top: +b.dataset.hs * st.clientWidth * .6, behavior: 'smooth' });
+    else st.scrollBy({ left: +b.dataset.hs * st.clientWidth * .6, behavior: 'smooth' });
   });
   var down = false, sx = 0, sl = 0, moved = 0;
-  st.addEventListener('mousedown', function (e) { if (e.button) return; down = true; sx = e.pageX; sl = st.scrollLeft; moved = 0; });
+  st.addEventListener('mousedown', function (e) { if (e.button) return; st._lx = null; down = true; sx = e.pageX; sl = st.scrollLeft; moved = 0; });
   window.addEventListener('mousemove', function (e) {
     if (!down) return; moved = Math.abs(e.pageX - sx);
-    if (moved > 4) { st.classList.add('drag'); st.scrollLeft = sl - (e.pageX - sx); }
+    if (moved > 4) {
+      st.classList.add('drag');
+      if (st.classList.contains('pinned')) { window.scrollBy(0, -(e.pageX - (st._lx == null ? sx : st._lx))); st._lx = e.pageX; }
+      else st.scrollLeft = sl - (e.pageX - sx);
+    }
   });
   window.addEventListener('mouseup', function () { down = false; setTimeout(function () { st.classList.remove('drag'); }, 0); });
   st.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
@@ -346,4 +351,46 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   document.querySelectorAll('[data-lang]').forEach(function (x) { x.addEventListener('click', function () { setTimeout(measure, 0); }); });
+})();
+
+
+/* Copertine dei progetti su computer: scorrendo in basso la riga si muove di lato (la riga resta ferma mentre scorre) */
+(function () {
+  var strips = [].slice.call(document.querySelectorAll('.main-projects'));
+  if (!strips.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = strips.map(function (st) {
+    var ctl = st.nextElementSibling;
+    if (!ctl || !ctl.classList.contains('hs-ctl')) return null;
+    var pin = document.createElement('div'); pin.className = 'hpin';
+    var inn = document.createElement('div'); inn.className = 'hpin-in';
+    st.parentNode.insertBefore(pin, st); pin.appendChild(inn); inn.appendChild(st); inn.appendChild(ctl);
+    return { st: st, pin: pin, inn: inn, over: 0 };
+  }).filter(Boolean);
+  var TOP = 64;
+  function layout() {
+    items.forEach(function (it) {
+      it.pin.style.height = ''; it.inn.style.position = ''; it.st.classList.remove('pinned');
+      it.st.style.scrollSnapType = '';
+      var over = it.st.scrollWidth - it.st.clientWidth, vh = window.innerHeight;
+      if (reduce || window.innerWidth <= 720 || over <= 4 || it.inn.offsetHeight > vh - TOP - 8) { it.over = 0; return; }
+      it.over = over; it.st.classList.add('pinned');
+      it.pin.style.height = (it.inn.offsetHeight + over) + 'px';
+      it.inn.style.position = 'sticky'; it.inn.style.top = TOP + 'px';
+    });
+    sync();
+  }
+  function sync() {
+    items.forEach(function (it) {
+      if (!it.over) return;
+      var top = it.pin.getBoundingClientRect().top - TOP;
+      var p = Math.max(0, Math.min(1, -top / it.over));
+      it.st.scrollLeft = p * it.over;
+    });
+  }
+  var tk = false;
+  window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; sync(); }); } }, { passive: true });
+  window.addEventListener('resize', layout); window.addEventListener('load', layout);
+  document.querySelectorAll('.main-projects img').forEach(function (i) { i.addEventListener('load', layout); });
+  layout();
 })();
