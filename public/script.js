@@ -300,12 +300,12 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     els.forEach(function (el) {
       var ws = el._rw.filter(function (w) { return w.offsetParent !== null; });
       if (!ws.length) return;
-      // Il testo parte sempre grigio e si accende con lo scorrimento, anche se è già visibile all'apertura (telefono)
-      var y0 = el.getBoundingClientRect().top + window.scrollY;
-      var sStart = Math.max(0, y0 - vh * 0.92), sEnd = Math.max(y0 - vh * 0.4, sStart + vh * 0.4);
-      var p = atEnd ? 1 : (y0 + vh * 0.0 < 0 ? 1 : Math.max(0, Math.min(1, (window.scrollY - sStart) / (sEnd - sStart))));
-      var n = ws.length, span = Math.min(6, n);
-      ws.forEach(function (w, i) { paint(w, Math.max(0, Math.min(1, (p * (n + span) - i) / span))); });
+      // Ogni parola si accende in base alla sua posizione sullo schermo: grigia sotto, accesa quando arriva alla "linea di lettura"
+      var from = vh * 0.8, to = vh * 0.45;
+      ws.forEach(function (w) {
+        var t = atEnd ? 1 : Math.max(0, Math.min(1, (from - w.getBoundingClientRect().top) / (from - to)));
+        paint(w, t);
+      });
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
