@@ -354,43 +354,37 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
 })();
 
 
-/* Copertine dei progetti su computer: scorrendo in basso la riga si muove di lato (la riga resta ferma mentre scorre) */
+/* Copertine dei progetti su computer: mentre scorri in basso la riga scivola piano di lato (nessun blocco della pagina) */
 (function () {
   var strips = [].slice.call(document.querySelectorAll('.main-projects'));
   if (!strips.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = strips.map(function (st) {
-    var ctl = st.nextElementSibling;
-    if (!ctl || !ctl.classList.contains('hs-ctl')) return null;
-    var pin = document.createElement('div'); pin.className = 'hpin';
-    var inn = document.createElement('div'); inn.className = 'hpin-in';
-    st.parentNode.insertBefore(pin, st); pin.appendChild(inn); inn.appendChild(st); inn.appendChild(ctl);
-    return { st: st, pin: pin, inn: inn, over: 0 };
-  }).filter(Boolean);
-  var TOP = 64;
-  function layout() {
-    items.forEach(function (it) {
-      it.pin.style.height = ''; it.inn.style.position = ''; it.st.classList.remove('pinned');
-      it.st.style.scrollSnapType = '';
-      var over = it.st.scrollWidth - it.st.clientWidth, vh = window.innerHeight;
-      if (reduce || window.innerWidth <= 720 || over <= 4 || it.inn.offsetHeight > vh - TOP - 8) { it.over = 0; return; }
-      it.over = over; it.st.classList.add('pinned');
-      it.pin.style.height = (it.inn.offsetHeight + over) + 'px';
-      it.inn.style.position = 'sticky'; it.inn.style.top = TOP + 'px';
-    });
-    sync();
+  var cur = new Map(), raf = 0;
+  function target(st) {
+    var over = st.scrollWidth - st.clientWidth, vh = window.innerHeight;
+    if (reduce || window.innerWidth <= 720 || over <= 4) return null;
+    var y0 = st.getBoundingClientRect().top + window.scrollY;
+    var range = Math.max(vh * 0.85, over / 2.2);
+    var p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, y0 - vh * 0.92)) / range));
+    return p * over;
   }
-  function sync() {
-    items.forEach(function (it) {
-      if (!it.over) return;
-      var top = it.pin.getBoundingClientRect().top - TOP;
-      var p = Math.max(0, Math.min(1, -top / it.over));
-      it.st.scrollLeft = p * it.over;
+  function tick() {
+    raf = 0; var again = false;
+    strips.forEach(function (st) {
+      var t = target(st); if (t == null) return;
+      var c = cur.has(st) ? cur.get(st) : st.scrollLeft;
+      c += (t - c) * 0.14;
+      if (Math.abs(t - c) < 0.5) c = t; else again = true;
+      cur.set(st, c); st.scrollLeft = c;
     });
+    if (again) raf = requestAnimationFrame(tick);
   }
-  var tk = false;
-  window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; sync(); }); } }, { passive: true });
-  window.addEventListener('resize', layout); window.addEventListener('load', layout);
-  document.querySelectorAll('.main-projects img').forEach(function (i) { i.addEventListener('load', layout); });
-  layout();
+  function go() { if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener('scroll', go, { passive: true });
+  window.addEventListener('resize', go); window.addEventListener('load', go);
+  strips.forEach(function (st) {
+    st.style.scrollSnapType = 'none';
+    ['mousedown', 'touchstart', 'wheel'].forEach(function (ev) { st.addEventListener(ev, function () { cur.delete(st); }, { passive: true }); });
+  });
+  go();
 })();

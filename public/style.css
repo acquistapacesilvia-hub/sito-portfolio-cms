@@ -531,4 +531,3 @@ body.menu-open .to-top { display: none; }
 .vt-gal > .vt-text:first-child { margin-top: 0; }
 
 /* Riga progetti che scorre di lato mentre si scrolla (computer) */
-.main-projects.pinned { scroll-snap-type: none; cursor: default; }
