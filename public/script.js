@@ -364,8 +364,10 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     var over = st.scrollWidth - st.clientWidth, vh = window.innerHeight;
     if (reduce || window.innerWidth <= 720 || over <= 4) return null;
     var y0 = st.getBoundingClientRect().top + window.scrollY;
-    var range = Math.max(vh * 0.85, over / 2.2);
-    var p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, y0 - vh * 0.92)) / range));
+    // parte quando la riga arriva in alto (25% dello schermo), finisce al 55% del tempo in cui resta visibile: gli ultimi progetti restano fermi in vista
+    var V = vh * 0.25 + st.offsetHeight - 64;
+    var range = Math.max(V * 0.55, 300);
+    var p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, y0 - vh * 0.25)) / range));
     return p * over;
   }
   function tick() {
