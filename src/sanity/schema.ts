@@ -140,7 +140,13 @@ const archiveDoc = (name: string, title: string) =>
 
 const home = defineType({
   name: 'home', title: 'Home', type: 'document',
-  fields: [showreelFile, showreel, showreelFileEn, showreelEn, showreelFileMobile, showreelFileMobileEn, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
+  fields: [
+    defineField({ name: 'homeStyle', title: 'Stile della Home', type: 'string', initialValue: 'classic',
+      options: { layout: 'radio', list: [{ title: 'Classica (quella di prima: showreel + testo + progetti)', value: 'classic' }, { title: 'Nuova (nome grande che sale nell\'header, foto di apertura, progetti a tutta pagina)', value: 'new' }] },
+      description: 'Puoi cambiare quando vuoi, non si perde niente.' }),
+    defineField({ name: 'heroImage', title: 'Foto di apertura (solo stile Nuova)', type: 'image', options: { hotspot: true },
+      description: 'La foto a tutto schermo con il tuo nome grande. Se la lasci vuota uso la copertina del primo progetto in evidenza.' }),
+    showreelFile, showreel, showreelFileEn, showreelEn, showreelFileMobile, showreelFileMobileEn, defineField({ name: 'about', title: 'Testo "Chi sono"', type: 'localizedText',
     description: 'Le parole "personali" e "commissionati" (in inglese "personal" e "commissioned") diventano link in automatico.' })],
   preview: { prepare: () => ({ title: 'Home' }) },
 });

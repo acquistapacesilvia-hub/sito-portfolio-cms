@@ -1,6 +1,6 @@
 ---
 import T from './T.astro';
-const { title = 'Silvia Acquistapace', active = null, footer = false } = Astro.props;
+const { title = 'Silvia Acquistapace', active = null, footer = false, variant = 'classic' } = Astro.props;
 const cur = (k: string) => (active === k ? 'page' : undefined);
 ---
 <!DOCTYPE html>
@@ -25,7 +25,25 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;800&family=Geist+Mono:wght@500;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
+<body class={variant === 'new' ? 'home-new' : undefined}>
+  {variant === 'new' ? (
+    <>
+      <header class="nh">
+        <nav class="nl" aria-label="Sezioni">
+          <a class="d" href="/personali"><T it="Personali" en="Personal" /></a>
+          <a class="d" href="/commissionati"><T it="Commissionati" en="Commissioned" /></a>
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-open"><T it="Menu" en="Menu" /></span><span class="mb-close"><T it="Chiudi" en="Close" /></span></button>
+        </nav>
+        <span></span>
+        <nav class="nr">
+          <a class="d" href="/contatti">Get in touch</a>
+          <span class="lang"><button type="button" data-lang="it">IT</button> / <button type="button" data-lang="en">EN</button></span>
+          <button type="button" class="d" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>
+        </nav>
+      </header>
+      <a id="name" href="/" aria-label="Silvia Acquistapace"><span id="nt">Silvia Acquistapace</span><span class="cur" aria-hidden="true">_</span></a>
+    </>
+  ) : (
   <header class="bar">
     <a class="brand" href="/" aria-label="Silvia Acquistapace">Silvia Acquistapace</a>
     <nav class="mid" aria-label="Sezioni">
@@ -40,12 +58,14 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
     </div>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-open"><T it="Menu" en="Menu" /></span><span class="mb-close"><T it="Chiudi" en="Close" /></span></button>
   </header>
+  )}
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menu">
       <a href="/personali" aria-current={cur('r')}><T it="Personali" en="Personal" /></a>
       <a href="/commissionati" aria-current={cur('c')}><T it="Commissionati" en="Commissioned" /></a>
       <a href="/contatti" aria-current={cur('contact')}>Get in touch</a>
     </nav>
+    {variant === 'new' && <button type="button" class="menu-theme" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>}
   </div>
   <main><slot /></main>
   {footer && (

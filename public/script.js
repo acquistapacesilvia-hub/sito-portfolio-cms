@@ -410,3 +410,36 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   });
   layout();
 })();
+
+/* Home nuova: il nome parte grande in basso, sale nell'header diventando piccolo; poi si scrive e si cancella in loop */
+(function () {
+  var nm = document.getElementById('name'), nt = document.getElementById('nt');
+  if (!nm || !nt) return;
+  var FULL = 'Silvia Acquistapace', docked = false, tm = null, i = FULL.length, dir = -1;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function L(a, b, t) { return a + (b - a) * t; } function C(x) { return Math.max(0, Math.min(1, x)); } function E(t) { return t * t * (3 - 2 * t); }
+  function step() {
+    i += dir; nt.textContent = FULL.slice(0, Math.max(i, 0));
+    var wait = 95;
+    if (i <= 0) { dir = 1; wait = 700; } else if (i >= FULL.length) { dir = -1; wait = 2600; }
+    tm = setTimeout(step, wait);
+  }
+  function startType() { if (tm || reduce) return; tm = setTimeout(step, 2200); }
+  function stopType() { clearTimeout(tm); tm = null; nt.textContent = FULL; i = FULL.length; dir = -1; }
+  function draw() {
+    var vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY, mobile = vw < 700;
+    var BIG = (vw - 32) / (19 * .62), SM = mobile ? 10 : 11;
+    var q = E(C(y / (vh * .8)));
+    nm.style.fontSize = L(BIG, SM, q) + 'px'; nm.style.letterSpacing = L(0, mobile ? .1 : .15, q) + 'em';
+    var cur = nt.textContent; nm.style.width = ''; nt.textContent = FULL;
+    var w = nm.offsetWidth, h = nm.offsetHeight; nt.textContent = cur;
+    nm.style.width = w + 'px';
+    nm.style.transform = 'translate(' + L(16, (vw - w) / 2, q) + 'px,' + L(vh - h - 24, mobile ? 12 : 16, q) + 'px)';
+    var d = q > .98; if (d !== docked) { docked = d; nm.classList.toggle('docked', d); d ? startType() : stopType(); }
+  }
+  var tk = false;
+  window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; draw(); }); } }, { passive: true });
+  window.addEventListener('resize', draw); window.addEventListener('load', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+})();
