@@ -520,3 +520,12 @@ body.menu-open .to-top { display: none; }
 .proj-head .label a.sec-link:hover { color: var(--fg); }
 .proj-head .label { position: relative; z-index: 3; }
 .proj-head .proj-title { position: relative; z-index: 1; }
+
+/* Pagina Valtellina: stesse distanze del resto del sito */
+.vt { padding-top: 0; }
+.vt-head { margin-top: 28px; }
+.vt-text { margin-top: clamp(28px, 5vh, 56px); margin-bottom: clamp(28px, 5vh, 56px); }
+.vt-gal { margin-top: clamp(28px, 5vh, 56px); }
+.vt-gal > .vt-text:first-child { margin-top: 0; }
+.vt-gal > .vt-text { margin-top: clamp(28px, 5vh, 56px); margin-bottom: clamp(28px, 5vh, 56px); }
+.vt-gal > .vt-text:first-child { margin-top: 0; }
