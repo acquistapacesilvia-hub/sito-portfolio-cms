@@ -3,9 +3,9 @@ import Base from '../components/Base.astro';
 import T from '../components/T.astro';
 import Showreel from '../components/Showreel.astro';
 import { q, img } from '../lib/sanity';
-import { ratio, catEn } from '../lib/util';
+import { ratio, catEn, homePick } from '../lib/util';
 const home = (await q(`*[_id=="home"][0]`)) || {};
-const proj = `{title, "slug": slug.current, period, categories, categoriesEn, cover}`;
+const proj = `{title, "slug": slug.current, period, categories, categoriesEn, cover, homeImages, "gal": gallery[_type=="image"][0...6]}`;
 let featured: any[] = (await q(`*[_type=="project" && homeFeatured == true && defined(slug.current)] | order(coalesce(homeOrder, 999) asc, _createdAt desc)${proj}`)) || [];
 featured = featured.slice(0, 4);
 if (!featured.length) featured = ((await q(`*[_type=="project" && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc)${proj}`)) || []).slice(0, 4);
@@ -15,7 +15,7 @@ const isNew = home.homeStyle === 'new';
 const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]?.cover?.asset ? img(featured[0].cover, 2200) : '');
 ---
 {isNew ? (
-<Base title="Silvia Acquistapace" variant="new">
+<Base title="Silvia Acquistapace">
   <section class="hero-n">{heroSrc && <img src={heroSrc} alt="" />}</section>
   <section class="about-n">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
@@ -24,12 +24,18 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
   {featured.length > 0 && (
     <section class="sel-n" aria-label="Progetti in evidenza">
       <p class="label"><T it="02 — Progetti in evidenza" en="02 — Featured projects" /></p>
-      {featured.map((p: any, i: number) => (
+      <div class="stk">
+      {featured.map((p: any, i: number) => {
+        const ims = homePick(p); const rs = ims.map(ratio);
+        return (
         <a class="pj" href={`/progetti/${p.slug}`}>
-          <div class="ph">{p.cover?.asset && <img src={img(p.cover, 1800)} alt={p.title} loading="lazy" />}</div>
-          <p class="plab label"><span>{String(i + 1).padStart(2, '0')} — {p.title}</span><span>{p.period} · <T it={p.categories} en={catEn(p.categories, p.categoriesEn)} /></span></p>
+          <div class="pj-s"><div class="pj-r" style={`--sr:${rs.reduce((a: number, b: number) => a + b, 0)};--r1:${rs[0] || 1}`}>
+            {ims.map((m: any, k: number) => <img src={img(m, 1600)} alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} loading="lazy" />)}
+            <p class="plab label"><span>{String(i + 1).padStart(2, '0')} — {p.title}</span><span>{p.period} · <T it={p.categories} en={catEn(p.categories, p.categoriesEn)} /></span></p>
+          </div></div>
         </a>
-      ))}
+      ); })}
+      </div>
     </section>
   )}
 </Base>

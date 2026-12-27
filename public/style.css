@@ -532,41 +532,49 @@ body.menu-open .to-top { display: none; }
 
 /* Riga progetti che scorre di lato mentre si scrolla (computer) */
 
-/* ===== Home NUOVA (si attiva da Sanity > Home > Stile della Home) ===== */
-body.home-new { padding-top: 0; }
-.nh { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: var(--pad); height: 46px; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; color: #fff; mix-blend-mode: difference; pointer-events: none; }
-.nh a, .nh button { color: #fff; pointer-events: auto; }
-.nh nav { display: flex; gap: 24px; align-items: center; }
+/* ===== Header unico (tutte le pagine) e Home nuova ===== */
+body { padding-top: 46px; }
+.nh { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 var(--pad); height: 46px; background: var(--bg); color: var(--fg); font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
+.nh nav { display: flex; gap: 24px; align-items: center; white-space: nowrap; }
 .nh .nr { justify-content: flex-end; }
-.nh .lang button, .nh .lang button[aria-pressed] { color: #fff; }
-.nh .lang button[aria-pressed="false"] { opacity: .55; }
-.nh .dot { border-color: #fff; } :root[data-theme="dark"] .nh .dot { background: #fff; }
-.nh .menu-btn { display: none; }
-#name { position: fixed; left: 0; top: 0; z-index: 71; white-space: nowrap; text-transform: uppercase; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; letter-spacing: .15em; line-height: 1; color: #fff; mix-blend-mode: difference; transform-origin: 0 0; text-align: left; transition: opacity .55s ease; }
-#name .cur { display: inline-block; width: .62em; height: .95em; margin-left: .12em; vertical-align: -.1em; background: #fff; }
+.nh a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.nh .lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+#name { position: relative; display: inline-block; font-weight: 600; white-space: nowrap; color: var(--fg); transition: opacity .55s ease; }
+#name .sz { visibility: hidden; }
+#name .ty { position: absolute; left: 0; top: 0; white-space: nowrap; }
+#name .cur { display: inline-block; width: .62em; height: .95em; margin-left: .12em; vertical-align: -.1em; background: var(--fg); visibility: hidden; }
+#name .cur.on { visibility: visible; }
 #name .cur.blink { animation: nameBlink 1s steps(1) infinite; }
 @keyframes nameBlink { 50% { opacity: 0; } }
-.hero-n { position: relative; height: 100vh; height: 100svh; margin: 0 calc(var(--pad) * -1); overflow: hidden; background: #111; }
-.hero-n img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); }
-.hero-n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--bg) 100%); }
+.nh .menu-btn { display: none; }
+.lightbox { z-index: 80; }
+.hero-n { position: relative; height: calc(100vh - 46px); height: calc(100svh - 46px); margin: 0 calc(var(--pad) * -1); overflow: hidden; background: #111; }
+.hero-n img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
+.hero-n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, var(--bg) 100%); }
 .about-n { padding-top: clamp(56px, 12vh, 140px); }
 .about-n .label, .sel-n > .label { color: var(--muted); }
 .about-n .intro { margin-top: 14px; font-size: clamp(1.5rem, 2.8vw, 2.8rem); line-height: 1.1; letter-spacing: -.015em; max-width: 1500px; }
 .sel-n { padding-top: clamp(72px, 14vh, 160px); }
-.sel-n .pj { display: block; margin-top: 20px; }
-.sel-n .pj .ph { display: flex; justify-content: center; }
-.sel-n .pj img { display: block; max-width: 100%; max-height: 86vh; width: auto; height: auto; border-radius: 6px; }
-.sel-n .plab { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; }
-.sel-n .plab span:last-child { color: var(--muted); text-align: right; }
+/* Progetti in evidenza: ogni progetto è una schermata; il successivo scorre sopra il precedente */
+.stk { margin: 20px calc(var(--pad) * -1) 0; }
+.pj { display: block; position: sticky; top: 46px; height: calc(100vh - 46px); height: calc(100svh - 46px); margin-bottom: 28vh; margin-bottom: 28svh; background: var(--bg); }
+.pj:last-child { margin-bottom: 0; }
+.pj-s { height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+.pj-r { position: relative; display: flex; gap: 4px; width: min(100%, calc((100vh - 46px) * var(--sr))); width: min(100%, calc((100svh - 46px) * var(--sr))); aspect-ratio: var(--sr); overflow: hidden; border-radius: var(--rad, 0); background: var(--bg); }
+.pj-r img { flex: var(--r) 1 0%; min-width: 0; height: 100%; object-fit: cover; display: block; }
+.pj-r::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events: none; }
+.plab { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; justify-content: space-between; gap: 16px; color: #fff; }
+.plab span:last-child { text-align: right; }
 .menu-theme { display: none; }
 @media (max-width: 720px) {
-  .nh { height: 46px; font-size: 10px; letter-spacing: .1em; }
+  .nh { font-size: 10px; letter-spacing: .1em; gap: 8px; }
   .nh .d { display: none; }
-  .nh .menu-btn { display: block; font: inherit; color: #fff; pointer-events: auto; }
+  .nh .menu-btn { display: block; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   .nh nav { gap: 12px; }
-  .sel-n .plab { flex-direction: column; gap: 4px; font-size: 10px; letter-spacing: .1em; }
-  .sel-n .plab span:last-child { text-align: left; }
-  body.home-new .menu { z-index: 60; }
+  .pj-r img:nth-child(n+2) { display: none; }
+  .pj-r { width: 100%; aspect-ratio: var(--r1); }
+  .plab { flex-direction: column; gap: 3px; font-size: 10px; letter-spacing: .1em; }
+  .plab span:last-child { text-align: left; }
+  .menu { z-index: 60; padding-top: 72px; }
   .menu-theme { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; }
 }
-body.menu-open #name { visibility: hidden; }

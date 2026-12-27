@@ -50,3 +50,21 @@ export function catEn(it = '', en = '') {
   if (en) return en;
   return it.split('/').map((x) => { const k = x.trim().toLowerCase(); return CAT[k] ? CAT[k].toUpperCase() : x.trim(); }).join(' / ');
 }
+
+/* Foto di un progetto per la Home nuova: quelle scelte a mano, oppure una combinazione di copertina + galleria
+   la cui somma dei rapporti si avvicina allo schermo (così, affiancate, coprono la larghezza senza tagli). */
+export function homePick(p: any, target = 1.8) {
+  const hand = (p.homeImages || []).filter((x: any) => x?.asset).slice(0, 4);
+  if (hand.length) return hand;
+  const c = [p.cover, ...(p.gal || [])].filter((x: any) => x?.asset).slice(0, 6);
+  if (!c.length) return [];
+  const rs = c.map(ratio); let best = [0], bs = 1e9;
+  for (let m = 1; m < 1 << c.length; m++) {
+    if (!(m & 1)) continue;                       // la copertina c'è sempre
+    const ix = c.map((_: any, i: number) => i).filter((i: number) => m & (1 << i));
+    if (ix.length > 4) continue;
+    const sc = Math.abs(ix.reduce((a: number, i: number) => a + rs[i], 0) - target) + (ix.length - 1) * 0.06;
+    if (sc < bs) { bs = sc; best = ix; }
+  }
+  return best.map((i) => c[i]);
+}

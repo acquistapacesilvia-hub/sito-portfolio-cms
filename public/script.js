@@ -411,55 +411,44 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   layout();
 })();
 
-/* Home nuova: il nome parte grande in basso e sale nell'header rimpicciolendosi (solo trasformazioni, niente ricalcoli di layout).
-   Una volta in alto si scrive lettera per lettera con il cursore a blocco, come la GIF, poi sfuma e ricomincia. */
+/* Home nuova: ogni progetto è una schermata. Entra ingrandendosi (angoli arrotondati che si squadrano),
+   poi quello dopo gli scorre sopra e lui si rimpicciolisce e si spegne un po'. Solo transform e opacità. */
+(function () {
+  var pj = [].slice.call(document.querySelectorAll('.stk .pj'));
+  if (!pj.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  function C(x) { return Math.max(0, Math.min(1, x)); } function E(t) { return t * t * (3 - 2 * t); }
+  var raf = 0;
+  function upd() {
+    raf = 0; var H = 46, vh = window.innerHeight, span = vh - H;
+    pj.forEach(function (p, i) {
+      var s = p.firstElementChild, e = E(C(1 - (p.getBoundingClientRect().top - H) / (span * .85)));
+      var n = pj[i + 1], x = n ? E(C(1 - (n.getBoundingClientRect().top - H) / span)) : 0;
+      s.style.transform = 'scale(' + ((.9 + .1 * e) * (1 - .08 * x)).toFixed(4) + ')';
+      s.style.setProperty('--rad', (20 * (1 - e) + 16 * x).toFixed(1) + 'px');
+      s.style.opacity = (1 - .65 * x).toFixed(3);
+    });
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(upd); }
+  window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', go); upd();
+})();
+
+/* Nome nell'header: come la GIF. Resta intero col cursore a blocco che lampeggia, sfuma, il cursore da solo, poi si scrive lettera per lettera e ricomincia. Lo spazio è riservato, l'header non si muove. */
 (function () {
   var nm = document.getElementById('name'), nt = document.getElementById('nt'), cur = nm && nm.querySelector('.cur');
-  if (!nm || !nt || !cur) return;
-  var FULL = 'Silvia Acquistapace', reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var w0 = 0, h0 = 0, qd = -1, docked = false, timers = [];
-  function L(a, b, t) { return a + (b - a) * t; } function C(x) { return Math.max(0, Math.min(1, x)); } function E(t) { return t * t * (3 - 2 * t); }
-  function measure() {
-    var vw = window.innerWidth; nm.style.width = ''; nt.textContent = FULL; nm.style.opacity = '1';
-    w0 = nm.offsetWidth; h0 = nm.offsetHeight; nm.style.width = w0 + 'px';
-  }
-  function target() { return E(C(window.scrollY / (window.innerHeight * .8))); }
-  var raf = 0;
-  function frame() {
-    raf = 0;
-    var vw = window.innerWidth, vh = window.innerHeight, mobile = vw < 700;
-    var t = target(); qd = qd < 0 ? t : qd + (t - qd) * .22; if (Math.abs(t - qd) < .002) qd = t;
-    var S = (vw - 32) / w0;
-    var sc = L(S, 1, qd), x = L(16, (vw - w0) / 2, qd), y = L(vh - h0 * S - 24, mobile ? 12 : 16, qd);
-    nm.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
-    var d = qd > .985; if (d !== docked) { docked = d; d ? startType() : stopType(); }
-    if (qd !== t) raf = requestAnimationFrame(frame);
-  }
-  function go() { if (!raf) raf = requestAnimationFrame(frame); }
-  function clear() { timers.forEach(clearTimeout); timers = []; }
+  if (!nm || !nt || !cur || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var FULL = 'Silvia Acquistapace', timers = [];
   function later(f, ms) { timers.push(setTimeout(f, ms)); }
-  function show() { nt.textContent = FULL; nm.style.opacity = '1'; cur.className = 'cur'; }
-  function stopType() { clear(); show(); cur.style.visibility = 'hidden'; }
-  function startType() {
-    clear(); show(); cur.style.visibility = 'visible'; cur.className = 'cur blink';
-    if (reduce) return; later(cycle, 2200);
-  }
   function cycle() {
-    nm.style.opacity = '0';                          // sfuma
+    nm.style.opacity = '0';
     later(function () {
-      nt.textContent = ''; cur.className = 'cur'; nm.style.opacity = '1';
+      nt.textContent = ''; cur.className = 'cur on'; nm.style.opacity = '1';
       var i = 0;
-      later(function type() {                        // cursore da solo, poi lettera per lettera
+      later(function type() {
         i++; nt.textContent = FULL.slice(0, i);
         if (i < FULL.length) later(type, FULL.charAt(i) === ' ' ? 150 : 90);
-        else { later(function () { cur.className = 'cur blink'; }, 540); later(cycle, 2800); }
+        else { later(function () { cur.className = 'cur on blink'; }, 540); later(cycle, 2800); }
       }, 400);
     }, 600);
   }
-  window.addEventListener('scroll', go, { passive: true });
-  window.addEventListener('resize', function () { measure(); go(); });
-  function init() { measure(); qd = -1; go(); }
-  window.addEventListener('load', init);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
-  init();
+  cur.className = 'cur on blink'; later(cycle, 2200);
 })();

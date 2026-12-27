@@ -104,6 +104,7 @@ const project = defineType({
     defineField({ name: 'order', title: 'Posizione (1 = primo)', type: 'number' }),
     defineField({ name: 'homeFeatured', title: 'Mostra nella Home (Progetti in evidenza)', type: 'boolean', initialValue: false, description: 'Se non ne spunti nessuno, la Home mostra i primi 4 Main projects.' }),
     defineField({ name: 'homeOrder', title: 'Posizione nella Home (1 = primo)', type: 'number' }),
+    defineField({ name: 'homeImages', title: 'Foto per la Home (facoltativo)', type: 'array', of: [{ type: 'image', options: { hotspot: true } }], validation: (r) => r.max(4), description: 'Fino a 4 foto che nella Home nuova compaiono affiancate a schermo intero. Se le lasci vuote, il sito sceglie da solo tra copertina e galleria.' }),
     defineField({ name: 'period', title: 'Periodo', type: 'string', description: 'Es. 02.2025 - 06.2025 oppure 03.2024 - On going' }),
     defineField({ name: 'categories', title: 'Categorie', type: 'string', description: 'Es. Motion design / Event' }),
     defineField({ name: 'categoriesEn', title: 'Categorie (inglese)', type: 'string', description: 'Facoltativo. Se lo lasci vuoto, le parole più comuni (fotografia, curatela, post-produzione…) vengono tradotte da sole.' }),
