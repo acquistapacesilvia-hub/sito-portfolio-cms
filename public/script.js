@@ -310,6 +310,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
       ws.forEach(function (w) {
         var t = atEnd ? 1 : Math.max(0, Math.min(1, (from - w.getBoundingClientRect().top) / (from - to)));
         paint(w, t);
+        if (el.closest && el.closest('.about-n')) w.style.filter = t >= 1 ? '' : 'blur(' + ((1 - t) * 5).toFixed(1) + 'px)';
       });
     });
   }
@@ -487,6 +488,12 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
 (function () {
   var hero = document.querySelector('.hero-f'); if (!hero) return;
   var cv = hero.querySelector('.hf-cv'), sh = hero.querySelector('.hf-sh');
+  [].forEach.call(hero.querySelectorAll('.hf-ph > *'), function (sp) {
+    var ws = sp.textContent.trim().split(/\s+/), h = '';
+    ws.forEach(function (w, i) { h += (i ? ' ' : '') + '<b class="hf-w" style="--i:' + i + '">' + w.replace(/</g, '&lt;') + '</b>'; });
+    sp.innerHTML = h;
+  });
+  setTimeout(function () { hero.classList.add('go'); }, 120);
   var LOOKS = {
     '1': { L: [[.5, -.05, .75, .5], [.5, .2, .45, .18]], v: .85 },
     '2': { L: [[-.05, .35, .8, .5], [.2, .55, .4, .12]], v: .8 },

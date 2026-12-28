@@ -151,7 +151,7 @@ const home = defineType({
       description: 'Se lo carichi, parte al posto della foto (in loop, senza audio). La foto resta come immagine mentre il video si carica.' }),
     defineField({ name: 'heroFocus', title: 'Apertura interattiva con la frase (solo stile Nuova)', type: 'boolean', initialValue: false,
       description: 'Se la attivi, al posto di foto/video c\u2019\u00e8 uno sfondo nero sfumato con la tua frase: si mette a fuoco dove passi il mouse o tocchi.' }),
-    defineField({ name: 'heroLook', title: 'Sfondo dell\u2019apertura interattiva', type: 'string', initialValue: '1',
+    defineField({ name: 'heroLook', title: 'Sfondo dell\u2019apertura interattiva', type: 'string', initialValue: '4',
       options: { layout: 'radio', list: [{ title: '1 \u2014 Luce dall\u2019alto', value: '1' }, { title: '2 \u2014 Luce laterale', value: '2' }, { title: '3 \u2014 Doppia luce', value: '3' }, { title: '4 \u2014 Quasi nero', value: '4' }] } }),
     defineField({ name: 'heroPhraseIt', title: 'Frase di apertura (italiano)', type: 'string', description: 'Se vuota: \u201cInguaribile ricercatrice della realt\u00e0, in tutte le sue sfaccettature.\u201d' }),
     defineField({ name: 'heroPhraseEn', title: 'Frase di apertura (inglese)', type: 'string', description: 'Se vuota: \u201cIncurable seeker of reality, in all its facets.\u201d' }),

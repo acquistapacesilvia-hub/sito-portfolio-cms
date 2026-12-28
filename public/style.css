@@ -818,3 +818,10 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 .hero-f .hf-ph > * { display: block; max-width: 22em; }
 .hero-f .hf-bl .hf-ph { filter: blur(3px); opacity: .9; }
 @media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.02rem; } }
+
+/* Apertura: parole che si accendono, sfumatura verso il fondo della pagina */
+.hero-f::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(to bottom, rgba(0,0,0,0), var(--bg)); pointer-events: none; z-index: 2; }
+.hero-f .hf-w { display: inline-block; opacity: .1; filter: blur(8px); transition: opacity .8s ease, filter .8s ease; transition-delay: calc(var(--i) * .13s + .2s); }
+.hero-f.go .hf-w { opacity: 1; filter: blur(0); }
+@media (prefers-reduced-motion: reduce) { .hero-f .hf-w { transition: none; opacity: 1; filter: none; } }
+:root:not([data-theme="dark"]) .hero-f::after { display: none; }

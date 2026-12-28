@@ -14,7 +14,7 @@ const enText = home.about?.en || 'I\u2019m an independent photographer based bet
 const isNew = home.homeStyle === 'new';
 const heroVid = fileUrl(home.heroVideo);
 const heroFocus = home.heroFocus === true;
-const heroLook = ['1','2','3','4'].includes(home.heroLook) ? home.heroLook : '1';
+const heroLook = ['1','2','3','4'].includes(home.heroLook) ? home.heroLook : '4';
 const phIt = home.heroPhraseIt || 'Inguaribile ricercatrice della realtà, in tutte le sue sfaccettature.';
 const phEn = home.heroPhraseEn || 'Incurable seeker of reality, in all its facets.';
 const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]?.cover?.asset ? img(featured[0].cover, 2200) : '');
