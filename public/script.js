@@ -503,12 +503,12 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     var S = Math.max(w, h);
     look.L.forEach(function (l) {
       var g = c.createRadialGradient(l[0] * w, l[1] * h, 0, l[0] * w, l[1] * h, l[2] * S);
-      for (var i = 0; i <= 10; i++) { var t = i / 10; g.addColorStop(t, 'rgba(255,255,255,' + (l[3] * Math.pow(1 - t, 2.2)).toFixed(4) + ')'); }
+      for (var i = 0; i <= 10; i++) { var t = i / 10; g.addColorStop(t, 'rgba(255,255,255,' + (l[3] * .72 * Math.pow(1 - t, 2.4)).toFixed(4) + ')'); }
       c.fillStyle = g; c.fillRect(0, 0, w, h);
     });
     c.globalCompositeOperation = 'multiply';
     var vg = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .2, w / 2, h / 2, S * .75);
-    vg.addColorStop(0, '#fff'); vg.addColorStop(1, 'rgba(255,255,255,' + (1 - look.v).toFixed(2) + ')');
+    vg.addColorStop(0, '#fff'); vg.addColorStop(1, 'rgba(255,255,255,' + (1 - Math.min(1, look.v + .1)).toFixed(2) + ')');
     c.fillStyle = vg; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
     var d = c.getImageData(0, 0, w, h), p = d.data, g2 = (window.devicePixelRatio || 1) >= 2 ? 2 : 1;
     var gw = Math.ceil(w / g2), gh = Math.ceil(h / g2), nz = new Float32Array(gw * gh);
@@ -518,14 +518,15 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
       p[k] = p[k + 1] = p[k + 2] = v < 0 ? 0 : v > 255 ? 255 : v; p[k + 3] = 255; } }
     c.putImageData(d, 0, 0);
   }
-  var tx, ty, x, y, r = 0, tr, last = -1e9, vis = true, raf = 0;
+  var tx, ty, x, y, r = 0, tr, idle = 2200, last = -1e9, vis = true, raf = 0;
   function build() {
     var b = hero.getBoundingClientRect(); W = b.width; H = b.height; lw = innerWidth; lh = innerHeight;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(W * 1.1 * dpr), h = Math.round(H * 1.1 * dpr);
     var cap = 3.2e6; if (w * h > cap) { var f = Math.sqrt(cap / (w * h)); w = Math.round(w * f); h = Math.round(h * f); }
     paint(w, h);
     if (tx === undefined) { tx = x = W / 2; ty = y = H / 2; }
-    tr = Math.min(170, Math.max(95, Math.min(W, H) * .2));
+    tr = W <= 720 ? Math.min(210, W * .5) : Math.min(170, Math.max(95, Math.min(W, H) * .2));
+    idle = W <= 720 ? 6000 : 2200;
   }
   build();
   addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return; build(); });
@@ -533,7 +534,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   hero.addEventListener('mousemove', pt); hero.addEventListener('touchstart', pt, { passive: true }); hero.addEventListener('touchmove', pt, { passive: true });
   function frame(t) {
     raf = 0; if (!vis) return;
-    if (t - last > 2200) { var s = t / 1000; tx = W / 2 + Math.sin(s * .23) * W * .26; ty = H / 2 + Math.sin(s * .31 + 1) * H * .14; }
+    if (t - last > idle) { var s = t / 1000; tx = W / 2 + Math.sin(s * .23) * W * .26; ty = H / 2 + Math.sin(s * .31 + 1) * H * .14; }
     var k = (performance.now() - last < 250) ? .22 : .07;
     x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * .12;
     sh.style.setProperty('--x', x + 'px'); sh.style.setProperty('--y', y + 'px'); sh.style.setProperty('--r', r + 'px');
