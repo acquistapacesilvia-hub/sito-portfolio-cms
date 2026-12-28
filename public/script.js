@@ -231,7 +231,23 @@ justify();
   var b = document.querySelector('.to-top'); if (!b) return;
   function check() { b.classList.toggle('show', window.scrollY > Math.max(30, Math.min(window.innerHeight * 0.6, 400, (document.documentElement.scrollHeight - window.innerHeight) * 0.5))); }
   window.addEventListener('scroll', check, { passive: true }); check();
-  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var anim = 0;
+  b.addEventListener('click', function () {
+    var y0 = window.scrollY; if (y0 < 2) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { window.scrollTo(0, 0); return; }
+    /* salita guidata da noi, un fotogramma alla volta: pagina e riga di progetti si muovono insieme, senza scatti */
+    var dur = Math.max(650, Math.min(1400, 500 + Math.sqrt(y0) * 14)), t0 = performance.now();
+    cancelAnimationFrame(anim);
+    function stop() { cancelAnimationFrame(anim); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); }
+    window.addEventListener('wheel', stop, { passive: true }); window.addEventListener('touchstart', stop, { passive: true }); window.addEventListener('keydown', stop);
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, Math.round(y0 * (1 - e)));
+      if (window.__hpSync) window.__hpSync();
+      if (k < 1) anim = requestAnimationFrame(step); else stop();
+    })(t0);
+  });
 })();
 
 
@@ -410,6 +426,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     });
     if (again) raf = requestAnimationFrame(tick);
   }
+  window.__hpSync = function () { fast = 8; lastY = window.scrollY; tick(); };
   window.addEventListener('scroll', go, { passive: true });
   /* swipe (o trackpad) in orizzontale sulla riga: la pagina scorre di conseguenza, cosi' le due cose restano sempre allineate */
   items.forEach(function (it) {
