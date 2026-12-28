@@ -482,3 +482,65 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   }); });
 })();
 
+
+/* Apertura interattiva della Home: sfondo disegnato in canvas (nitido a qualsiasi risoluzione) + frase che si mette a fuoco */
+(function () {
+  var hero = document.querySelector('.hero-f'); if (!hero) return;
+  var cv = hero.querySelector('.hf-cv'), sh = hero.querySelector('.hf-sh');
+  var LOOKS = {
+    '1': { L: [[.5, -.05, .75, .5], [.5, .2, .45, .18]], v: .85 },
+    '2': { L: [[-.05, .35, .8, .5], [.2, .55, .4, .12]], v: .8 },
+    '3': { L: [[.15, 0, .65, .42], [.95, .95, .7, .34]], v: .8 },
+    '4': { L: [[.5, .62, .6, .3], [.5, .3, .5, .1]], v: .95 }
+  };
+  var look = LOOKS[hero.getAttribute('data-look')] || LOOKS['1'];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, lw = 0, lh = 0;
+  function rnd() { return Math.random() + Math.random() + Math.random() - 1.5; }
+  function paint(w, h) {
+    cv.width = w; cv.height = h; var c = cv.getContext('2d');
+    c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'lighter';
+    var S = Math.max(w, h);
+    look.L.forEach(function (l) {
+      var g = c.createRadialGradient(l[0] * w, l[1] * h, 0, l[0] * w, l[1] * h, l[2] * S);
+      for (var i = 0; i <= 10; i++) { var t = i / 10; g.addColorStop(t, 'rgba(255,255,255,' + (l[3] * Math.pow(1 - t, 2.2)).toFixed(4) + ')'); }
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    });
+    c.globalCompositeOperation = 'multiply';
+    var vg = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .2, w / 2, h / 2, S * .75);
+    vg.addColorStop(0, '#fff'); vg.addColorStop(1, 'rgba(255,255,255,' + (1 - look.v).toFixed(2) + ')');
+    c.fillStyle = vg; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
+    var d = c.getImageData(0, 0, w, h), p = d.data, g2 = (window.devicePixelRatio || 1) >= 2 ? 2 : 1;
+    var gw = Math.ceil(w / g2), gh = Math.ceil(h / g2), nz = new Float32Array(gw * gh);
+    for (var i2 = 0; i2 < nz.length; i2++) nz[i2] = rnd();
+    for (var y = 0; y < h; y++) { var row = ((y / g2) | 0) * gw; for (var x = 0; x < w; x++) {
+      var k = (y * w + x) * 4, L = p[k] / 255, a = .8 * (5 + 95 * L * (1.15 - L)), v = p[k] + nz[row + ((x / g2) | 0)] * a;
+      p[k] = p[k + 1] = p[k + 2] = v < 0 ? 0 : v > 255 ? 255 : v; p[k + 3] = 255; } }
+    c.putImageData(d, 0, 0);
+  }
+  var tx, ty, x, y, r = 0, tr, last = -1e9, vis = true, raf = 0;
+  function build() {
+    var b = hero.getBoundingClientRect(); W = b.width; H = b.height; lw = innerWidth; lh = innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(W * 1.1 * dpr), h = Math.round(H * 1.1 * dpr);
+    var cap = 3.2e6; if (w * h > cap) { var f = Math.sqrt(cap / (w * h)); w = Math.round(w * f); h = Math.round(h * f); }
+    paint(w, h);
+    if (tx === undefined) { tx = x = W / 2; ty = y = H / 2; }
+    tr = Math.min(170, Math.max(95, Math.min(W, H) * .2));
+  }
+  build();
+  addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return; build(); });
+  function pt(e) { var p = e.touches ? e.touches[0] : e, b = hero.getBoundingClientRect(); tx = p.clientX - b.left; ty = p.clientY - b.top; last = performance.now(); }
+  hero.addEventListener('mousemove', pt); hero.addEventListener('touchstart', pt, { passive: true }); hero.addEventListener('touchmove', pt, { passive: true });
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    if (t - last > 2200) { var s = t / 1000; tx = W / 2 + Math.sin(s * .23) * W * .26; ty = H / 2 + Math.sin(s * .31 + 1) * H * .14; }
+    var k = (performance.now() - last < 250) ? .22 : .07;
+    x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * .12;
+    sh.style.setProperty('--x', x + 'px'); sh.style.setProperty('--y', y + 'px'); sh.style.setProperty('--r', r + 'px');
+    if (!reduce) { var s2 = t / 1000; cv.style.transform = 'translate(' + (Math.sin(s2 * .07) * 1.4) + '%,' + (Math.cos(s2 * .05) * 1.1) + '%) scale(' + (1 + Math.sin(s2 * .04) * .02) + ')'; }
+    raf = requestAnimationFrame(frame);
+  }
+  function go() { if (!raf && vis) raf = requestAnimationFrame(frame); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis) go(); }).observe(hero);
+  go();
+})();

@@ -808,3 +808,13 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 /* Telefono: la riga dei progetti scorre di lato mentre scorri la pagina in basso */
 @media (max-width: 720px) { .main-projects.pinned { overflow-x: hidden; touch-action: pan-y; } }
 .vt-text, .vt-gal > .vt-text { margin-left: 0; margin-right: auto; text-align: left; }
+
+/* Apertura interattiva: sfondo nero sfumato con grana, frase che si mette a fuoco dove passi / tocchi */
+.hero-f { background: #000; cursor: crosshair; touch-action: pan-y; }
+.hero-f .hf-bl, .hero-f .hf-sh { position: absolute; inset: 0; overflow: hidden; }
+.hero-f .hf-cv { position: absolute; inset: -5%; width: 110%; height: 110%; will-change: transform; }
+.hero-f .hf-sh { -webkit-mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); }
+.hero-f .hf-ph { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; color: #fff; font-family: "Geist Mono", monospace; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.95rem, 1.55vw, 1.7rem); pointer-events: none; }
+.hero-f .hf-ph > * { display: block; max-width: 22em; }
+.hero-f .hf-bl .hf-ph { filter: blur(3px); opacity: .9; }
+@media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.02rem; } }
