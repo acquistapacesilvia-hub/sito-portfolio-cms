@@ -480,7 +480,7 @@ body.menu-open .to-top { display: none; }
 .vt-head { margin: 22px 0 0; }
 .vt-head h1 { font-family: "Geist", system-ui, sans-serif; font-weight: 600; font-size: clamp(2.8rem, 9vw, 8rem); line-height: .95; letter-spacing: 0; text-transform: none; margin-top: 10px; }
 .vt-cap { margin-top: 10px; color: var(--muted); }
-.vt-text { white-space: pre-line; margin: clamp(40px, 8vh, 96px) 0 clamp(40px, 8vh, 96px) auto; max-width: 34em; }
+.vt-text { white-space: pre-line; margin: clamp(40px, 8vh, 96px) auto clamp(40px, 8vh, 96px) 0; max-width: 34em; }
 .vt-gal { margin-top: clamp(40px, 8vh, 96px); margin-bottom: 48px; }
 .vt-gal > .vt-text:first-child { margin-top: 0; }
 @media (max-width: 720px) { .vt-text { margin-left: 0; } }
@@ -807,3 +807,4 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 
 /* Telefono: la riga dei progetti scorre di lato mentre scorri la pagina in basso */
 @media (max-width: 720px) { .main-projects.pinned { overflow-x: hidden; touch-action: pan-y; } }
+.vt-text, .vt-gal > .vt-text { margin-left: 0; margin-right: auto; text-align: left; }
