@@ -590,8 +590,12 @@ body { padding-top: 46px; }
 .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name) { color: var(--muted); transition: color .2s; }
 .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name):hover { color: var(--fg); }
 @media (hover: hover) and (pointer: fine) {
-  .nh nav a:not(#name), .nh .lang button, .nh [data-theme-btn], .bar a, .menu nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease; padding-bottom: 2px; text-decoration: none; }
-  .nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover, .bar a:hover, .menu nav a:hover { background-size: 100% 1px; }
+  .bar a, .menu nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease; padding-bottom: 2px; text-decoration: none; }
+  .bar a:hover, .menu nav a:hover { background-size: 100% 1px; }
+  /* header: niente righe né bold, solo una leggera attenuazione */
+  .nh nav a:not(#name), .nh .lang button, .nh [data-theme-btn] { transition: opacity .2s ease, color .2s ease; }
+  .nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover { opacity: .5; }
+  .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name):hover { opacity: 1; }
 }
 /* Link nel testo "Chi sono": sempre sottolineati; con il mouse il testo diventa bold (senza spostare le parole) */
 .about-n .intro { color: var(--muted); }
