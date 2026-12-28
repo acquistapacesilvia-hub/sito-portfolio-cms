@@ -23,7 +23,7 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
 <Base title="Silvia Acquistapace" footer>
   {heroFocus ? (
     <section class="hero-n hero-f" data-look={heroLook} aria-label={phIt}>
-      <div class="hf-bl"><canvas class="hf-cv"></canvas><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
+      <div class="hf-bl"><div class="hf-lights"></div><div class="hf-vig"></div><canvas class="hf-cv"></canvas><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
       <div class="hf-sh"><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
     </section>
   ) : (
