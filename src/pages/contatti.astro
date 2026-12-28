@@ -15,7 +15,10 @@ const locEn = c.location?.en || 'Valtellina, Lombardy\navailable worldwide';
 ---
 <Base title="Get in touch — Silvia Acquistapace" active="contact" footer>
   <section class="cb" aria-label="Contatti">
-    <p class="cb-bio"><T it={introIt} en={c.intro?.en} vt /></p>
+    <div class="cb-top">
+      <p class="cb-bio"><T it={introIt} en={c.intro?.en} vt /></p>
+      <button type="button" class="more cb-more" aria-expanded="false"><span class="m-open"><T it="Leggi tutto +" en="Read more +" /></span><span class="m-close"><T it="Meno −" en="Less −" /></span></button>
+    </div>
     <div class="cb-bottom">
       <p class="cb-lab"><T it="Scrivimi" en="Write to me" /></p>
       <div class="cb-mails">
