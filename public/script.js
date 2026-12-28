@@ -306,11 +306,11 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
       var ws = el._rw.filter(function (w) { return w.offsetParent !== null; });
       if (!ws.length) return;
       // Ogni parola si accende in base alla sua posizione sullo schermo: grigia sotto, accesa quando arriva alla "linea di lettura"
-      var from = vh * 0.8, to = vh * 0.45;
+      var about = el.closest && el.closest('.about-n'), from = about ? vh * 1.0 : vh * 0.8, to = about ? vh * 0.62 : vh * 0.45;
       ws.forEach(function (w) {
         var t = atEnd ? 1 : Math.max(0, Math.min(1, (from - w.getBoundingClientRect().top) / (from - to)));
         paint(w, t);
-        if (el.closest && el.closest('.about-n')) w.style.filter = t >= 1 ? '' : 'blur(' + ((1 - t) * 5).toFixed(1) + 'px)';
+        if (el.closest && el.closest('.about-n')) w.style.filter = t >= 1 ? '' : 'blur(' + ((1 - t) * 4).toFixed(1) + 'px)';
       });
     });
   }
@@ -488,12 +488,8 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
 (function () {
   var hero = document.querySelector('.hero-f'); if (!hero) return;
   var cv = hero.querySelector('.hf-cv'), sh = hero.querySelector('.hf-sh');
-  [].forEach.call(hero.querySelectorAll('.hf-ph > *'), function (sp) {
-    var ws = sp.textContent.trim().split(/\s+/), h = '';
-    ws.forEach(function (w, i) { h += (i ? ' ' : '') + '<b class="hf-w" style="--i:' + i + '">' + w.replace(/</g, '&lt;') + '</b>'; });
-    sp.innerHTML = h;
-  });
-  setTimeout(function () { hero.classList.add('go'); }, 120);
+  var de = document.documentElement;
+  function isLight() { return de.getAttribute('data-theme') !== 'dark'; }
   var LOOKS = {
     '1': { L: [[.5, -.05, .75, .5], [.5, .2, .45, .18]], v: .85 },
     '2': { L: [[-.05, .35, .8, .5], [.2, .55, .4, .12]], v: .8 },
@@ -505,6 +501,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   var W = 0, H = 0, lw = 0, lh = 0;
   function rnd() { return Math.random() + Math.random() + Math.random() - 1.5; }
   function paint(w, h) {
+    var light = isLight();
     cv.width = w; cv.height = h; var c = cv.getContext('2d');
     c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'lighter';
     var S = Math.max(w, h);
@@ -522,7 +519,8 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     for (var i2 = 0; i2 < nz.length; i2++) nz[i2] = rnd();
     for (var y = 0; y < h; y++) { var row = ((y / g2) | 0) * gw; for (var x = 0; x < w; x++) {
       var k = (y * w + x) * 4, L = p[k] / 255, a = .8 * (5 + 95 * L * (1.15 - L)), v = p[k] + nz[row + ((x / g2) | 0)] * a;
-      p[k] = p[k + 1] = p[k + 2] = v < 0 ? 0 : v > 255 ? 255 : v; p[k + 3] = 255; } }
+      v = v < 0 ? 0 : v > 255 ? 255 : v; if (light) v = 255 - v;
+      p[k] = p[k + 1] = p[k + 2] = v; p[k + 3] = 255; } }
     c.putImageData(d, 0, 0);
   }
   var tx, ty, x, y, r = 0, tr, idle = 2200, last = -1e9, vis = true, raf = 0;
@@ -533,15 +531,18 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     paint(w, h);
     if (tx === undefined) { tx = x = W / 2; ty = y = H / 2; }
     tr = W <= 720 ? Math.min(210, W * .5) : Math.min(170, Math.max(95, Math.min(W, H) * .2));
-    idle = W <= 720 ? 6000 : 2200;
+    idle = W <= 720 ? 1500 : 2200;
   }
   build();
+  new MutationObserver(function () { build(); }).observe(de, { attributes: true, attributeFilter: ['data-theme'] });
   addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return; build(); });
   function pt(e) { var p = e.touches ? e.touches[0] : e, b = hero.getBoundingClientRect(); tx = p.clientX - b.left; ty = p.clientY - b.top; last = performance.now(); }
   hero.addEventListener('mousemove', pt); hero.addEventListener('touchstart', pt, { passive: true }); hero.addEventListener('touchmove', pt, { passive: true });
   function frame(t) {
     raf = 0; if (!vis) return;
-    if (t - last > idle) { var s = t / 1000; tx = W / 2 + Math.sin(s * .23) * W * .26; ty = H / 2 + Math.sin(s * .31 + 1) * H * .14; }
+    if (t - last > idle) { var s = t / 1000;
+      if (W <= 720) { tx = W / 2 + Math.sin(s * .55) * W * .36; ty = H / 2 + Math.sin(s * .9) * H * .035; }
+      else { tx = W / 2 + Math.sin(s * .23) * W * .26; ty = H / 2 + Math.sin(s * .31 + 1) * H * .14; } }
     var k = (performance.now() - last < 250) ? .22 : .07;
     x += (tx - x) * k; y += (ty - y) * k; r += (tr - r) * .12;
     sh.style.setProperty('--x', x + 'px'); sh.style.setProperty('--y', y + 'px'); sh.style.setProperty('--r', r + 'px');
