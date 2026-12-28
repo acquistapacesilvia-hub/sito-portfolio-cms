@@ -589,3 +589,13 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a.pj');
   if (a && !e.target.closest('.pj-w')) e.preventDefault();
 });
+
+/* anteprime video dell'archivio: partono solo quando si vedono */
+(function () {
+  var vs = [].slice.call(document.querySelectorAll('.arch-link video')); if (!vs.length) return;
+  if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.play && v.play().catch(function () {}); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { rootMargin: '120px' });
+  vs.forEach(function (v) { io.observe(v); });
+})();

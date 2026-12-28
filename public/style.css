@@ -862,3 +862,8 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 .nf404 .nf-t { margin-top: 14px; font-weight: 600; font-size: clamp(1.8rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -.015em; max-width: 18em; }
 .nf404 .nf-l { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
 .nf404 .nf-l a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* archivio: anteprima video che rimanda al post */
+.arch-link .thumb video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.arch-link .thumb { aspect-ratio: var(--r); }
+.arch-link .thumb img { width: 100%; height: 100%; object-fit: cover; }

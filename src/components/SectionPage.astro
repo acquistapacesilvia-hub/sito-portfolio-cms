@@ -54,7 +54,11 @@ for (const a of archive) {
         ) : u.a._type === 'archiveLink' ? (
           <div class="unit" style={`--r:${u.r}`} data-n="1">
             <a class="arch-link" style={`--r:${u.r}`} href={u.a.url} target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src={img(u.a.image, 900)} alt={u.a.label || 'Instagram'} loading="lazy" /></div>
+              <div class="thumb">
+                {fileUrl(u.a.video)
+                  ? <video src={fileUrl(u.a.video)} poster={img(u.a.image, 900)} muted loop playsinline preload="none" disablepictureinpicture aria-label={u.a.label || 'Instagram'}></video>
+                  : <img src={img(u.a.image, 900)} alt={u.a.label || 'Instagram'} loading="lazy" />}
+              </div>
               <span class="arch-link-label">{u.a.label || 'Instagram'} ↗</span>
             </a>
           </div>

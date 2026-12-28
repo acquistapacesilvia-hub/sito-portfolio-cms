@@ -89,6 +89,8 @@ const archiveLink = defineType({
       description: 'Carica la foto o uno screenshot del post: è quello che si vede nell\'archivio.', validation: (r) => r.required() }),
     defineField({ name: 'url', title: 'Link del post', type: 'url', description: 'Incolla l\'indirizzo del post Instagram (comincia con https://).',
       validation: (r) => r.required().uri({ scheme: ['https'] }) }),
+    defineField({ name: 'video', title: 'Video di anteprima (facoltativo)', type: 'file', options: { accept: 'video/mp4,video/webm' },
+      description: 'Un mp4 breve (sotto i 10 MB), meglio con le stesse proporzioni dell\'immagine di anteprima. Parte da solo, senza audio, in loop. Non si può ingrandire: al clic si apre il link. L\'immagine resta come copertina mentre il video si carica.' }),
     defineField({ name: 'label', title: 'Scritta sotto l\'immagine (facoltativa)', type: 'string', initialValue: 'Instagram' }),
   ],
   preview: { select: { media: 'image', title: 'label', subtitle: 'url' }, prepare: ({ media, title, subtitle }) => ({ media, title: title || 'Link', subtitle }) },
