@@ -804,3 +804,6 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
   .rows .crow .mail { margin-top: auto; padding-top: 24px; }
   .rows .crow-btn { margin-top: 18px; }
 }
+
+/* Telefono: la riga dei progetti scorre di lato mentre scorri la pagina in basso */
+@media (max-width: 720px) { .main-projects.pinned { overflow-x: hidden; touch-action: pan-y; } }

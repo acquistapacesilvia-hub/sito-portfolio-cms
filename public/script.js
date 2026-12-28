@@ -375,7 +375,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     items.forEach(function (it) {
       it.pin.style.height = ''; it.inn.style.position = ''; it.over = 0; it.st.classList.remove('pinned');
       var over = it.st.scrollWidth - it.st.clientWidth, ih = it.inn.offsetHeight;
-      if (reduce || window.innerWidth <= 720 || over <= 4 || ih > vh - 72) return;
+      if (reduce || over <= 4 || ih > vh - 72) return;
       it.over = over; it.dist = over * 1.7; it.lead = vh * 0.35; it.tail = vh * 0.6; it.st.classList.add('pinned');
       it.top = Math.max(64, Math.round((vh - ih) / 2));
       it.pin.style.height = Math.round(ih + it.lead + it.dist + it.tail) + 'px';   // sosta iniziale + scorrimento lento + sosta finale
@@ -397,7 +397,14 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     if (again) raf = requestAnimationFrame(tick);
   }
   window.addEventListener('scroll', go, { passive: true });
-  window.addEventListener('resize', layout); window.addEventListener('load', layout);
+  // su telefono la barra del browser cambia l'altezza mentre scorri: si ricalcola solo se cambia davvero la finestra
+  var lw = window.innerWidth, lh = window.innerHeight;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === lw && Math.abs(h - lh) < 160) return;
+    lw = w; lh = h; layout();
+  });
+  window.addEventListener('load', layout);
   document.querySelectorAll('.main-projects img').forEach(function (i) { i.addEventListener('load', layout); });
   items.forEach(function (it) {
     it.st.addEventListener('click', function () {}, true);
