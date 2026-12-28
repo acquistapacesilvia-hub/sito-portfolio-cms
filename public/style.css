@@ -602,5 +602,5 @@ body { padding-top: 46px; }
 }
 /* Link nel testo "Chi sono": sempre sottolineati; con il mouse diventano grigi */
 .about-n .intro { color: var(--muted); }
-.about-n .intro a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .14em; transition: color .2s ease; }
-@media (hover: hover) { .about-n .intro a:hover, .about-n .intro a:hover .rw { color: var(--muted) !important; } }
+.about-n .intro a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .14em; transition: opacity .2s ease; }
+@media (hover: hover) { .about-n .intro a:hover { opacity: .5; } }
