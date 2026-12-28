@@ -847,3 +847,9 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 /* Luce che segue il fuoco: illumina la frase dove guardi */
 .hero-f .hf-glow { position: absolute; left: 0; top: 0; width: min(120vw, 900px); height: min(120vw, 900px); pointer-events: none; opacity: var(--glow, .55); background: radial-gradient(circle closest-side, rgba(var(--lc),.34) 0%, rgba(var(--lc),.17) 38%, rgba(var(--lc),.05) 70%, rgba(var(--lc),0) 100%); will-change: transform; }
 @media (max-width: 720px) { .hero-f .hf-glow { width: 140vw; height: 140vw; } }
+
+/* Mobile: apertura piu' bassa, meno vuoto sopra e sotto la frase */
+@media (max-width: 720px) {
+  .hero-n.hero-f { height: clamp(340px, 54vh, 480px); height: clamp(340px, 54svh, 480px); }
+  .hero-n.hero-f + .about-n { padding-top: 24px; }
+}
