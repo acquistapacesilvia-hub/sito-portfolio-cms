@@ -791,3 +791,16 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
   .rows .crow-text { margin-top: 12px; }
 }
 @media (min-width: 721px) { body:has(.contact-info) main { align-items: center; } body:has(.contact-info) main > .rows { align-self: center; } }
+
+/* Contatti desktop: colonne allineate in alto e in basso, altezza fissa (IT/EN non spostano nulla) */
+@media (min-width: 721px) {
+  body:has(.contact-info) main { align-content: center; align-items: stretch; grid-template-rows: minmax(clamp(440px, 72svh, 700px), auto); padding-top: 0; }
+  .contact-info, .contact-info.has-video { justify-content: space-between; gap: 20px; padding: 0; }
+  .contact-info > p.loc { margin-top: auto; }
+  .contact-info .info-cols, .contact-info.has-video .info-cols { margin-top: -6px; }
+  body:has(.contact-info) main > .rows { align-self: stretch; padding: 0; }
+  .rows .ctabs { margin: 0 0 clamp(18px, 4vh, 44px); }
+  .rows .crow.on { flex: 1 1 auto; }
+  .rows .crow .mail { margin-top: auto; padding-top: 24px; }
+  .rows .crow-btn { margin-top: 18px; }
+}
