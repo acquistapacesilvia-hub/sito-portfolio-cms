@@ -474,3 +474,11 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
   }); });
 })();
+
+/* Contatti: la prima frase della presentazione resta in contrasto, il resto in grigio */
+document.querySelectorAll('.cb-bio .t-it, .cb-bio .t-en').forEach(function (s) {
+  var n = s.firstChild; if (!n || n.nodeType !== 3) return;
+  var i = n.nodeValue.search(/[.!?](\s|$)/); if (i < 0) return;
+  var b = document.createElement('span'); b.className = 'cb-first'; b.textContent = n.nodeValue.slice(0, i + 1);
+  n.nodeValue = n.nodeValue.slice(i + 1); s.insertBefore(b, n);
+});

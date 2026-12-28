@@ -14,46 +14,28 @@ const locIt = c.location?.it || 'Valtellina, Lombardia\ndisponibile worldwide';
 const locEn = c.location?.en || 'Valtellina, Lombardy\navailable worldwide';
 ---
 <Base title="Get in touch — Silvia Acquistapace" active="contact" footer>
-  <section class={`contact-info${meVideo ? ' has-video' : ''}`} aria-label="Informazioni">
-    <p class="bio"><T it={introIt} en={c.intro?.en} vt /></p>
-    <button type="button" class="more" aria-expanded="false"><span class="m-open"><T it="Leggi tutto +" en="Read more +" /></span><span class="m-close"><T it="Meno −" en="Less −" /></span></button>
-    <p class="loc"><T it={locIt} en={locEn} vt /></p>
-    <div class="info-cols">
-      {meVideo && <video class="me-video" src={meVideo} autoplay muted loop playsinline preload="metadata" aria-label="Video di presentazione"></video>}
-      <div class="info-text">
-        <p>
+  <section class="cb" aria-label="Contatti">
+    <p class="cb-bio"><T it={introIt} en={c.intro?.en} vt /></p>
+    <div class="cb-bottom">
+      <p class="cb-lab"><T it="Scrivimi" en="Write to me" /></p>
+      <div class="cb-mails">
+        <div>
+          <p class="cb-lab"><T it="Per un progetto" en="For a project" /></p>
+          <a class="cb-mail" href={`mailto:${collab}`}>{collab}</a>
+        </div>
+        <div>
+          <p class="cb-lab"><T it="Per una storia" en="For a story" /></p>
+          <a class="cb-mail" href={`mailto:${hello}`}>{hello}</a>
+        </div>
+      </div>
+      <div class="cb-info">
+        {meVideo && <video class="cb-video" src={meVideo} autoplay muted loop playsinline preload="metadata" aria-label="Video di presentazione"></video>}
+        <p class="cb-lab cb-loc"><T it={locIt} en={locEn} vt /></p>
+        <p class="cb-lab cb-soc">
           <a href={insta} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a>
         </p>
       </div>
     </div>
-  </section>
-  <section class="rows" aria-label="Contatti">
-    <div class="ctabs" role="tablist">
-      <button type="button" role="tab" class="on" data-ct="0" aria-selected="true"><T it="01 Progetti" en="01 Projects" /></button>
-      <button type="button" role="tab" data-ct="1" aria-selected="false"><T it="02 Storie" en="02 Stories" /></button>
-    </div>
-    <a class="crow on" href={`mailto:${collab}`}>
-      <span class="crow-label"><T it="01 / Progetti" en="01 / Projects" /></span>
-      <span class="crow-main">
-        <h2><T it={"Raccontami\ndel tuo progetto…"} en={"Tell me\nabout your project…"} /></h2>
-        <span class="mail">{collab}</span>
-      </span>
-      <span class="crow-side">
-        <span class="crow-text"><T it="Campagne, editoriali, ritratti, cataloghi. Scrivimi di cosa si tratta, quando e dove." en="Campaigns, editorials, portraits, catalogues. Tell me what it is about, when and where." /></span>
-        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
-      </span>
-    </a>
-    <a class="crow" href={`mailto:${hello}`}>
-      <span class="crow-label"><T it="02 / Storie" en="02 / Stories" /></span>
-      <span class="crow-main">
-        <h2><T it={"Raccontami\nuna storia…"} en={"Tell me\na story…"} /></h2>
-        <span class="mail">{hello}</span>
-      </span>
-      <span class="crow-side">
-        <span class="crow-text"><T it="Una comunità, un luogo, qualcosa che merita di essere visto. Scrivimi anche senza budget." en="A community, a place, something worth seeing. Write to me even without a budget." /></span>
-        <span class="crow-btn"><T it="Scrivi →" en="Write →" /></span>
-      </span>
-    </a>
   </section>
 </Base>
