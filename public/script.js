@@ -331,7 +331,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     w.classList.remove('clamped'); s.style.maxHeight = '';
     if (window.innerWidth > 720) { b.hidden = true; return; }
     var line = parseFloat(getComputedStyle(s).lineHeight) || 24;
-    var tall = s.scrollHeight > line * 6.6;
+    var tall = s.scrollHeight > line * 12.1;
     w.classList.toggle('clamped', tall);
     b.hidden = !tall;
   }

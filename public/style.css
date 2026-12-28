@@ -494,7 +494,7 @@ body.menu-open .to-top { display: none; }
 .pmore { display: none; }
 @media (max-width: 720px) {
 .pmore { display: block; }
-.sum-wrap.clamped:not(.open) .summary { max-height: 6em; }
+.sum-wrap.clamped:not(.open) .summary { max-height: 14.3em; }
 .sum-wrap.clamped:not(.open) .summary::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 }
 .pmore { margin-top: 14px; padding: 0; background: none; border: 0; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
