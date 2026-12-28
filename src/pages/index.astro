@@ -3,7 +3,7 @@ import Base from '../components/Base.astro';
 import T from '../components/T.astro';
 import Showreel from '../components/Showreel.astro';
 import { q, img } from '../lib/sanity';
-import { ratio, catEn, homePick } from '../lib/util';
+import { ratio, catEn, homePick, homeKind, fileUrl } from '../lib/util';
 const home = (await q(`*[_id=="home"][0]`)) || {};
 const proj = `{title, "slug": slug.current, period, categories, categoriesEn, cover, homeImages, "gal": gallery[_type=="image"][0...6]}`;
 let featured: any[] = (await q(`*[_type=="project" && homeFeatured == true && defined(slug.current)] | order(coalesce(homeOrder, 999) asc, _createdAt desc)${proj}`)) || [];
@@ -12,11 +12,12 @@ if (!featured.length) featured = ((await q(`*[_type=="project" && featured != fa
 const itText = home.about?.it || 'Sono una fotografa indipendente con base tra Milano e la Valtellina. Il mio approccio è documentaristico, anche quando lavoro su commissione. Nel mio lavoro convivono due parti: i progetti personali, dove costruisco il mio archivio con uno sguardo attento al sociale, e i lavori commissionati, tra campagne, editoriali e ritratti.';
 const enText = home.about?.en || 'I\u2019m an independent photographer based between Milan and Valtellina. My approach is documentary, even when I work on commission. My work has two sides: personal projects, where I build my archive with an eye on social issues, and commissioned work, from campaigns to editorials and portraits.';
 const isNew = home.homeStyle === 'new';
+const heroVid = fileUrl(home.heroVideo);
 const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]?.cover?.asset ? img(featured[0].cover, 2200) : '');
 ---
 {isNew ? (
 <Base title="Silvia Acquistapace">
-  <section class="hero-n">{heroSrc && <img src={heroSrc} alt="" />}</section>
+  <section class="hero-n">{heroVid ? <video src={heroVid} poster={heroSrc || undefined} autoplay muted loop playsinline preload="auto"></video> : (heroSrc && <img src={heroSrc} alt="" />)}</section>
   <section class="about-n">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
     <p class="intro"><T it={itText} en={enText} link /></p>
@@ -26,12 +27,16 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
       <p class="label"><T it="02 — Progetti in evidenza" en="02 — Featured projects" /></p>
       <div class="stk">
       {featured.map((p: any, i: number) => {
-        const ims = homePick(p); const rs = ims.map(ratio);
+        const ims = homePick(p); const kinds = ims.map(homeKind); const rs = ims.map((m: any, k: number) => kinds[k] === 'img' ? ratio(m) : 1.7778);
         return (
         <a class="pj" href={`/progetti/${p.slug}`}>
           <div class="pj-s"><div class="pj-w" style={`--sr:${rs.reduce((a: number, b: number) => a + b, 0)};--r1:${rs[0] || 1}`}>
             <div class="pj-r">
-              {ims.map((m: any, k: number) => <img src={img(m, 1600)} alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} loading="lazy" />)}
+              {ims.map((m: any, k: number) => kinds[k] === 'video'
+                ? <video src={fileUrl(m)} data-m style={`--r:${rs[k]}`} autoplay muted loop playsinline preload="metadata"></video>
+                : kinds[k] === 'gif'
+                  ? <img src={fileUrl(m)} data-m alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} />
+                  : <img src={img(m, 1600)} alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} loading="lazy" />)}
               <span class="pj-t">{p.title}</span>
             </div>
             <p class="pj-d">{p.period}</p>

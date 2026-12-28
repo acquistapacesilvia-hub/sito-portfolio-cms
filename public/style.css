@@ -549,7 +549,7 @@ body { padding-top: 46px; }
 .nh .menu-btn { display: none; }
 .lightbox { z-index: 80; }
 .hero-n { position: relative; height: calc(100vh - 46px); height: calc(100svh - 46px); margin: 0 calc(var(--pad) * -1); overflow: hidden; background: #111; }
-.hero-n img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
+.hero-n img, .hero-n video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
 .hero-n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, var(--bg) 100%); }
 .about-n { padding-top: clamp(56px, 12vh, 140px); }
 .about-n .label, .sel-n > .label { color: var(--muted); }
@@ -562,7 +562,7 @@ body { padding-top: 46px; }
 .pj-s { height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
 .pj-w { width: min(100%, calc((100vh - 46px - 96px) * var(--sr))); width: min(100%, calc((100svh - 46px - 96px) * var(--sr))); }
 .pj-r { position: relative; display: flex; gap: 4px; width: 100%; aspect-ratio: var(--sr); overflow: hidden; border-radius: var(--rad, 0); background: var(--bg); }
-.pj-r img { flex: calc(var(--r) * 1000) 1 0%; min-width: 0; height: 100%; object-fit: cover; display: block; }
+.pj-r img, .pj-r video { flex: calc(var(--r) * 1000) 1 0%; min-width: 0; height: 100%; object-fit: cover; display: block; }
 .pj-r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.45)); pointer-events: none; }
 .pj-r::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.28); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 .pj:hover .pj-r::before, .pj:focus-visible .pj-r::before { opacity: 1; }
@@ -575,7 +575,7 @@ body { padding-top: 46px; }
   .nh .d { display: none; }
   .nh .menu-btn { display: block; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   .nh nav { gap: 12px; }
-  .pj-r img:nth-child(n+2) { display: none; }
+  .pj-r img:nth-child(n+2), .pj-r video:nth-child(n+2) { display: none; }
   .pj-w { width: min(100%, calc((100svh - 46px - 96px) * var(--r1))); }
   .pj-r { aspect-ratio: var(--r1); }
   .pj-t { left: 12px; right: 12px; bottom: 12px; font-size: 1.7rem; }
@@ -584,8 +584,16 @@ body { padding-top: 46px; }
   .menu-theme { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; }
 }
 
-/* Hover sui link: la riga si disegna da sinistra */
-.nh nav a:not(#name), .nh .lang button, .nh [data-theme-btn], .bar a, .menu nav a, .intro a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease, opacity .2s; padding-bottom: 2px; text-decoration: none; }
-.nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover, .bar a:hover, .menu nav a:hover, .intro a:hover { background-size: 100% 1px; }
-.nh a[aria-current], .bar a[aria-current] { background-size: 100% 1px; text-decoration: none; }
+/* Hover sui link (solo con il mouse): la riga si disegna da sinistra */
 .nh a, .nh button, .pj { cursor: pointer; }
+.nh a[aria-current], .bar a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .nh nav a:not(#name), .nh .lang button, .nh [data-theme-btn], .bar a, .menu nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease; padding-bottom: 2px; text-decoration: none; }
+  .nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover, .bar a:hover, .menu nav a:hover { background-size: 100% 1px; }
+  .nh a[aria-current], .bar a[aria-current] { background-size: 100% 1px; }
+}
+/* Link nel testo "Chi sono": ben evidenti, con freccia */
+.about-n .intro { color: var(--muted); }
+.about-n .intro a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; transition: background .2s, color .2s; }
+.about-n .intro a::after { content: "\2197"; font-family: "Geist Mono", monospace; font-size: .6em; margin-left: .2em; vertical-align: .45em; }
+@media (hover: hover) { .about-n .intro a:hover { background: var(--fg); color: var(--bg); text-decoration-color: transparent; } }

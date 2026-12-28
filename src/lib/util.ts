@@ -54,7 +54,7 @@ export function catEn(it = '', en = '') {
 /* Foto di un progetto per la Home nuova: quelle scelte a mano, oppure una combinazione di copertina + galleria
    la cui somma dei rapporti si avvicina allo schermo (così, affiancate, coprono la larghezza senza tagli). */
 export function homePick(p: any, target = 1.8) {
-  const hand = (p.homeImages || []).filter((x: any) => x?.asset).slice(0, 4);
+  const hand = (p.homeImages || []).filter((x: any) => x?.asset).slice(0, 4);  // foto, video o GIF scelti a mano
   if (hand.length) return hand;
   const c = [p.cover, ...(p.gal || [])].filter((x: any) => x?.asset).slice(0, 6);
   if (!c.length) return [];
@@ -67,4 +67,10 @@ export function homePick(p: any, target = 1.8) {
     if (sc < bs) { bs = sc; best = ix; }
   }
   return best.map((i) => c[i]);
+}
+
+/* Un elemento della Home: foto, GIF o video. */
+export function homeKind(m: any): 'img' | 'gif' | 'video' {
+  if (m?._type !== 'image' && m?.asset?._ref?.startsWith('file-')) return /-gif$/.test(m.asset._ref) ? 'gif' : 'video';
+  return 'img';
 }

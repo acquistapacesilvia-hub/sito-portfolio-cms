@@ -444,3 +444,24 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   function write() { if (i < FULL.length) { i++; draw(); setTimeout(write, FULL.charAt(i - 1) === ' ' ? 150 : 90); } else hold(2200, del); }
   hold(1800, del);
 })();
+
+/* Home nuova: video e GIF dei progetti. Prendo le proporzioni vere appena il file è carico e riadatto la riga; i video partono solo quando si vedono. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.pj-r [data-m]'));
+  function fit(el) {
+    var w = el.videoWidth || el.naturalWidth, h = el.videoHeight || el.naturalHeight;
+    if (!w || !h) return; el.style.setProperty('--r', (w / h).toFixed(4));
+    var row = el.parentNode, kids = [].slice.call(row.querySelectorAll('img,video')), sum = 0;
+    kids.forEach(function (k) { sum += parseFloat(k.style.getPropertyValue('--r')) || 1; });
+    var box = row.parentNode; box.style.setProperty('--sr', sum.toFixed(4)); box.style.setProperty('--r1', (parseFloat(kids[0].style.getPropertyValue('--r')) || 1).toFixed(4));
+  }
+  els.forEach(function (el) {
+    if (el.tagName === 'VIDEO') { el.addEventListener('loadedmetadata', function () { fit(el); }); if (el.readyState > 0) fit(el); }
+    else { el.addEventListener('load', function () { fit(el); }); if (el.complete) fit(el); }
+  });
+  var vids = [].slice.call(document.querySelectorAll('.pj-r video, .hero-n video'));
+  if (vids.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); }); }, { threshold: .15 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+})();
