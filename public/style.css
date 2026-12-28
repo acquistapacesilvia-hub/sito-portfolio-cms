@@ -814,11 +814,11 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 .hero-f { background: var(--bg); cursor: crosshair; touch-action: pan-y; }
 .hero-f .hf-bl, .hero-f .hf-sh { position: absolute; inset: 0; overflow: hidden; }
 .hero-f .hf-cv { position: absolute; inset: -5%; width: 110%; height: 110%; will-change: transform; }
-.hero-f .hf-sh { -webkit-mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); }
-.hero-f .hf-ph { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; color: var(--fg); font-family: "Geist Mono", monospace; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.95rem, 1.55vw, 1.7rem); pointer-events: none; }
-.hero-f .hf-ph > * { display: block; max-width: 22em; }
+.hero-f .hf-sh .hf-ph { -webkit-mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,1) 0, rgba(0,0,0,.92) 12%, rgba(0,0,0,.72) 28%, rgba(0,0,0,.45) 46%, rgba(0,0,0,.2) 66%, rgba(0,0,0,.06) 84%, transparent 100%); }
+.hero-f .hf-ph { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; display: block; text-align: center; padding: 56px 8%; color: var(--fg); font-family: "Geist Mono", monospace; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.95rem, 1.55vw, 1.7rem); pointer-events: none; }
+.hero-f .hf-ph > * { display: block; max-width: 22em; margin: 0 auto; }
 .hero-f .hf-bl .hf-ph { filter: blur(3px); opacity: .9; }
-@media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.22rem; padding: 0 6%; } .hero-f .hf-bl .hf-ph { filter: blur(1.6px); opacity: 1; } }
+@media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.22rem; padding: 56px 6%; } .hero-f .hf-bl .hf-ph { filter: blur(1.6px); opacity: 1; } }
 
 /* Apertura: parole che si accendono, sfumatura verso il fondo della pagina */
 .hero-f::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; z-index: 2; }
@@ -826,3 +826,12 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 /* Il testo sfocato sparisce dove quello nitido e' acceso: niente doppia scritta */
 .hero-f .hf-bl .hf-ph { -webkit-mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,.08) 12%, rgba(0,0,0,.28) 28%, rgba(0,0,0,.55) 46%, rgba(0,0,0,.8) 66%, rgba(0,0,0,.94) 84%, #000 100%); mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,.08) 12%, rgba(0,0,0,.28) 28%, rgba(0,0,0,.55) 46%, rgba(0,0,0,.8) 66%, rgba(0,0,0,.94) 84%, #000 100%); opacity: 1; }
 @media (max-width: 720px) { .hero-f .hf-bl .hf-ph { filter: blur(2px); } .hero-f .hf-ph { font-size: 1.12rem; } }
+
+/* Riquadri progetto uniformati (Home e pagine Personali/Commissionati), web e mobile */
+.card .thumb, .pj-r { container-type: inline-size; }
+.card .thumb::after { opacity: 1; background: linear-gradient(transparent 45%, rgba(0,0,0,.45)); pointer-events: none; }
+.card .thumb::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.28); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .card:hover .thumb::before, .card:focus-visible .thumb::before { opacity: 1; } }
+.card-title, .pj-t { z-index: 2; opacity: 1; font-weight: 600; font-size: clamp(1.3rem, 6.5cqw, 3.6rem); line-height: 1; letter-spacing: 0; }
+.main-projects .date, .main-projects .cat, .pj-d, .pj-c { font-family: "Geist Mono", monospace; font-weight: 600; font-size: 12px; line-height: 1.2; letter-spacing: .15em; }
+@media (max-width: 720px) { .pj-d, .pj-c { font-size: 12px; letter-spacing: .15em; } }
