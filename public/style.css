@@ -537,7 +537,6 @@ body { padding-top: 46px; }
 .nh { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 var(--pad); height: 46px; background: var(--bg); color: var(--fg); font-family: "Geist Mono", monospace; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; }
 .nh nav { display: flex; gap: 24px; align-items: center; white-space: nowrap; }
 .nh .nr { justify-content: flex-end; }
-.nh a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
 .nh .lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; }
 #name { position: relative; display: inline-block; font-weight: 600; white-space: nowrap; color: var(--fg); }
 #name .sz { visibility: hidden; }
@@ -597,7 +596,7 @@ body { padding-top: 46px; }
   .nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover { opacity: .5; }
   .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name):hover { opacity: 1; }
 }
-/* Link nel testo "Chi sono": sempre sottolineati; con il mouse il testo diventa bold (senza spostare le parole) */
+/* Link nel testo "Chi sono": sempre sottolineati; con il mouse diventano grigi */
 .about-n .intro { color: var(--muted); }
-.about-n .intro a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .14em; -webkit-text-stroke: 0 currentColor; transition: -webkit-text-stroke-width .2s ease; }
-@media (hover: hover) { .about-n .intro a:hover { -webkit-text-stroke-width: .045em; } }
+.about-n .intro a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .14em; transition: color .2s ease; }
+@media (hover: hover) { .about-n .intro a:hover { color: var(--muted); } }
