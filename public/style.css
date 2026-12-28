@@ -742,3 +742,52 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 }
 @media (min-width: 721px) { .rows .crow-text, .rows .crow-btn { align-self: flex-start; } }
 @media (max-width: 720px) { .contact-info { row-gap: 4px; } .rows { margin-top: 10px; } }
+
+/* Contatti: testi leggibili su telefono (bio accorciata + "Leggi tutto"), testo scheda in mono, desktop più compatto */
+@media (max-width: 720px) {
+  .contact-info .bio:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .contact-info .bio.open { display: block; overflow: visible; }
+  .contact-info .more { display: block; }
+  .contact-info > p.bio { font-size: 1.05rem; line-height: 1.28; }
+  .contact-info > p.loc, .contact-info .info-text { font-size: .7rem; }
+  .contact-info .me-video { width: 104px; }
+  .rows .ctabs button { padding-top: 11px; padding-bottom: 11px; }
+  .rows .crow-text { font-size: .78rem; line-height: 1.45; }
+  .rows .crow-btn { padding: 12px; }
+  .rows .crow h2 { font-size: clamp(1.4rem, 3.6svh, 1.8rem); }
+  .rows .crow .mail { font-size: 1.1rem; }
+}
+@media (min-width: 721px) {
+  .contact-info, .contact-info.has-video { justify-content: flex-start; gap: clamp(20px, 4vh, 44px); }
+  .contact-info > p.loc { margin-top: 0; }
+  .contact-info > p.bio, .contact-info .bio:not(.open) { font-size: clamp(1.1rem, min(1.7vw, 3.1vh), 1.8rem); }
+  .rows .crow-text { font-family: "Geist Mono", monospace; font-weight: 500; font-size: clamp(.8rem, 1vw, .9rem); line-height: 1.5; letter-spacing: .1em; margin-top: clamp(14px, 3vh, 28px); max-width: 34em; }
+  .rows .crow h2 { font-size: clamp(2.2rem, min(4.2vw, 9vh), 4.8rem); }
+  .rows .crow .mail { margin-top: clamp(22px, 5vh, 56px); padding-top: 0; font-size: clamp(1.4rem, min(2.6vw, 5vh), 2.8rem); }
+  .rows .crow-btn { margin-top: clamp(16px, 3vh, 30px); }
+}
+@media (min-width: 721px) { .contact-info > p.bio, .contact-info .bio:not(.open) { font-size: clamp(1.05rem, min(1.7vw, 2.6vh), 1.8rem); } .contact-info, .contact-info.has-video { gap: clamp(16px, 3.2vh, 40px); } }
+@media (max-width: 720px) {
+  .rows .ctabs button { padding-top: 14px; padding-bottom: 14px; }
+  .rows .crow h2 { font-size: clamp(1.7rem, 4.6svh, 2.3rem); }
+  .rows .crow-text { font-size: .9rem; margin-top: 14px; }
+  .rows .crow .mail { font-size: 1.25rem; }
+  .rows .crow-btn { padding: 15px; }
+}
+@media (max-width: 720px) { .rows .crow h2 { font-size: clamp(1.45rem, 4svh, 1.8rem); } }
+
+/* Contatti: blocco centrato in verticale, riquadro compatto su telefono */
+@media (min-width: 721px) {
+  body:has(.contact-info) main { align-content: center; align-items: start; padding-top: 0; padding-bottom: 0; }
+  .rows .crow.on { flex: 0 0 auto; }
+  .rows .crow .mail { margin-top: clamp(22px, 5vh, 56px); }
+}
+@media (max-width: 720px) {
+  body:has(.contact-info) main { justify-content: center; flex: 1 0 auto; padding-bottom: 6px; }
+  body:has(.contact-info) main > .rows { flex: 0 0 auto; margin-top: 18px; }
+  .rows .crow.on { flex: 0 0 auto; }
+  .rows .crow .mail { margin-top: 20px; padding-top: 0; }
+  .rows .crow-btn { margin-top: 16px; }
+  .rows .crow-text { margin-top: 12px; }
+}
+@media (min-width: 721px) { body:has(.contact-info) main { align-items: center; } body:has(.contact-info) main > .rows { align-self: center; } }
