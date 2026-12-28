@@ -13,7 +13,7 @@ document.querySelectorAll('[data-lang]').forEach(function (b) {
 document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
   btn.addEventListener('click', function () {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    save('theme', root.dataset.theme); render();
+    save('theme2', root.dataset.theme); render();
   });
 });
 
@@ -294,8 +294,8 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     el._rw = words;
   });
   function paint(w, t) {
-    if (mix) w.style.color = 'color-mix(in srgb, var(--fg) ' + Math.round(t * 100) + '%, var(--muted))';
-    else w.style.opacity = String(0.3 + 0.7 * t);
+    if (mix) w.style.color = 'color-mix(in srgb, var(--fg) ' + Math.round(t * 100) + '%, color-mix(in srgb, var(--fg) 20%, var(--bg)))';
+    else w.style.opacity = String(0.2 + 0.8 * t);
   }
   var ticking = false;
   function update() {
@@ -374,7 +374,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     var inn = document.createElement('div'); inn.className = 'hpin-in';
     st.parentNode.insertBefore(pin, st); pin.appendChild(inn); inn.appendChild(st); inn.appendChild(ctl);
     st.style.scrollSnapType = 'none';
-    return { st: st, pin: pin, inn: inn, over: 0, dist: 0, top: 64, cur: 0, tgt: 0 };
+    return { st: st, pin: pin, inn: inn, over: 0, dist: 0, top: 64, cur: 0, tgt: 0, userT: -1e9, lastSet: 0 };
   }).filter(Boolean);
   var raf = 0;
   function layout() {
@@ -399,11 +399,23 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
       it.tgt = Math.max(0, Math.min(1, (t - it.lead) / it.dist)) * it.over;
       it.cur += (it.tgt - it.cur) * 0.12;
       if (Math.abs(it.tgt - it.cur) < 0.5) it.cur = it.tgt; else again = true;
-      it.st.scrollLeft = it.cur;
+      if (performance.now() - it.userT < 180) { it.cur = it.st.scrollLeft; return; }
+      it.st.scrollLeft = it.cur; it.lastSet = it.st.scrollLeft;
     });
     if (again) raf = requestAnimationFrame(tick);
   }
   window.addEventListener('scroll', go, { passive: true });
+  /* swipe (o trackpad) in orizzontale sulla riga: la pagina scorre di conseguenza, cosi' le due cose restano sempre allineate */
+  items.forEach(function (it) {
+    it.st.addEventListener('scroll', function () {
+      if (!it.over || Math.abs(it.st.scrollLeft - it.lastSet) < 1.5) return;
+      var t = -(it.pin.getBoundingClientRect().top - it.top);
+      if (t < -10 || t > it.lead + it.dist + it.tail) { it.st.scrollLeft = it.lastSet; return; }
+      it.userT = performance.now(); it.cur = it.st.scrollLeft; it.lastSet = it.cur;
+      var frac = Math.max(0, Math.min(1, it.st.scrollLeft / it.over));
+      window.scrollTo(0, window.scrollY + (it.lead + frac * it.dist - t));
+    }, { passive: true });
+  });
   // su telefono la barra del browser cambia l'altezza mentre scorri: si ricalcola solo se cambia davvero la finestra
   var lw = window.innerWidth, lh = window.innerHeight;
   window.addEventListener('resize', function () {

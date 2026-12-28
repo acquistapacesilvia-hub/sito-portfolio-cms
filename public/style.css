@@ -807,7 +807,7 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 }
 
 /* Telefono: la riga dei progetti scorre di lato mentre scorri la pagina in basso */
-@media (max-width: 720px) { .main-projects.pinned { overflow-x: hidden; touch-action: pan-y; } }
+@media (max-width: 720px) { .main-projects.pinned { overflow-x: auto; touch-action: pan-x pan-y; overscroll-behavior-x: contain; } }
 .vt-text, .vt-gal > .vt-text { margin-left: 0; margin-right: auto; text-align: left; }
 
 /* Apertura interattiva: sfondo nero sfumato con grana, frase che si mette a fuoco dove passi / tocchi */

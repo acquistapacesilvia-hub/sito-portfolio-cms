@@ -4,7 +4,7 @@ const { title = 'Silvia Acquistapace', active = null, footer = true, variant = '
 const cur = (k: string) => (active === k ? 'page' : undefined);
 ---
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,10 +14,10 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
     (function () {
       var root = document.documentElement;
       try {
-        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var t = localStorage.getItem('theme2') || 'dark';
         var l = localStorage.getItem('lang') || ((navigator.language || 'it').slice(0, 2) === 'en' ? 'en' : 'it');
         root.dataset.theme = t; root.lang = l;
-      } catch (e) { root.dataset.theme = 'light'; }
+      } catch (e) { root.dataset.theme = 'dark'; }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
