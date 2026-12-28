@@ -376,9 +376,9 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
       it.pin.style.height = ''; it.inn.style.position = ''; it.over = 0; it.st.classList.remove('pinned');
       var over = it.st.scrollWidth - it.st.clientWidth, ih = it.inn.offsetHeight;
       if (reduce || window.innerWidth <= 720 || over <= 4 || ih > vh - 72) return;
-      it.over = over; it.dist = over * 0.85; it.st.classList.add('pinned');
+      it.over = over; it.dist = over * 1.7; it.lead = vh * 0.35; it.tail = vh * 0.6; it.st.classList.add('pinned');
       it.top = Math.max(64, Math.round((vh - ih) / 2));
-      it.pin.style.height = Math.round(ih + it.dist + vh * 0.3) + 'px';   // + sosta finale
+      it.pin.style.height = Math.round(ih + it.lead + it.dist + it.tail) + 'px';   // sosta iniziale + scorrimento lento + sosta finale
       it.inn.style.position = 'sticky'; it.inn.style.top = it.top + 'px';
     });
     go();
@@ -389,8 +389,8 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     items.forEach(function (it) {
       if (!it.over) return;
       var t = -(it.pin.getBoundingClientRect().top - it.top);
-      it.tgt = Math.max(0, Math.min(1, t / it.dist)) * it.over;
-      it.cur += (it.tgt - it.cur) * 0.16;
+      it.tgt = Math.max(0, Math.min(1, (t - it.lead) / it.dist)) * it.over;
+      it.cur += (it.tgt - it.cur) * 0.12;
       if (Math.abs(it.tgt - it.cur) < 0.5) it.cur = it.tgt; else again = true;
       it.st.scrollLeft = it.cur;
     });
