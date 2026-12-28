@@ -18,7 +18,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foot .end { justify-content: flex-end; }
 .tools { display: flex; gap: 24px; align-items: center; }
 .mid a { color: var(--muted); }
-.mid a[aria-current="page"] { color: var(--fg); font-weight: 800; }
+.mid a[aria-current="page"] { color: var(--fg); }
 .mid:not(:has([aria-current])) a { color: var(--fg); }
 .lang button { color: var(--muted); }
 .lang button[aria-pressed="true"] { color: var(--fg); font-weight: 800; }
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lb-bar { display: flex; gap: 32px; font-size: 20px; }
 
 /* Pagina contatti */
-.contact[aria-current="page"] { font-weight: 800; }
+.contact[aria-current="page"] { color: var(--fg); }
 .contact-info { --tfs: clamp(1.5rem, min(3.6vw, 6.4vh), 3.25rem); display: grid; grid-template-columns: 1fr minmax(220px, 380px); column-gap: 32px; align-items: start;
   margin-top: clamp(16px, 3.4vh, 56px); font-family: "Geist Mono", monospace; font-weight: 500; font-size: .875rem; line-height: 1.2; letter-spacing: .15em; color: var(--muted); }
 /* il testo arriva al massimo fino ai puntini del titolo "Raccontami del tuo progetto…" */
@@ -589,8 +589,12 @@ body { padding-top: 46px; }
 .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name) { color: var(--muted); transition: color .2s; }
 .nh:has(a[aria-current]) nav a:not([aria-current]):not(#name):hover { color: var(--fg); }
 @media (hover: hover) and (pointer: fine) {
-  .bar a, .menu nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease; padding-bottom: 2px; text-decoration: none; }
-  .bar a:hover, .menu nav a:hover { background-size: 100% 1px; }
+  .menu nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .28s ease; padding-bottom: 2px; text-decoration: none; }
+  .menu nav a:hover { background-size: 100% 1px; }
+  /* footer: stessa logica dell'header */
+  .foot a { transition: opacity .2s ease, color .2s ease; }
+  .foot a:hover { opacity: .5; }
+  .foot .mid:has([aria-current]) a:not([aria-current]):hover { color: var(--fg); opacity: 1; }
   /* header: niente righe né bold, solo una leggera attenuazione */
   .nh nav a:not(#name), .nh .lang button, .nh [data-theme-btn] { transition: opacity .2s ease, color .2s ease; }
   .nh nav a:not(#name):hover, .nh .lang button:hover, .nh [data-theme-btn]:hover { opacity: .5; }
