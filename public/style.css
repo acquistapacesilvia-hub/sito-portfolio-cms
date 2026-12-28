@@ -818,7 +818,11 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
 .hero-f .hf-ph { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; color: var(--fg); font-family: "Geist Mono", monospace; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; line-height: 1.2; font-size: clamp(.95rem, 1.55vw, 1.7rem); pointer-events: none; }
 .hero-f .hf-ph > * { display: block; max-width: 22em; }
 .hero-f .hf-bl .hf-ph { filter: blur(3px); opacity: .9; }
-@media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.02rem; } }
+@media (max-width: 720px) { .hero-f .hf-ph { font-size: 1.22rem; padding: 0 6%; } .hero-f .hf-bl .hf-ph { filter: blur(1.6px); opacity: 1; } }
 
 /* Apertura: parole che si accendono, sfumatura verso il fondo della pagina */
 .hero-f::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; z-index: 2; }
+
+/* Il testo sfocato sparisce dove quello nitido e' acceso: niente doppia scritta */
+.hero-f .hf-bl .hf-ph { -webkit-mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,.08) 12%, rgba(0,0,0,.28) 28%, rgba(0,0,0,.55) 46%, rgba(0,0,0,.8) 66%, rgba(0,0,0,.94) 84%, #000 100%); mask-image: radial-gradient(circle var(--r,150px) at var(--x,50%) var(--y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,.08) 12%, rgba(0,0,0,.28) 28%, rgba(0,0,0,.55) 46%, rgba(0,0,0,.8) 66%, rgba(0,0,0,.94) 84%, #000 100%); opacity: 1; }
+@media (max-width: 720px) { .hero-f .hf-bl .hf-ph { filter: blur(2px); } .hero-f .hf-ph { font-size: 1.12rem; } }
