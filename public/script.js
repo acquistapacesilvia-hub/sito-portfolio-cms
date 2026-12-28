@@ -465,3 +465,12 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     vids.forEach(function (v) { io.observe(v); });
   }
 })();
+
+/* Contatti su telefono: Progetti / Storie */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.ctabs button')), rows = [].slice.call(document.querySelectorAll('.rows .crow'));
+  tabs.forEach(function (b) { b.addEventListener('click', function () {
+    var i = +b.dataset.ct; tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+    rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+  }); });
+})();
