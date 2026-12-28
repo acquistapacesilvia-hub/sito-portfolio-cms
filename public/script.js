@@ -75,6 +75,7 @@ function justify() {
     var n = units.length; if (!n) return;
     function cost(i, j) {
       if (mob && j - i > 2) return 1e9; /* telefono: al massimo due colonne */
+      if (!mob && j - i > 1) { var cnt = 0; for (var q = i; q < j; q++) cnt += units[q].n; if (cnt > 5) return 1e9; } /* web: al massimo 5 contenuti per riga */
       var H = h(units.slice(i, j)), l = Math.log(H / target); return l * l + (mob && j - i === 1 ? 0.35 : 0);
     }
     var best = null, INF = 1e18, k, j2, i2;
