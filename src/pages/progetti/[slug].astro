@@ -2,7 +2,7 @@
 import Base from '../../components/Base.astro';
 import T from '../../components/T.astro';
 import Showreel from '../../components/Showreel.astro';
-import { q, img } from '../../lib/sanity';
+import { q, img, imgSet } from '../../lib/sanity';
 import GalleryVideo from '../../components/GalleryVideo.astro';
 import { ratio } from '../../lib/util';
 
@@ -53,10 +53,10 @@ const prev = at > -1 && sib.length > 1 ? sib[(at - 1 + sib.length) % sib.length]
 const next = at > -1 && sib.length > 1 ? sib[(at + 1) % sib.length] : null;
 const VR: Record<string, number> = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 };
 const zoom = (g: any) => (
-  { r: ratio(g), small: img(g, 900), full: img(g, 2400), dark: g.altDark?.asset ? { small: img(g.altDark, 900), full: img(g.altDark, 2400) } : null }
+  { r: ratio(g), alt: g.alt || '', set: imgSet(g, [500, 900, 1400, 2000]), small: img(g, 900), full: img(g, 2400), dark: g.altDark?.asset ? { small: img(g.altDark, 900), full: img(g.altDark, 2400) } : null }
 );
 ---
-<Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`}>
+<Base title={`${p.title || 'Progetto'} — Silvia Acquistapace`} description={p.description?.it || p.description?.en || undefined} image={p.cover?.asset ? img(p.cover, 1200) : undefined}>
   <Showreel url={p.showreelUrl} file={p.showreelFile} urlEn={p.showreelUrlEn} fileEn={p.showreelFileEn} fileMobile={p.showreelFileMobile} fileMobileEn={p.showreelFileMobileEn} wide />
   <header class="proj-head">
     <p class="label"><a class="sec-link" href={p.section === 'commercial' ? '/commissionati' : '/personali'}><T it={p.section === 'commercial' ? 'Commissionati' : 'Personali'} en={p.section === 'commercial' ? 'Commissioned' : 'Personal'} /></a>{(p.year || p.yearEn) && <span> · <T it={p.year || p.yearEn} en={p.yearEn || p.year} /></span>}</p>
@@ -81,7 +81,7 @@ const zoom = (g: any) => (
             {u.items.map((g: any) => { const z = zoom(g); return (
               <button class="zoom" type="button" aria-label="Ingrandisci immagine" style={`--r:${z.r}`}>
                 <div class="thumb">
-                  <img class={z.dark ? 't-light' : ''} src={z.small} data-full={z.full} alt={p.title || ''} loading="lazy" />
+                  <img class={z.dark ? 't-light' : ''} src={z.small} srcset={z.set} sizes="(max-width: 720px) 100vw, 50vw" data-full={z.full} alt={z.alt || p.title || ''} loading="lazy" decoding="async" />
                   {z.dark && <img class="t-dark" src={z.dark.small} data-full={z.dark.full} alt={p.title || ''} loading="lazy" />}
                 </div>
               </button>

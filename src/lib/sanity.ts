@@ -11,3 +11,6 @@ export async function q(query: string, params: Record<string, unknown> = {}): Pr
   try { return await client.fetch(query, params); }
   catch (e: any) { console.warn('Sanity non raggiungibile:', e?.message); return null; }
 }
+
+/* srcset per le foto: il browser sceglie la larghezza giusta (meno peso su telefono) */
+export const imgSet = (src: any, widths: number[] = [480, 800, 1200, 1800]) => (src?.asset ? widths.map((w) => `${img(src, w)} ${w}w`).join(', ') : '');

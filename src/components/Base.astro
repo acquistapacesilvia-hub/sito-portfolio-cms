@@ -1,6 +1,11 @@
 ---
 import T from './T.astro';
-const { title = 'Silvia Acquistapace', active = null, footer = true, variant = 'classic' } = Astro.props;
+const { title = 'Silvia Acquistapace', active = null, footer = true, variant = 'classic', description = 'Silvia Acquistapace, fotografa indipendente con base tra Milano e la Valtellina: progetti personali e lavori commissionati.', image = '', noindex = false, jsonld = null, h1 = '' } = Astro.props;
+const SITE = (import.meta.env.PUBLIC_SITE_URL || 'https://silviacquistapace.it').replace(/\/$/, '');
+const canonical = SITE + Astro.url.pathname.replace(/\/$/, '').replace(/^$/, '/');
+const vercelHost = import.meta.env.VERCEL_PROJECT_PRODUCTION_URL || (typeof process !== 'undefined' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : '');
+const ogImage = image || ((vercelHost ? 'https://' + vercelHost : SITE) + '/og.png');
+const desc = String(description).replace(/\[([^\]]+)\]\s?\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim().slice(0, 200);
 const cur = (k: string) => (active === k ? 'page' : undefined);
 ---
 <!DOCTYPE html>
@@ -9,7 +14,26 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content="Silvia Acquistapace, fotografa indipendente: progetti personali e lavori commissionati." />
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Silvia Acquistapace" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={ogImage} />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <script is:inline>
     (function () {
       var root = document.documentElement;
@@ -47,7 +71,7 @@ const cur = (k: string) => (active === k ? 'page' : undefined);
     </nav>
     <button type="button" class="menu-theme" data-theme-btn><span class="dot" aria-hidden="true"></span><span class="themeLabel">Dark</span></button>
   </div>
-  <main><slot /></main>
+  <main>{h1 && <h1 class="sr-only">{h1}</h1>}<slot /></main>
   {footer && (
     <footer class="bar foot">
       <span></span>

@@ -2,7 +2,7 @@
 import Base from '../components/Base.astro';
 import T from '../components/T.astro';
 import Showreel from '../components/Showreel.astro';
-import { q, img } from '../lib/sanity';
+import { q, img, imgSet } from '../lib/sanity';
 import { ratio, catEn, homePick, homeKind, fileUrl } from '../lib/util';
 const home = (await q(`*[_id=="home"][0]`)) || {};
 const proj = `{title, "slug": slug.current, period, categories, categoriesEn, cover, homeImages, "gal": gallery[_type=="image"][0...6]}`;
@@ -11,6 +11,7 @@ featured = featured.slice(0, 4);
 if (!featured.length) featured = ((await q(`*[_type=="project" && featured != false && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt desc)${proj}`)) || []).slice(0, 4);
 const itText = home.about?.it || 'Sono una fotografa indipendente con base tra Milano e la Valtellina. Il mio approccio è documentaristico, anche quando lavoro su commissione. Nel mio lavoro convivono due parti: i progetti personali, dove costruisco il mio archivio con uno sguardo attento al sociale, e i lavori commissionati, tra campagne, editoriali e ritratti.';
 const enText = home.about?.en || 'I\u2019m an independent photographer based between Milan and Valtellina. My approach is documentary, even when I work on commission. My work has two sides: personal projects, where I build my archive with an eye on social issues, and commissioned work, from campaigns to editorials and portraits.';
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Silvia Acquistapace', jobTitle: 'Photographer', url: 'https://silviacquistapace.it', sameAs: ['https://www.instagram.com/silviabuyspeace/', 'https://www.linkedin.com/in/silvia-acquistapace-1a9152205/'] };
 const isNew = home.homeStyle === 'new';
 const heroVid = fileUrl(home.heroVideo);
 const heroFocus = home.heroFocus === true;
@@ -20,11 +21,11 @@ const phEn = home.heroPhraseEn || 'Incurable seeker of reality, in all its facet
 const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]?.cover?.asset ? img(featured[0].cover, 2200) : '');
 ---
 {isNew ? (
-<Base title="Silvia Acquistapace" footer>
+<Base title="Silvia Acquistapace — Fotografa" footer jsonld={ld} h1={heroFocus ? '' : 'Silvia Acquistapace — Fotografa / Photographer'}>
   {heroFocus ? (
     <section class="hero-n hero-f" data-look={heroLook} aria-label={phIt}>
-      <div class="hf-bl"><div class="hf-lights"></div><div class="hf-glow"></div><div class="hf-vig"></div><canvas class="hf-cv"></canvas><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
-      <div class="hf-sh"><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
+      <div class="hf-bl" aria-hidden="true"><div class="hf-lights"></div><div class="hf-glow"></div><div class="hf-vig"></div><canvas class="hf-cv"></canvas><p class="hf-ph"><T it={phIt} en={phEn} /></p></div>
+      <div class="hf-sh"><h1 class="hf-ph"><T it={phIt} en={phEn} /></h1></div>
     </section>
   ) : (
   <section class="hero-n">{heroVid ? <video src={heroVid} poster={heroSrc || undefined} autoplay muted loop playsinline preload="auto"></video> : (heroSrc && <img src={heroSrc} alt="" />)}</section>
@@ -47,7 +48,7 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
                 ? <video src={fileUrl(m)} data-m style={`--r:${rs[k]}`} autoplay muted loop playsinline preload="metadata"></video>
                 : kinds[k] === 'gif'
                   ? <img src={fileUrl(m)} data-m alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} />
-                  : <img src={img(m, 1600)} alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} loading="lazy" />)}
+                  : <img src={img(m, 1600)} srcset={imgSet(m, [800, 1200, 1600, 2200])} sizes={`${Math.round(100 / Math.max(1, ims.length))}vw`} alt={k === 0 ? p.title : ''} style={`--r:${rs[k]}`} loading="lazy" decoding="async" />)}
               <span class="pj-t">{p.title}</span>
             </div>
             <p class="pj-d">{p.period}</p>
@@ -60,7 +61,7 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
   )}
 </Base>
 ) : (
-<Base title="Silvia Acquistapace" footer>
+<Base title="Silvia Acquistapace — Fotografa" footer jsonld={ld} h1="Silvia Acquistapace — Fotografa / Photographer">
   <Showreel url={home.showreelUrl} file={home.showreelFile} urlEn={home.showreelUrlEn} fileEn={home.showreelFileEn} fileMobile={home.showreelFileMobile} fileMobileEn={home.showreelFileMobileEn} />
   <section class="about">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
@@ -72,7 +73,7 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
       <div class="main-projects home-featured">
         {featured.map((p: any) => (
           <a class="card" href={`/progetti/${p.slug}`} style={`--r:${p.cover?.asset ? ratio(p.cover) : 0.8}`}>
-            <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 700)} alt={p.title} loading="lazy" />}<span class="card-title">{p.title}</span></div>
+            <div class="thumb">{p.cover?.asset && <img src={img(p.cover, 700)} srcset={imgSet(p.cover, [400, 700, 1000])} sizes="(max-width: 720px) 56vw, 20vw" alt={p.title} loading="lazy" decoding="async" />}<span class="card-title">{p.title}</span></div>
             <p class="date">{p.period}</p>
             <p class="cat"><T it={p.categories} en={catEn(p.categories, p.categoriesEn)} /></p>
           </a>

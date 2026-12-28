@@ -853,3 +853,12 @@ body:has(.contact-info) main > .rows { flex: 1 0 auto; display: flex; flex-direc
   .hero-n.hero-f { height: clamp(340px, 54vh, 480px); height: clamp(340px, 54svh, 480px); }
   .hero-n.hero-f + .about-n { padding-top: 24px; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Pagina 404 */
+.nf404 { min-height: calc(100svh - 46px - 120px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+.nf404 .label { color: var(--muted); }
+.nf404 .nf-t { margin-top: 14px; font-weight: 600; font-size: clamp(1.8rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -.015em; max-width: 18em; }
+.nf404 .nf-l { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: "Geist Mono", monospace; font-weight: 600; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.nf404 .nf-l a { text-decoration: underline; text-underline-offset: .2em; }
