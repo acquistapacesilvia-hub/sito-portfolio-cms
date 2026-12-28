@@ -553,3 +553,10 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis) go(); }).observe(hero);
   go();
 })();
+
+
+/* Home: i progetti si aprono solo cliccando sulle immagini, non sul nero attorno */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.pj');
+  if (a && !e.target.closest('.pj-w')) e.preventDefault();
+});
