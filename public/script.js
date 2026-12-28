@@ -506,7 +506,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
 (function () {
   var hero = document.querySelector('.hero-f'); if (!hero) return;
   var cv = hero.querySelector('.hf-cv'), lights = hero.querySelector('.hf-lights'), vig = hero.querySelector('.hf-vig');
-  var phs = hero.querySelector('.hf-sh .hf-ph');
+  var phs = hero.querySelector('.hf-sh .hf-ph'), glow = hero.querySelector('.hf-glow');
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LOOKS = {
@@ -562,6 +562,7 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     }
     var k = now - lastP < 250 ? .22 : (W <= 720 ? .1 : .075);
     x += (tx - x) * k; y += (ty - y) * k; r += (tr * (1 + Math.sin(t / 900) * .08) - r) * .12;
+    if (glow) { var gs = glow.offsetWidth; glow.style.transform = 'translate(' + (x - gs / 2).toFixed(1) + 'px,' + (y - gs / 2).toFixed(1) + 'px)'; }
     phs.style.setProperty('--x', x + 'px'); phs.style.setProperty('--y', (y - (pr.top - hr.top)) + 'px'); phs.style.setProperty('--r', r + 'px');
     if (!reduce) {
       var s = t / 1000, S = Math.max(W, H);
