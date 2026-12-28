@@ -16,7 +16,7 @@ const heroVid = fileUrl(home.heroVideo);
 const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]?.cover?.asset ? img(featured[0].cover, 2200) : '');
 ---
 {isNew ? (
-<Base title="Silvia Acquistapace">
+<Base title="Silvia Acquistapace" footer>
   <section class="hero-n">{heroVid ? <video src={heroVid} poster={heroSrc || undefined} autoplay muted loop playsinline preload="auto"></video> : (heroSrc && <img src={heroSrc} alt="" />)}</section>
   <section class="about-n">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
@@ -49,7 +49,7 @@ const heroSrc = home.heroImage?.asset ? img(home.heroImage, 2200) : (featured[0]
   )}
 </Base>
 ) : (
-<Base title="Silvia Acquistapace">
+<Base title="Silvia Acquistapace" footer>
   <Showreel url={home.showreelUrl} file={home.showreelFile} urlEn={home.showreelUrlEn} fileEn={home.showreelFileEn} fileMobile={home.showreelFileMobile} fileMobileEn={home.showreelFileMobileEn} />
   <section class="about">
     <p class="label"><T it="01 — Chi sono" en="01 — About" /></p>
