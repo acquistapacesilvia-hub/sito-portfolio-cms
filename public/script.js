@@ -392,14 +392,19 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     go();
   }
   function go() { if (!raf) raf = requestAnimationFrame(tick); }
+  var lastY = window.scrollY, fast = 0;
   function tick() {
     raf = 0; var again = false;
+    /* scorrimento veloce (es. "In alto"): la riga segue la pagina senza ritardo, cosi' non ci sono scatti */
+    var y = window.scrollY, dy = Math.abs(y - lastY); lastY = y;
+    if (dy > 40) fast = 8; else if (fast > 0) fast--;
     items.forEach(function (it) {
       if (!it.over) return;
       var t = -(it.pin.getBoundingClientRect().top - it.top);
       it.tgt = Math.max(0, Math.min(1, (t - it.lead) / it.dist)) * it.over;
-      it.cur += (it.tgt - it.cur) * 0.12;
+      if (fast > 0) it.cur = it.tgt; else it.cur += (it.tgt - it.cur) * 0.12;
       if (Math.abs(it.tgt - it.cur) < 0.5) it.cur = it.tgt; else again = true;
+      if (fast > 0) again = true;
       if (performance.now() - it.userT < 180) { it.cur = it.st.scrollLeft; return; }
       it.st.scrollLeft = it.cur; it.lastSet = it.st.scrollLeft;
     });
