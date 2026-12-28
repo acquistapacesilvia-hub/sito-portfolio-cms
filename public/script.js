@@ -236,17 +236,33 @@ justify();
     var y0 = window.scrollY; if (y0 < 2) return;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { window.scrollTo(0, 0); return; }
-    /* salita guidata da noi, un fotogramma alla volta: pagina e riga di progetti si muovono insieme, senza scatti */
-    var dur = Math.max(650, Math.min(1400, 500 + Math.sqrt(y0) * 14)), t0 = performance.now();
+    /* Salita guidata da noi. Dove la riga di progetti scorre di lato la pagina sembra ferma: quel pezzo dura poco e ha il suo ritmo,
+       il resto della salita e' un unico movimento morbido. Ogni tratto parte e finisce piano, quindi niente scatti. */
+    var cuts = [0, y0];
+    (window.__hpRanges ? window.__hpRanges() : []).forEach(function (r) {
+      [r[0], r[1]].forEach(function (v) { if (v > 1 && v < y0 - 1) cuts.push(v); });
+    });
+    cuts.sort(function (x, y) { return y - x; });
+    var segs = [], tot = 0, k;
+    var ranges = window.__hpRanges ? window.__hpRanges() : [];
+    for (k = 0; k < cuts.length - 1; k++) {
+      var from = cuts[k], to = cuts[k + 1], mid = (from + to) / 2, strip = ranges.some(function (r) { return mid > r[0] && mid < r[1]; });
+      var d = strip ? 520 : Math.max(240, Math.min(800, (from - to) / 2.4));
+      segs.push({ from: from, to: to, d: d, t0: tot }); tot += d;
+    }
+    // se i tratti sono tanti, uno solo e continuo
     cancelAnimationFrame(anim);
     function stop() { cancelAnimationFrame(anim); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); }
     window.addEventListener('wheel', stop, { passive: true }); window.addEventListener('touchstart', stop, { passive: true }); window.addEventListener('keydown', stop);
+    var T0 = performance.now();
     (function step(now) {
-      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      window.scrollTo(0, Math.round(y0 * (1 - e)));
+      var el = now - T0, sg = segs[segs.length - 1], q;
+      for (q = 0; q < segs.length; q++) if (el < segs[q].t0 + segs[q].d) { sg = segs[q]; break; }
+      var u = Math.max(0, Math.min(1, (el - sg.t0) / sg.d)), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      window.scrollTo(0, Math.round(sg.from + (sg.to - sg.from) * e));
       if (window.__hpSync) window.__hpSync();
-      if (k < 1) anim = requestAnimationFrame(step); else stop();
-    })(t0);
+      if (el < tot) anim = requestAnimationFrame(step); else { window.scrollTo(0, 0); if (window.__hpSync) window.__hpSync(); stop(); }
+    })(T0);
   });
 })();
 
@@ -426,6 +442,13 @@ document.querySelectorAll('.main-projects').forEach(function (st) {
     });
     if (again) raf = requestAnimationFrame(tick);
   }
+  /* tratti di pagina in cui la riga scorre di lato (in coordinate di scroll): servono alla salita "In alto" */
+  window.__hpRanges = function () {
+    return items.filter(function (it) { return it.over; }).map(function (it) {
+      var a = it.pin.getBoundingClientRect().top + window.scrollY - it.top + it.lead;
+      return [a, a + it.dist];
+    });
+  };
   window.__hpSync = function () { fast = 8; lastY = window.scrollY; tick(); };
   window.addEventListener('scroll', go, { passive: true });
   /* swipe (o trackpad) in orizzontale sulla riga: la pagina scorre di conseguenza, cosi' le due cose restano sempre allineate */
