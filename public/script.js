@@ -644,3 +644,21 @@ document.addEventListener('click', function (e) {
   }, { rootMargin: '120px' });
   vs.forEach(function (v) { io.observe(v); });
 })();
+
+/* Video nelle gallerie e negli archivi (non lo showreel): prendo le proporzioni VERE del file appena sono note, cosi' non ci sono mai bande nere */
+(function () {
+  var vs = [].slice.call(document.querySelectorAll('.gallery .vid-box video, .archive .vid-box video'));
+  function fit(v) {
+    var w = v.videoWidth, h = v.videoHeight; if (!w || !h) return;
+    var r = (w / h).toFixed(4), vid = v.closest('.vid'), box = v.closest('.vid-box'), unit = v.closest('.unit-vid');
+    if (vid) vid.style.setProperty('--r', r);
+    if (unit) { unit.style.setProperty('--r', r); }
+    if (box && !(vid && vid.classList.contains('vid-full') && !vid.classList.contains('vid-in'))) box.style.aspectRatio = r;
+    if (typeof justify === 'function') justify();
+  }
+  vs.forEach(function (v) {
+    v.style.objectFit = 'cover';
+    v.addEventListener('loadedmetadata', function () { fit(v); });
+    if (v.readyState > 0) fit(v);
+  });
+})();
